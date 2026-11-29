@@ -1,0 +1,2704 @@
+{
+  "id": "TACHYON_R6G_JUXTAPOSE_EPISTEMIC_SPEAR_RESULT",
+  "date": "2026-11-30",
+  "status": "CI_PASS__COST_COVERAGE_NOVEL_PASS__NONINFERIORITY_HOLD__JUXTAPOSE_SPECIFIC_GAIN_UNPROVEN__PRODUCTION_HOLD",
+  "repo": "Hawkar-usls/Demi_Head",
+  "branch": "research/tachyon-r6-axle-chronos-20261129",
+  "source_commit": "f9428a62f31667e9976f55e886dc422b867c250a",
+  "run": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46318216382",
+  "job": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46318216382/job/141519982228",
+  "artifact": [
+    {
+      "id": 15333205943,
+      "digest": "sha256:7972b9798abb4d174593ce17bb23089fd67fcdc27f98a0729294cd70d6cf1fec",
+      "name": "tachyon-r6g-juxtapose-spear",
+      "expires_at": "2027-01-28T22:33:31Z"
+    }
+  ],
+  "protocol": "research/tachyon/r6g_juxtapose_protocol_20261130.json",
+  "implementation": "tools/tachyon_r6g_juxtapose_spear.py",
+  "counts": [
+    720,
+    288,
+    288,
+    600,
+    600
+  ],
+  "checks": {
+    "caps": true,
+    "clock": true,
+    "conflict": true,
+    "duplicate": true,
+    "future": true,
+    "hidden": true,
+    "matched_depth": true,
+    "order": true,
+    "r6_r6b_regression": true,
+    "r6f_exact_replay": true,
+    "shadow_isolated": true
+  },
+  "gates": {
+    "cost": true,
+    "coverage": true,
+    "noninferiority": false,
+    "novel": true
+  },
+  "policies": {
+    "8": {
+      "alpha": 0,
+      "alpha_trials": [
+        [
+          0.5716556561948959,
+          0
+        ],
+        [
+          0.5716556561948959,
+          0.25
+        ],
+        [
+          0.5716556561948959,
+          0.5
+        ],
+        [
+          0.5716556561948959,
+          1
+        ]
+      ],
+      "penalty": 0,
+      "trials": [
+        [
+          0.575641767306007,
+          0
+        ],
+        [
+          0.575641767306007,
+          0.0005
+        ],
+        [
+          0.575641767306007,
+          0.001
+        ],
+        [
+          0.575641767306007,
+          0.002
+        ],
+        [
+          0.575641767306007,
+          0.004
+        ]
+      ]
+    },
+    "44": {
+      "alpha": 0,
+      "alpha_trials": [
+        [
+          0.533042358187404,
+          0
+        ],
+        [
+          0.5338316530119237,
+          0.25
+        ],
+        [
+          0.5349555963487395,
+          0.5
+        ],
+        [
+          0.5375715977446882,
+          1
+        ]
+      ],
+      "penalty": 0.0005,
+      "trials": [
+        [
+          0.5550620594041377,
+          0
+        ],
+        [
+          0.5529034692985151,
+          0.0005
+        ],
+        [
+          0.5541735023578684,
+          0.001
+        ],
+        [
+          0.555503709040885,
+          0.002
+        ],
+        [
+          0.5561401846620431,
+          0.004
+        ]
+      ]
+    },
+    "80": {
+      "alpha": 1,
+      "alpha_trials": [
+        [
+          0.5283995402571616,
+          0
+        ],
+        [
+          0.5269456895391915,
+          0.25
+        ],
+        [
+          0.5262395180723084,
+          0.5
+        ],
+        [
+          0.5255038517198858,
+          1
+        ]
+      ],
+      "penalty": 0.0005,
+      "trials": [
+        [
+          0.5647732042937609,
+          0
+        ],
+        [
+          0.5566356513682728,
+          0.0005
+        ],
+        [
+          0.5570039568761279,
+          0.001
+        ],
+        [
+          0.5586373556022364,
+          0.002
+        ],
+        [
+          0.5592738312233945,
+          0.004
+        ]
+      ]
+    }
+  },
+  "bounds": [
+    0.3846775448215356,
+    0.6750887554327597
+  ],
+  "training": {
+    "champions": {
+      "()": 186,
+      "(4, 5)": 255,
+      "(4,)": 157,
+      "(5,)": 122
+    },
+    "hard_order_mae": {
+      "()": 0.5062888526020909,
+      "(4, 5)": 0.47134113149114093,
+      "(4,)": 0.4801147742357696,
+      "(5, 4)": 0.47159041152795,
+      "(5,)": 0.4908675697803052
+    },
+    "seconds": 5.428029520999999,
+    "work": {
+      "fit_calls": 8640,
+      "grid_fits": 57480,
+      "leaves": 4320
+    }
+  },
+  "tuning_work": {
+    "fit_calls": 84106,
+    "grid_fits": 298444,
+    "leaves": 42053
+  },
+  "juxta_tuning_seconds": 16.865125745,
+  "ordinary_threshold": {
+    "8": 1000000000,
+    "44": 0.15,
+    "80": 0.15
+  },
+  "fresh": {
+    "audit": {
+      "8": {
+        "audit": {
+          "beneficial_budget_blocked": 561,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.4107537729998683,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43056,
+          "leaves": 1200
+        },
+        "depth": {
+          "0": 600
+        },
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "resource_limited": 224,
+        "seconds": 0.7596993770001319,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400
+        }
+      },
+      "44": {
+        "audit": {
+          "accepted": 405,
+          "beneficial_available_slot": 34,
+          "beneficial_budget_blocked": 242,
+          "beneficial_rejected": 69,
+          "harmful_accepted": 157,
+          "rejected": 155,
+          "single_route_comparisons": 560,
+          "unattempted": 640,
+          "wrong_single_choice": 221
+        },
+        "audit_seconds": 1.648098844999879,
+        "audit_work": {
+          "fit_calls": 1280,
+          "grid_fits": 22968,
+          "leaves": 640
+        },
+        "depth": {
+          "0": 40,
+          "1": 560
+        },
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "resource_limited": 224,
+        "seconds": 2.5129570440001316,
+        "work": {
+          "fit_calls": 5920,
+          "grid_fits": 24872,
+          "leaves": 2960
+        }
+      },
+      "80": {
+        "audit": {
+          "accepted": 572,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 120,
+          "harmful_accepted": 232,
+          "rejected": 251,
+          "single_route_comparisons": 297,
+          "unattempted": 377,
+          "wrong_single_choice": 112
+        },
+        "audit_seconds": 0.9582588379999208,
+        "audit_work": {
+          "fit_calls": 754,
+          "grid_fits": 13518,
+          "leaves": 377
+        },
+        "depth": {
+          "0": 40,
+          "1": 297,
+          "2": 263
+        },
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "resource_limited": 0,
+        "seconds": 3.1621905310000784,
+        "work": {
+          "fit_calls": 6446,
+          "grid_fits": 34322,
+          "leaves": 3223
+        }
+      }
+    },
+    "paired": {
+      "44_juxta_soft": {
+        "44_juxta_flat": {
+          "delta_mae_axle_minus_asof": 0,
+          "families": 100,
+          "percentile95": [
+            0,
+            0
+          ]
+        },
+        "44_matched_flat": {
+          "delta_mae_axle_minus_asof": -0.004661146431089846,
+          "families": 100,
+          "percentile95": [
+            -0.011765796379558687,
+            0.001329280777765567
+          ]
+        },
+        "r6c": {
+          "delta_mae_axle_minus_asof": 0.013397706247889735,
+          "families": 100,
+          "percentile95": [
+            -0.010777661547544936,
+            0.037057927602762365
+          ]
+        }
+      },
+      "80_juxta_soft": {
+        "80_juxta_flat": {
+          "delta_mae_axle_minus_asof": 0.006590448501754547,
+          "families": 100,
+          "percentile95": [
+            -0.0006325208573783757,
+            0.013779505477306457
+          ]
+        },
+        "80_matched_flat": {
+          "delta_mae_axle_minus_asof": 0.006457618491112251,
+          "families": 100,
+          "percentile95": [
+            -0.0012258594302291463,
+            0.014656320003954074
+          ]
+        },
+        "r6c": {
+          "delta_mae_axle_minus_asof": 0.021798473617429242,
+          "families": 100,
+          "percentile95": [
+            0.00010008394573672774,
+            0.04323344866299967
+          ]
+        }
+      },
+      "8_juxta_soft": {
+        "8_juxta_flat": {
+          "delta_mae_axle_minus_asof": 0,
+          "families": 100,
+          "percentile95": [
+            0,
+            0
+          ]
+        },
+        "8_matched_flat": {
+          "delta_mae_axle_minus_asof": 0,
+          "families": 100,
+          "percentile95": [
+            0,
+            0
+          ]
+        },
+        "r6c": {
+          "delta_mae_axle_minus_asof": 0.03248661136519876,
+          "families": 100,
+          "percentile95": [
+            0.003824749642439623,
+            0.061000003742292336
+          ]
+        }
+      }
+    },
+    "scores": {
+      "44_juxta_flat": {
+        "audit": {
+          "accepted": 405,
+          "beneficial_available_slot": 34,
+          "beneficial_budget_blocked": 242,
+          "beneficial_rejected": 69,
+          "harmful_accepted": 157,
+          "rejected": 155,
+          "single_route_comparisons": 560,
+          "unattempted": 640,
+          "wrong_single_choice": 221
+        },
+        "audit_seconds": 1.648098844999879,
+        "audit_work": {
+          "fit_calls": 1280,
+          "grid_fits": 22968,
+          "leaves": 640
+        },
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 40,
+          "1": 560
+        },
+        "groups": {
+          "existing": 0.4646562922712566,
+          "novel": 0.6279052058992481
+        },
+        "halfwidth": 1.2623442994369065,
+        "mae": 0.5299558577224532,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4056716176940487,
+          "aperiodic": 0.5767760351167035,
+          "burst": 0.3164112290784376,
+          "chirp": 0.7423554000782021,
+          "damped": 0.23000368370626872,
+          "dual": 0.40933054785702333,
+          "logistic_shift": 0.6391190405093574,
+          "mixture": 0.3540731427621875,
+          "phase_reset": 0.6166913712891389,
+          "pulse": 0.7933384031522969,
+          "sine": 0.34906704661469845,
+          "step": 0.4447885996299594,
+          "switch": 0.6107952492269473,
+          "triangle": 0.34326455233830555
+        },
+        "resource_limited": 224,
+        "rmse": 0.7284928444503609,
+        "seconds": 2.5129570440001316,
+        "selective_coverage": 0.8516666666666667,
+        "selective_mae": 0.5031040757885257,
+        "work": {
+          "fit_calls": 5920,
+          "grid_fits": 24872,
+          "leaves": 2960
+        }
+      },
+      "44_juxta_hard": {
+        "audit": {
+          "accepted": 405,
+          "beneficial_available_slot": 34,
+          "beneficial_budget_blocked": 242,
+          "beneficial_rejected": 69,
+          "harmful_accepted": 157,
+          "rejected": 155,
+          "single_route_comparisons": 560,
+          "unattempted": 640,
+          "wrong_single_choice": 221
+        },
+        "audit_seconds": 1.648098844999879,
+        "audit_work": {
+          "fit_calls": 1280,
+          "grid_fits": 22968,
+          "leaves": 640
+        },
+        "coverage90": 0.9066666666666666,
+        "depth": {
+          "0": 40,
+          "1": 560
+        },
+        "groups": {
+          "existing": 0.4639552984274177,
+          "novel": 0.6414661384630522
+        },
+        "halfwidth": 1.2734764902356983,
+        "mae": 0.5349596344416715,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.3989038741955448,
+          "aperiodic": 0.5548020775069464,
+          "burst": 0.31473442512546373,
+          "chirp": 0.7471610741657908,
+          "damped": 0.23906106852070805,
+          "dual": 0.40197052614060624,
+          "logistic_shift": 0.635941112256129,
+          "mixture": 0.35947780080236486,
+          "phase_reset": 0.6469911646699754,
+          "pulse": 0.7844736345209337,
+          "sine": 0.36926193006945746,
+          "step": 0.45518629489670076,
+          "switch": 0.5879005336975424,
+          "triangle": 0.35453034148695256
+        },
+        "resource_limited": 224,
+        "rmse": 0.7353337030251799,
+        "seconds": 2.5129570440001316,
+        "selective_coverage": 0.8516666666666667,
+        "selective_mae": 0.508205609666836,
+        "work": {
+          "fit_calls": 5920,
+          "grid_fits": 24872,
+          "leaves": 2960
+        }
+      },
+      "44_juxta_pyramid": {
+        "audit": {
+          "accepted": 405,
+          "beneficial_available_slot": 34,
+          "beneficial_budget_blocked": 242,
+          "beneficial_rejected": 69,
+          "harmful_accepted": 157,
+          "rejected": 155,
+          "single_route_comparisons": 560,
+          "unattempted": 640,
+          "wrong_single_choice": 221
+        },
+        "audit_seconds": 1.648098844999879,
+        "audit_work": {
+          "fit_calls": 1280,
+          "grid_fits": 22968,
+          "leaves": 640
+        },
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 40,
+          "1": 560
+        },
+        "groups": {
+          "existing": 0.4646562922712566,
+          "novel": 0.6279052058992481
+        },
+        "halfwidth": 1.2623442994369065,
+        "mae": 0.5299558577224532,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4056716176940487,
+          "aperiodic": 0.5767760351167035,
+          "burst": 0.3164112290784376,
+          "chirp": 0.7423554000782021,
+          "damped": 0.23000368370626872,
+          "dual": 0.40933054785702333,
+          "logistic_shift": 0.6391190405093574,
+          "mixture": 0.3540731427621875,
+          "phase_reset": 0.6166913712891389,
+          "pulse": 0.7933384031522969,
+          "sine": 0.34906704661469845,
+          "step": 0.4447885996299594,
+          "switch": 0.6107952492269473,
+          "triangle": 0.34326455233830555
+        },
+        "resource_limited": 224,
+        "rmse": 0.7284928444503609,
+        "seconds": 2.5129570440001316,
+        "selective_coverage": 0.8516666666666667,
+        "selective_mae": 0.5031040757885257,
+        "work": {
+          "fit_calls": 5920,
+          "grid_fits": 24872,
+          "leaves": 2960
+        }
+      },
+      "44_juxta_soft": {
+        "audit": {
+          "accepted": 405,
+          "beneficial_available_slot": 34,
+          "beneficial_budget_blocked": 242,
+          "beneficial_rejected": 69,
+          "harmful_accepted": 157,
+          "rejected": 155,
+          "single_route_comparisons": 560,
+          "unattempted": 640,
+          "wrong_single_choice": 221
+        },
+        "audit_seconds": 1.648098844999879,
+        "audit_work": {
+          "fit_calls": 1280,
+          "grid_fits": 22968,
+          "leaves": 640
+        },
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 40,
+          "1": 560
+        },
+        "groups": {
+          "existing": 0.4646562922712566,
+          "novel": 0.6279052058992481
+        },
+        "halfwidth": 1.2623442994369065,
+        "mae": 0.5299558577224532,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4056716176940487,
+          "aperiodic": 0.5767760351167035,
+          "burst": 0.3164112290784376,
+          "chirp": 0.7423554000782021,
+          "damped": 0.23000368370626872,
+          "dual": 0.40933054785702333,
+          "logistic_shift": 0.6391190405093574,
+          "mixture": 0.3540731427621875,
+          "phase_reset": 0.6166913712891389,
+          "pulse": 0.7933384031522969,
+          "sine": 0.34906704661469845,
+          "step": 0.4447885996299594,
+          "switch": 0.6107952492269473,
+          "triangle": 0.34326455233830555
+        },
+        "resource_limited": 224,
+        "rmse": 0.7284928444503609,
+        "seconds": 2.5129570440001316,
+        "selective_coverage": 0.8516666666666667,
+        "selective_mae": 0.5031040757885257,
+        "work": {
+          "fit_calls": 5920,
+          "grid_fits": 24872,
+          "leaves": 2960
+        }
+      },
+      "44_matched_flat": {
+        "audit": {},
+        "audit_seconds": 0,
+        "audit_work": {},
+        "coverage90": 0.9033333333333333,
+        "depth": {
+          "0": 40,
+          "1": 560
+        },
+        "groups": {
+          "existing": 0.46557776633797987,
+          "novel": 0.6381758608768878
+        },
+        "halfwidth": 1.2335954658141874,
+        "mae": 0.5346170041535431,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4047890527454108,
+          "aperiodic": 0.5948134324025605,
+          "burst": 0.3164112290784376,
+          "chirp": 0.727537373574173,
+          "damped": 0.23201355992109446,
+          "dual": 0.41305671554543844,
+          "logistic_shift": 0.6470714772395564,
+          "mixture": 0.35378004035595084,
+          "phase_reset": 0.6292802445142193,
+          "pulse": 0.7924170861770012,
+          "sine": 0.3460385071547356,
+          "step": 0.4464177062978827,
+          "switch": 0.6279078843376452,
+          "triangle": 0.331750608465428
+        },
+        "resource_limited": 224,
+        "rmse": 0.7292886331471075,
+        "seconds": 2.5973366810000016,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.5090960504733076,
+        "work": {
+          "fit_calls": 5920,
+          "grid_fits": 24872,
+          "leaves": 2960
+        }
+      },
+      "44_ordinary": {
+        "coverage90": 0.9133333333333333,
+        "groups": {
+          "existing": 0.4811459216365594,
+          "novel": 0.6340485024656036
+        },
+        "halfwidth": 1.2772049261704113,
+        "mae": 0.5423069539681771,
+        "per_type": {
+          "am": 0.4050059356138949,
+          "aperiodic": 0.5557643657473481,
+          "burst": 0.3558100713426896,
+          "chirp": 0.73626414229021,
+          "damped": 0.2955578777614229,
+          "dual": 0.4198124895280224,
+          "logistic_shift": 0.6337942539142135,
+          "mixture": 0.39173371392550355,
+          "phase_reset": 0.6343027510169936,
+          "pulse": 0.8043027534541771,
+          "sine": 0.39771520232633983,
+          "step": 0.42381246818224017,
+          "switch": 0.6106870598626088,
+          "triangle": 0.377284979604255
+        },
+        "rmse": 0.7388637888774757,
+        "seconds": 1.3118618459999993,
+        "selective_coverage": 0.855,
+        "selective_mae": 0.5189573749256331,
+        "work": {
+          "fit_calls": 5204,
+          "grid_fits": 12038,
+          "leaves": 2602
+        }
+      },
+      "80_juxta_flat": {
+        "audit": {
+          "accepted": 572,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 120,
+          "harmful_accepted": 232,
+          "rejected": 251,
+          "single_route_comparisons": 297,
+          "unattempted": 377,
+          "wrong_single_choice": 112
+        },
+        "audit_seconds": 0.9582588379999208,
+        "audit_work": {
+          "fit_calls": 754,
+          "grid_fits": 13518,
+          "leaves": 377
+        },
+        "coverage90": 0.91,
+        "depth": {
+          "0": 40,
+          "1": 297,
+          "2": 263
+        },
+        "groups": {
+          "existing": 0.463977663727655,
+          "novel": 0.6334489458841129
+        },
+        "halfwidth": 1.2680545034331694,
+        "mae": 0.5317661765902382,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.40692908442629355,
+          "aperiodic": 0.6356180150092118,
+          "burst": 0.3238246514254994,
+          "chirp": 0.7278153716669118,
+          "damped": 0.22897534478607118,
+          "dual": 0.4037083791676763,
+          "logistic_shift": 0.6459097454062657,
+          "mixture": 0.3616497534072378,
+          "phase_reset": 0.6209881463619603,
+          "pulse": 0.7840523371363133,
+          "sine": 0.3587319867350156,
+          "step": 0.45418508278573344,
+          "switch": 0.5619662283763488,
+          "triangle": 0.3202757298095467
+        },
+        "resource_limited": 0,
+        "rmse": 0.7321801084898488,
+        "seconds": 3.1621905310000784,
+        "selective_coverage": 0.8483333333333334,
+        "selective_mae": 0.5172212163326408,
+        "work": {
+          "fit_calls": 6446,
+          "grid_fits": 34322,
+          "leaves": 3223
+        }
+      },
+      "80_juxta_hard": {
+        "audit": {
+          "accepted": 572,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 120,
+          "harmful_accepted": 232,
+          "rejected": 251,
+          "single_route_comparisons": 297,
+          "unattempted": 377,
+          "wrong_single_choice": 112
+        },
+        "audit_seconds": 0.9582588379999208,
+        "audit_work": {
+          "fit_calls": 754,
+          "grid_fits": 13518,
+          "leaves": 377
+        },
+        "coverage90": 0.9083333333333333,
+        "depth": {
+          "0": 40,
+          "1": 297,
+          "2": 263
+        },
+        "groups": {
+          "existing": 0.46405042711432304,
+          "novel": 0.6498159220584973
+        },
+        "halfwidth": 1.2734764902356983,
+        "mae": 0.5383566250919927,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4078814985518371,
+          "aperiodic": 0.5890328946460618,
+          "burst": 0.3221478474725255,
+          "chirp": 0.7407583026241291,
+          "damped": 0.23174844727233518,
+          "dual": 0.39323326799030717,
+          "logistic_shift": 0.6477565846918175,
+          "mixture": 0.362875846099214,
+          "phase_reset": 0.651875259425177,
+          "pulse": 0.7856827357725169,
+          "sine": 0.3688647999637234,
+          "step": 0.45248514104126875,
+          "switch": 0.5652682509325437,
+          "triangle": 0.3486260930054137
+        },
+        "resource_limited": 0,
+        "rmse": 0.7408565300522842,
+        "seconds": 3.1621905310000784,
+        "selective_coverage": 0.8483333333333334,
+        "selective_mae": 0.5226900204420711,
+        "work": {
+          "fit_calls": 6446,
+          "grid_fits": 34322,
+          "leaves": 3223
+        }
+      },
+      "80_juxta_pyramid": {
+        "audit": {
+          "accepted": 572,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 120,
+          "harmful_accepted": 232,
+          "rejected": 251,
+          "single_route_comparisons": 297,
+          "unattempted": 377,
+          "wrong_single_choice": 112
+        },
+        "audit_seconds": 0.9582588379999208,
+        "audit_work": {
+          "fit_calls": 754,
+          "grid_fits": 13518,
+          "leaves": 377
+        },
+        "coverage90": 0.9033333333333333,
+        "depth": {
+          "0": 40,
+          "1": 297,
+          "2": 263
+        },
+        "groups": {
+          "existing": 0.46753711177958207,
+          "novel": 0.6498292810560232
+        },
+        "halfwidth": 1.2678796293650403,
+        "mae": 0.5404539794901585,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4163639913021124,
+          "aperiodic": 0.5888923723475984,
+          "burst": 0.3307244418689775,
+          "chirp": 0.7402285378967625,
+          "damped": 0.2341813857769995,
+          "dual": 0.39341030042567077,
+          "logistic_shift": 0.65104625159786,
+          "mixture": 0.3797577851258152,
+          "phase_reset": 0.6486123105141864,
+          "pulse": 0.8104802998311724,
+          "sine": 0.3622109668628065,
+          "step": 0.4449552555699649,
+          "switch": 0.5579178899729735,
+          "triangle": 0.3513221143741313
+        },
+        "resource_limited": 0,
+        "rmse": 0.7444279230108113,
+        "seconds": 3.1621905310000784,
+        "selective_coverage": 0.8483333333333334,
+        "selective_mae": 0.5258757062159896,
+        "work": {
+          "fit_calls": 6446,
+          "grid_fits": 34322,
+          "leaves": 3223
+        }
+      },
+      "80_juxta_soft": {
+        "audit": {
+          "accepted": 572,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 120,
+          "harmful_accepted": 232,
+          "rejected": 251,
+          "single_route_comparisons": 297,
+          "unattempted": 377,
+          "wrong_single_choice": 112
+        },
+        "audit_seconds": 0.9582588379999208,
+        "audit_work": {
+          "fit_calls": 754,
+          "grid_fits": 13518,
+          "leaves": 377
+        },
+        "coverage90": 0.9083333333333333,
+        "depth": {
+          "0": 40,
+          "1": 297,
+          "2": 263
+        },
+        "groups": {
+          "existing": 0.46405042711432304,
+          "novel": 0.6498159220584973
+        },
+        "halfwidth": 1.2734764902356983,
+        "mae": 0.5383566250919927,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4078814985518371,
+          "aperiodic": 0.5890328946460618,
+          "burst": 0.3221478474725255,
+          "chirp": 0.7407583026241291,
+          "damped": 0.23174844727233518,
+          "dual": 0.39323326799030717,
+          "logistic_shift": 0.6477565846918175,
+          "mixture": 0.362875846099214,
+          "phase_reset": 0.651875259425177,
+          "pulse": 0.7856827357725169,
+          "sine": 0.3688647999637234,
+          "step": 0.45248514104126875,
+          "switch": 0.5652682509325437,
+          "triangle": 0.3486260930054137
+        },
+        "resource_limited": 0,
+        "rmse": 0.7408565300522842,
+        "seconds": 3.1621905310000784,
+        "selective_coverage": 0.8483333333333334,
+        "selective_mae": 0.5226900204420711,
+        "work": {
+          "fit_calls": 6446,
+          "grid_fits": 34322,
+          "leaves": 3223
+        }
+      },
+      "80_matched_flat": {
+        "audit": {},
+        "audit_seconds": 0,
+        "audit_work": {},
+        "coverage90": 0.9083333333333333,
+        "depth": {
+          "0": 40,
+          "1": 297,
+          "2": 263
+        },
+        "groups": {
+          "existing": 0.4614052080180372,
+          "novel": 0.6376397044751454
+        },
+        "halfwidth": 1.2680545034331694,
+        "mae": 0.5318990066008805,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.40657304211357126,
+          "aperiodic": 0.6332753253929919,
+          "burst": 0.3238246514254994,
+          "chirp": 0.7278153716669118,
+          "damped": 0.2333583749312365,
+          "dual": 0.40520744811504866,
+          "logistic_shift": 0.6511184938024425,
+          "mixture": 0.3555955328843943,
+          "phase_reset": 0.6241609151478483,
+          "pulse": 0.7826002193587148,
+          "sine": 0.35340009312935655,
+          "step": 0.4346169039191671,
+          "switch": 0.5621505427853907,
+          "triangle": 0.31844499049416325
+        },
+        "resource_limited": 0,
+        "rmse": 0.7306564727605945,
+        "seconds": 3.2328401709999923,
+        "selective_coverage": 0.8483333333333334,
+        "selective_mae": 0.5178149976662899,
+        "work": {
+          "fit_calls": 6446,
+          "grid_fits": 34322,
+          "leaves": 3223
+        }
+      },
+      "80_ordinary": {
+        "coverage90": 0.9083333333333333,
+        "groups": {
+          "existing": 0.4779079772639886,
+          "novel": 0.6410886163490008
+        },
+        "halfwidth": 1.273755988551661,
+        "mae": 0.5431802328979936,
+        "per_type": {
+          "am": 0.4110994658042085,
+          "aperiodic": 0.5903105374006085,
+          "burst": 0.3558100713426896,
+          "chirp": 0.7182134152830556,
+          "damped": 0.28647968209476676,
+          "dual": 0.4170274709162879,
+          "logistic_shift": 0.6436519734480509,
+          "mixture": 0.3924571103203657,
+          "phase_reset": 0.6385252592499508,
+          "pulse": 0.7983004154999122,
+          "sine": 0.41436566114088647,
+          "step": 0.42348189902581257,
+          "switch": 0.5718855784576167,
+          "triangle": 0.355464419881653
+        },
+        "rmse": 0.7403828195664868,
+        "seconds": 1.6874668029999782,
+        "selective_coverage": 0.8516666666666667,
+        "selective_mae": 0.5293857857287237,
+        "work": {
+          "fit_calls": 5478,
+          "grid_fits": 16952,
+          "leaves": 2739
+        }
+      },
+      "8_juxta_flat": {
+        "audit": {
+          "beneficial_budget_blocked": 561,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.4107537729998683,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43056,
+          "leaves": 1200
+        },
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.4900760775512081,
+          "novel": 0.6374977907725935
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5490447628397622,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4084935325190206,
+          "aperiodic": 0.5248195285934935,
+          "burst": 0.35429499556180205,
+          "chirp": 0.7595442473229194,
+          "damped": 0.3225349237958494,
+          "dual": 0.41281709188017146,
+          "logistic_shift": 0.634076452977226,
+          "mixture": 0.3933911537476154,
+          "phase_reset": 0.6409191285679608,
+          "pulse": 0.793618216726735,
+          "sine": 0.4473783266587375,
+          "step": 0.4306645492486078,
+          "switch": 0.6505212242536265,
+          "triangle": 0.38283514030591864
+        },
+        "resource_limited": 224,
+        "rmse": 0.751670088875323,
+        "seconds": 0.7596993770001319,
+        "selective_coverage": 0.8383333333333334,
+        "selective_mae": 0.5209871164308748,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400
+        }
+      },
+      "8_juxta_hard": {
+        "audit": {
+          "beneficial_budget_blocked": 561,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.4107537729998683,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43056,
+          "leaves": 1200
+        },
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.4900760775512081,
+          "novel": 0.6374977907725935
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5490447628397622,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4084935325190206,
+          "aperiodic": 0.5248195285934935,
+          "burst": 0.35429499556180205,
+          "chirp": 0.7595442473229194,
+          "damped": 0.3225349237958494,
+          "dual": 0.41281709188017146,
+          "logistic_shift": 0.634076452977226,
+          "mixture": 0.3933911537476154,
+          "phase_reset": 0.6409191285679608,
+          "pulse": 0.793618216726735,
+          "sine": 0.4473783266587375,
+          "step": 0.4306645492486078,
+          "switch": 0.6505212242536265,
+          "triangle": 0.38283514030591864
+        },
+        "resource_limited": 224,
+        "rmse": 0.751670088875323,
+        "seconds": 0.7596993770001319,
+        "selective_coverage": 0.8383333333333334,
+        "selective_mae": 0.5209871164308748,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400
+        }
+      },
+      "8_juxta_pyramid": {
+        "audit": {
+          "beneficial_budget_blocked": 561,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.4107537729998683,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43056,
+          "leaves": 1200
+        },
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.4900760775512081,
+          "novel": 0.6374977907725935
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5490447628397622,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4084935325190206,
+          "aperiodic": 0.5248195285934935,
+          "burst": 0.35429499556180205,
+          "chirp": 0.7595442473229194,
+          "damped": 0.3225349237958494,
+          "dual": 0.41281709188017146,
+          "logistic_shift": 0.634076452977226,
+          "mixture": 0.3933911537476154,
+          "phase_reset": 0.6409191285679608,
+          "pulse": 0.793618216726735,
+          "sine": 0.4473783266587375,
+          "step": 0.4306645492486078,
+          "switch": 0.6505212242536265,
+          "triangle": 0.38283514030591864
+        },
+        "resource_limited": 224,
+        "rmse": 0.751670088875323,
+        "seconds": 0.7596993770001319,
+        "selective_coverage": 0.8383333333333334,
+        "selective_mae": 0.5209871164308748,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400
+        }
+      },
+      "8_juxta_soft": {
+        "audit": {
+          "beneficial_budget_blocked": 561,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.4107537729998683,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43056,
+          "leaves": 1200
+        },
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.4900760775512081,
+          "novel": 0.6374977907725935
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5490447628397622,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4084935325190206,
+          "aperiodic": 0.5248195285934935,
+          "burst": 0.35429499556180205,
+          "chirp": 0.7595442473229194,
+          "damped": 0.3225349237958494,
+          "dual": 0.41281709188017146,
+          "logistic_shift": 0.634076452977226,
+          "mixture": 0.3933911537476154,
+          "phase_reset": 0.6409191285679608,
+          "pulse": 0.793618216726735,
+          "sine": 0.4473783266587375,
+          "step": 0.4306645492486078,
+          "switch": 0.6505212242536265,
+          "triangle": 0.38283514030591864
+        },
+        "resource_limited": 224,
+        "rmse": 0.751670088875323,
+        "seconds": 0.7596993770001319,
+        "selective_coverage": 0.8383333333333334,
+        "selective_mae": 0.5209871164308748,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400
+        }
+      },
+      "8_matched_flat": {
+        "audit": {},
+        "audit_seconds": 0,
+        "audit_work": {},
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.4900760775512081,
+          "novel": 0.6374977907725935
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5490447628397622,
+        "modes": {
+          "COLD": 224,
+          "HOT": 171,
+          "WARM": 205
+        },
+        "per_type": {
+          "am": 0.4084935325190206,
+          "aperiodic": 0.5248195285934935,
+          "burst": 0.35429499556180205,
+          "chirp": 0.7595442473229194,
+          "damped": 0.3225349237958494,
+          "dual": 0.41281709188017146,
+          "logistic_shift": 0.634076452977226,
+          "mixture": 0.3933911537476154,
+          "phase_reset": 0.6409191285679608,
+          "pulse": 0.793618216726735,
+          "sine": 0.4473783266587375,
+          "step": 0.4306645492486078,
+          "switch": 0.6505212242536265,
+          "triangle": 0.38283514030591864
+        },
+        "resource_limited": 224,
+        "rmse": 0.751670088875323,
+        "seconds": 0.7413996439999977,
+        "selective_coverage": 0.8383333333333334,
+        "selective_mae": 0.5209871164308748,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400
+        }
+      },
+      "8_ordinary": {
+        "coverage90": 0.9133333333333333,
+        "groups": {
+          "existing": 0.4900760775512081,
+          "novel": 0.6374977907725935
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5490447628397622,
+        "per_type": {
+          "am": 0.4084935325190206,
+          "aperiodic": 0.5248195285934935,
+          "burst": 0.35429499556180205,
+          "chirp": 0.7595442473229194,
+          "damped": 0.3225349237958494,
+          "dual": 0.41281709188017146,
+          "logistic_shift": 0.634076452977226,
+          "mixture": 0.3933911537476154,
+          "phase_reset": 0.6409191285679608,
+          "pulse": 0.793618216726735,
+          "sine": 0.4473783266587375,
+          "step": 0.4306645492486078,
+          "switch": 0.6505212242536265,
+          "triangle": 0.38283514030591864
+        },
+        "rmse": 0.751670088875323,
+        "seconds": 0.668820310000001,
+        "selective_coverage": 0.8383333333333334,
+        "selective_mae": 0.5209871164308748,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400
+        }
+      },
+      "full_six": {
+        "coverage90": 0.8983333333333333,
+        "groups": {
+          "existing": 0.453341334320936,
+          "novel": 0.6275127320385132
+        },
+        "halfwidth": 1.223297624607083,
+        "mae": 0.5230098934079669,
+        "per_type": {
+          "am": 0.4012995889204622,
+          "aperiodic": 0.6380876397560559,
+          "burst": 0.3026157986698795,
+          "chirp": 0.717680441841751,
+          "damped": 0.21354650234642056,
+          "dual": 0.3822128992043831,
+          "logistic_shift": 0.6441706238705974,
+          "mixture": 0.35296828794730023,
+          "phase_reset": 0.610854840206429,
+          "pulse": 0.7861357903509937,
+          "sine": 0.3441664353964563,
+          "step": 0.4254147465829263,
+          "switch": 0.5630607390441653,
+          "triangle": 0.31290714179043766
+        },
+        "rmse": 0.7222874848975788,
+        "seconds": 4.009507428999996,
+        "selective_coverage": 0.8466666666666667,
+        "selective_mae": 0.5067470027165438,
+        "work": {
+          "fit_calls": 7200,
+          "grid_fits": 47840,
+          "leaves": 3600
+        }
+      },
+      "r6c": {
+        "coverage90": 0.915,
+        "groups": {
+          "existing": 0.4418959025842319,
+          "novel": 0.6285515248100608
+        },
+        "halfwidth": 1.2840827741417113,
+        "mae": 0.5165581514745635,
+        "per_type": {
+          "am": 0.4479215650744329,
+          "aperiodic": 0.4557315315966733,
+          "burst": 0.36669339487217595,
+          "chirp": 0.7060389400044647,
+          "damped": 0.24361093269733047,
+          "dual": 0.34549214928720756,
+          "logistic_shift": 0.6165076561149798,
+          "mixture": 0.38009472309967346,
+          "phase_reset": 0.6405953935051418,
+          "pulse": 0.8340907303480442,
+          "sine": 0.293155795234965,
+          "step": 0.3863309259493567,
+          "switch": 0.5489583442919569,
+          "triangle": 0.2946317985545018
+        },
+        "rmse": 0.7283845796410247,
+        "seconds": 3.958952848999999,
+        "selective_coverage": 1,
+        "selective_mae": 0.5165581514745635,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 45600,
+          "leaves": 2400
+        }
+      },
+      "r6f_learned80": {
+        "coverage90": 0.9016666666666666,
+        "groups": {
+          "existing": 0.4597449969083915,
+          "novel": 0.6252009015067671
+        },
+        "halfwidth": 1.223297624607083,
+        "mae": 0.5259273587477418,
+        "per_type": {
+          "am": 0.40476963613525335,
+          "aperiodic": 0.589623704246006,
+          "burst": 0.3341681083879223,
+          "chirp": 0.7280672284853992,
+          "damped": 0.22299424765859835,
+          "dual": 0.3984488480246608,
+          "logistic_shift": 0.6355015252412478,
+          "mixture": 0.364578698762505,
+          "phase_reset": 0.6149002777722863,
+          "pulse": 0.7931060479542732,
+          "sine": 0.3447230858505665,
+          "step": 0.43628981274961887,
+          "switch": 0.5623219608743174,
+          "triangle": 0.33784858377157695
+        },
+        "rmse": 0.7238323899017164,
+        "seconds": 3.215672060000003,
+        "selective_coverage": 0.845,
+        "selective_mae": 0.5073572478821129,
+        "work": {
+          "fit_calls": 6504,
+          "grid_fits": 35402,
+          "leaves": 3252
+        }
+      },
+      "r6f_standard44": {
+        "coverage90": 0.9033333333333333,
+        "groups": {
+          "existing": 0.46661687700115856,
+          "novel": 0.6355747865632331
+        },
+        "halfwidth": 1.2335954658141874,
+        "mae": 0.5342000408259884,
+        "per_type": {
+          "am": 0.4078504940324034,
+          "aperiodic": 0.5916863741196416,
+          "burst": 0.32576228418800823,
+          "chirp": 0.7171780214464464,
+          "damped": 0.2343301127915119,
+          "dual": 0.41888326943495846,
+          "logistic_shift": 0.6419130950250397,
+          "mixture": 0.34496238831437886,
+          "phase_reset": 0.6292364781014264,
+          "pulse": 0.7952468264009934,
+          "sine": 0.3460385071547356,
+          "step": 0.44492906253408,
+          "switch": 0.6372733630598619,
+          "triangle": 0.3352618205368828
+        },
+        "rmse": 0.7287571733279293,
+        "seconds": 2.556659394999997,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.5086074215738295,
+        "work": {
+          "fit_calls": 5916,
+          "grid_fits": 24818,
+          "leaves": 2958
+        }
+      }
+    }
+  },
+  "replay": {
+    "audit": {
+      "8": {
+        "audit": {
+          "beneficial_budget_blocked": 578,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.317307434000071,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43128,
+          "leaves": 1200
+        },
+        "depth": {
+          "0": 600
+        },
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "resource_limited": 222,
+        "seconds": 0.735654775999933,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4792,
+          "leaves": 2400
+        }
+      },
+      "44": {
+        "audit": {
+          "accepted": 382,
+          "beneficial_available_slot": 55,
+          "beneficial_budget_blocked": 229,
+          "beneficial_rejected": 74,
+          "harmful_accepted": 125,
+          "rejected": 140,
+          "single_route_comparisons": 522,
+          "unattempted": 678,
+          "wrong_single_choice": 192
+        },
+        "audit_seconds": 1.7392816600001737,
+        "audit_work": {
+          "fit_calls": 1356,
+          "grid_fits": 24354,
+          "leaves": 678
+        },
+        "depth": {
+          "0": 78,
+          "1": 522
+        },
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "resource_limited": 222,
+        "seconds": 2.332530403999826,
+        "work": {
+          "fit_calls": 5844,
+          "grid_fits": 23566,
+          "leaves": 2922
+        }
+      },
+      "80": {
+        "audit": {
+          "accepted": 549,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 115,
+          "harmful_accepted": 190,
+          "rejected": 231,
+          "single_route_comparisons": 264,
+          "unattempted": 420,
+          "wrong_single_choice": 88
+        },
+        "audit_seconds": 1.0982212990000875,
+        "audit_work": {
+          "fit_calls": 840,
+          "grid_fits": 15084,
+          "leaves": 420
+        },
+        "depth": {
+          "0": 78,
+          "1": 264,
+          "2": 258
+        },
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "resource_limited": 0,
+        "seconds": 3.044913362999921,
+        "work": {
+          "fit_calls": 6360,
+          "grid_fits": 32836,
+          "leaves": 3180
+        }
+      }
+    },
+    "paired": {
+      "44_juxta_soft": {
+        "44_juxta_flat": {
+          "delta_mae_axle_minus_asof": 0,
+          "families": 100,
+          "percentile95": [
+            0,
+            0
+          ]
+        },
+        "44_matched_flat": {
+          "delta_mae_axle_minus_asof": 0.0012273615399262907,
+          "families": 100,
+          "percentile95": [
+            -0.00481771130937971,
+            0.007291550700685779
+          ]
+        },
+        "r6c": {
+          "delta_mae_axle_minus_asof": 0.001383646680040158,
+          "families": 100,
+          "percentile95": [
+            -0.020014321937318957,
+            0.02180431545911841
+          ]
+        }
+      },
+      "80_juxta_soft": {
+        "80_juxta_flat": {
+          "delta_mae_axle_minus_asof": 0.005263336430628174,
+          "families": 100,
+          "percentile95": [
+            -0.003501192882692863,
+            0.013610168297292434
+          ]
+        },
+        "80_matched_flat": {
+          "delta_mae_axle_minus_asof": 0.005290737559443234,
+          "families": 100,
+          "percentile95": [
+            -0.0034927857856898712,
+            0.013945513898092142
+          ]
+        },
+        "r6c": {
+          "delta_mae_axle_minus_asof": 0.004520336485427859,
+          "families": 100,
+          "percentile95": [
+            -0.01634513653550229,
+            0.023840821064115513
+          ]
+        }
+      },
+      "8_juxta_soft": {
+        "8_juxta_flat": {
+          "delta_mae_axle_minus_asof": 0,
+          "families": 100,
+          "percentile95": [
+            0,
+            0
+          ]
+        },
+        "8_matched_flat": {
+          "delta_mae_axle_minus_asof": 0,
+          "families": 100,
+          "percentile95": [
+            0,
+            0
+          ]
+        },
+        "r6c": {
+          "delta_mae_axle_minus_asof": 0.0378994135266365,
+          "families": 100,
+          "percentile95": [
+            0.005918606121733705,
+            0.06833358292374257
+          ]
+        }
+      }
+    },
+    "scores": {
+      "44_juxta_flat": {
+        "audit": {
+          "accepted": 382,
+          "beneficial_available_slot": 55,
+          "beneficial_budget_blocked": 229,
+          "beneficial_rejected": 74,
+          "harmful_accepted": 125,
+          "rejected": 140,
+          "single_route_comparisons": 522,
+          "unattempted": 678,
+          "wrong_single_choice": 192
+        },
+        "audit_seconds": 1.7392816600001737,
+        "audit_work": {
+          "fit_calls": 1356,
+          "grid_fits": 24354,
+          "leaves": 678
+        },
+        "coverage90": 0.9266666666666666,
+        "depth": {
+          "0": 78,
+          "1": 522
+        },
+        "groups": {
+          "existing": 0.4993950835280379
+        },
+        "halfwidth": 1.2623442994369065,
+        "mae": 0.4993950835280379,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3288648598436028,
+          "aperiodic": 0.4369769772243349,
+          "burst": 0.39733216006527894,
+          "chirp": 0.5920913940252739,
+          "damped": 0.29274005658615676,
+          "dual": 0.46140536018324074,
+          "mixture": 0.4450125117297961,
+          "pulse": 0.6597711656234555,
+          "sine": 0.4417080807912754,
+          "step": 0.494894099262187,
+          "switch": 0.7985003069437044,
+          "triangle": 0.5073799932486119
+        },
+        "resource_limited": 222,
+        "rmse": 0.6690796026610724,
+        "seconds": 2.332530403999826,
+        "selective_coverage": 0.85,
+        "selective_mae": 0.45964545661922723,
+        "work": {
+          "fit_calls": 5844,
+          "grid_fits": 23566,
+          "leaves": 2922
+        }
+      },
+      "44_juxta_hard": {
+        "audit": {
+          "accepted": 382,
+          "beneficial_available_slot": 55,
+          "beneficial_budget_blocked": 229,
+          "beneficial_rejected": 74,
+          "harmful_accepted": 125,
+          "rejected": 140,
+          "single_route_comparisons": 522,
+          "unattempted": 678,
+          "wrong_single_choice": 192
+        },
+        "audit_seconds": 1.7392816600001737,
+        "audit_work": {
+          "fit_calls": 1356,
+          "grid_fits": 24354,
+          "leaves": 678
+        },
+        "coverage90": 0.925,
+        "depth": {
+          "0": 78,
+          "1": 522
+        },
+        "groups": {
+          "existing": 0.5067433624175381
+        },
+        "halfwidth": 1.2734764902356983,
+        "mae": 0.5067433624175381,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.34269817792047275,
+          "aperiodic": 0.42403522802538474,
+          "burst": 0.3973587228569211,
+          "chirp": 0.6004718509280534,
+          "damped": 0.31610566768859566,
+          "dual": 0.4599616540345348,
+          "mixture": 0.4745819252011924,
+          "pulse": 0.669578080465551,
+          "sine": 0.4462024265666929,
+          "step": 0.5166977491703727,
+          "switch": 0.790448841031005,
+          "triangle": 0.5180631753177575
+        },
+        "resource_limited": 222,
+        "rmse": 0.6770534253547733,
+        "seconds": 2.332530403999826,
+        "selective_coverage": 0.85,
+        "selective_mae": 0.4662623513711604,
+        "work": {
+          "fit_calls": 5844,
+          "grid_fits": 23566,
+          "leaves": 2922
+        }
+      },
+      "44_juxta_pyramid": {
+        "audit": {
+          "accepted": 382,
+          "beneficial_available_slot": 55,
+          "beneficial_budget_blocked": 229,
+          "beneficial_rejected": 74,
+          "harmful_accepted": 125,
+          "rejected": 140,
+          "single_route_comparisons": 522,
+          "unattempted": 678,
+          "wrong_single_choice": 192
+        },
+        "audit_seconds": 1.7392816600001737,
+        "audit_work": {
+          "fit_calls": 1356,
+          "grid_fits": 24354,
+          "leaves": 678
+        },
+        "coverage90": 0.9266666666666666,
+        "depth": {
+          "0": 78,
+          "1": 522
+        },
+        "groups": {
+          "existing": 0.4993950835280379
+        },
+        "halfwidth": 1.2623442994369065,
+        "mae": 0.4993950835280379,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3288648598436028,
+          "aperiodic": 0.4369769772243349,
+          "burst": 0.39733216006527894,
+          "chirp": 0.5920913940252739,
+          "damped": 0.29274005658615676,
+          "dual": 0.46140536018324074,
+          "mixture": 0.4450125117297961,
+          "pulse": 0.6597711656234555,
+          "sine": 0.4417080807912754,
+          "step": 0.494894099262187,
+          "switch": 0.7985003069437044,
+          "triangle": 0.5073799932486119
+        },
+        "resource_limited": 222,
+        "rmse": 0.6690796026610724,
+        "seconds": 2.332530403999826,
+        "selective_coverage": 0.85,
+        "selective_mae": 0.45964545661922723,
+        "work": {
+          "fit_calls": 5844,
+          "grid_fits": 23566,
+          "leaves": 2922
+        }
+      },
+      "44_juxta_soft": {
+        "audit": {
+          "accepted": 382,
+          "beneficial_available_slot": 55,
+          "beneficial_budget_blocked": 229,
+          "beneficial_rejected": 74,
+          "harmful_accepted": 125,
+          "rejected": 140,
+          "single_route_comparisons": 522,
+          "unattempted": 678,
+          "wrong_single_choice": 192
+        },
+        "audit_seconds": 1.7392816600001737,
+        "audit_work": {
+          "fit_calls": 1356,
+          "grid_fits": 24354,
+          "leaves": 678
+        },
+        "coverage90": 0.9266666666666666,
+        "depth": {
+          "0": 78,
+          "1": 522
+        },
+        "groups": {
+          "existing": 0.4993950835280379
+        },
+        "halfwidth": 1.2623442994369065,
+        "mae": 0.4993950835280379,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3288648598436028,
+          "aperiodic": 0.4369769772243349,
+          "burst": 0.39733216006527894,
+          "chirp": 0.5920913940252739,
+          "damped": 0.29274005658615676,
+          "dual": 0.46140536018324074,
+          "mixture": 0.4450125117297961,
+          "pulse": 0.6597711656234555,
+          "sine": 0.4417080807912754,
+          "step": 0.494894099262187,
+          "switch": 0.7985003069437044,
+          "triangle": 0.5073799932486119
+        },
+        "resource_limited": 222,
+        "rmse": 0.6690796026610724,
+        "seconds": 2.332530403999826,
+        "selective_coverage": 0.85,
+        "selective_mae": 0.45964545661922723,
+        "work": {
+          "fit_calls": 5844,
+          "grid_fits": 23566,
+          "leaves": 2922
+        }
+      },
+      "44_matched_flat": {
+        "audit": {},
+        "audit_seconds": 0,
+        "audit_work": {},
+        "coverage90": 0.9283333333333333,
+        "depth": {
+          "0": 78,
+          "1": 522
+        },
+        "groups": {
+          "existing": 0.4981677219881116
+        },
+        "halfwidth": 1.2335954658141874,
+        "mae": 0.4981677219881116,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.32082685359032825,
+          "aperiodic": 0.44062004046949665,
+          "burst": 0.40039002753974084,
+          "chirp": 0.5981699992763683,
+          "damped": 0.29078636528098734,
+          "dual": 0.46509762996813064,
+          "mixture": 0.4452033895699069,
+          "pulse": 0.6565571694159597,
+          "sine": 0.4488525383547494,
+          "step": 0.5008324427070004,
+          "switch": 0.8015956370400243,
+          "triangle": 0.46765314702586636
+        },
+        "resource_limited": 222,
+        "rmse": 0.6658344391310974,
+        "seconds": 2.457743641999997,
+        "selective_coverage": 0.85,
+        "selective_mae": 0.4609394083685957,
+        "work": {
+          "fit_calls": 5844,
+          "grid_fits": 23566,
+          "leaves": 2922
+        }
+      },
+      "44_ordinary": {
+        "coverage90": 0.9266666666666666,
+        "groups": {
+          "existing": 0.5186090679304816
+        },
+        "halfwidth": 1.2772049261704113,
+        "mae": 0.5186090679304816,
+        "per_type": {
+          "am": 0.34328041233148926,
+          "aperiodic": 0.41888865070454395,
+          "burst": 0.3967263528431634,
+          "chirp": 0.6115657193268385,
+          "damped": 0.3920664086002592,
+          "dual": 0.45538327274296836,
+          "mixture": 0.49169937707394545,
+          "pulse": 0.6693790690278185,
+          "sine": 0.4817304848525367,
+          "step": 0.5113980489234852,
+          "switch": 0.8122640692638817,
+          "triangle": 0.5715232821181382
+        },
+        "rmse": 0.6865108483061626,
+        "seconds": 1.333859583000006,
+        "selective_coverage": 0.8516666666666667,
+        "selective_mae": 0.48260128965115207,
+        "work": {
+          "fit_calls": 5210,
+          "grid_fits": 12172,
+          "leaves": 2605
+        }
+      },
+      "80_juxta_flat": {
+        "audit": {
+          "accepted": 549,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 115,
+          "harmful_accepted": 190,
+          "rejected": 231,
+          "single_route_comparisons": 264,
+          "unattempted": 420,
+          "wrong_single_choice": 88
+        },
+        "audit_seconds": 1.0982212990000875,
+        "audit_work": {
+          "fit_calls": 840,
+          "grid_fits": 15084,
+          "leaves": 420
+        },
+        "coverage90": 0.9283333333333333,
+        "depth": {
+          "0": 78,
+          "1": 264,
+          "2": 258
+        },
+        "groups": {
+          "existing": 0.49726843690279743
+        },
+        "halfwidth": 1.2680545034331694,
+        "mae": 0.49726843690279743,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.31271778334277806,
+          "aperiodic": 0.45185345310442343,
+          "burst": 0.4024651503212772,
+          "chirp": 0.6058692941008897,
+          "damped": 0.28972976840154374,
+          "dual": 0.46460745372211604,
+          "mixture": 0.43469856066603935,
+          "pulse": 0.6556851608738942,
+          "sine": 0.4299856510093998,
+          "step": 0.5090445788254313,
+          "switch": 0.8019237628694419,
+          "triangle": 0.46020927168732273
+        },
+        "resource_limited": 0,
+        "rmse": 0.6618187698113779,
+        "seconds": 3.044913362999921,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.4544911616366182,
+        "work": {
+          "fit_calls": 6360,
+          "grid_fits": 32836,
+          "leaves": 3180
+        }
+      },
+      "80_juxta_hard": {
+        "audit": {
+          "accepted": 549,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 115,
+          "harmful_accepted": 190,
+          "rejected": 231,
+          "single_route_comparisons": 264,
+          "unattempted": 420,
+          "wrong_single_choice": 88
+        },
+        "audit_seconds": 1.0982212990000875,
+        "audit_work": {
+          "fit_calls": 840,
+          "grid_fits": 15084,
+          "leaves": 420
+        },
+        "coverage90": 0.9316666666666666,
+        "depth": {
+          "0": 78,
+          "1": 264,
+          "2": 258
+        },
+        "groups": {
+          "existing": 0.5025317733334256
+        },
+        "halfwidth": 1.2734764902356983,
+        "mae": 0.5025317733334256,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3323021866609771,
+          "aperiodic": 0.4304504400615439,
+          "burst": 0.40208723455293516,
+          "chirp": 0.6008960784509055,
+          "damped": 0.32705030114809897,
+          "dual": 0.4582460691407726,
+          "mixture": 0.46286267895002153,
+          "pulse": 0.6653866949385027,
+          "sine": 0.4413115599503836,
+          "step": 0.5223549301553051,
+          "switch": 0.777504453619668,
+          "triangle": 0.46430442578129116
+        },
+        "resource_limited": 0,
+        "rmse": 0.6704072196512829,
+        "seconds": 3.044913362999921,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.45964555908314814,
+        "work": {
+          "fit_calls": 6360,
+          "grid_fits": 32836,
+          "leaves": 3180
+        }
+      },
+      "80_juxta_pyramid": {
+        "audit": {
+          "accepted": 549,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 115,
+          "harmful_accepted": 190,
+          "rejected": 231,
+          "single_route_comparisons": 264,
+          "unattempted": 420,
+          "wrong_single_choice": 88
+        },
+        "audit_seconds": 1.0982212990000875,
+        "audit_work": {
+          "fit_calls": 840,
+          "grid_fits": 15084,
+          "leaves": 420
+        },
+        "coverage90": 0.9266666666666666,
+        "depth": {
+          "0": 78,
+          "1": 264,
+          "2": 258
+        },
+        "groups": {
+          "existing": 0.5066467896456549
+        },
+        "halfwidth": 1.2678796293650403,
+        "mae": 0.5066467896456549,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.32752735387002685,
+          "aperiodic": 0.4287968841290837,
+          "burst": 0.4019785483869107,
+          "chirp": 0.6071972225636459,
+          "damped": 0.33027862662505203,
+          "dual": 0.4538579338951464,
+          "mixture": 0.47081731577710517,
+          "pulse": 0.6726208625971177,
+          "sine": 0.46876817523791997,
+          "step": 0.5291738116797777,
+          "switch": 0.7694653616391698,
+          "triangle": 0.4762324387305587
+        },
+        "resource_limited": 0,
+        "rmse": 0.6736792979845535,
+        "seconds": 3.044913362999921,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.463704690825854,
+        "work": {
+          "fit_calls": 6360,
+          "grid_fits": 32836,
+          "leaves": 3180
+        }
+      },
+      "80_juxta_soft": {
+        "audit": {
+          "accepted": 549,
+          "beneficial_available_slot": 159,
+          "beneficial_rejected": 115,
+          "harmful_accepted": 190,
+          "rejected": 231,
+          "single_route_comparisons": 264,
+          "unattempted": 420,
+          "wrong_single_choice": 88
+        },
+        "audit_seconds": 1.0982212990000875,
+        "audit_work": {
+          "fit_calls": 840,
+          "grid_fits": 15084,
+          "leaves": 420
+        },
+        "coverage90": 0.9316666666666666,
+        "depth": {
+          "0": 78,
+          "1": 264,
+          "2": 258
+        },
+        "groups": {
+          "existing": 0.5025317733334256
+        },
+        "halfwidth": 1.2734764902356983,
+        "mae": 0.5025317733334256,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3323021866609771,
+          "aperiodic": 0.4304504400615439,
+          "burst": 0.40208723455293516,
+          "chirp": 0.6008960784509055,
+          "damped": 0.32705030114809897,
+          "dual": 0.4582460691407726,
+          "mixture": 0.46286267895002153,
+          "pulse": 0.6653866949385027,
+          "sine": 0.4413115599503836,
+          "step": 0.5223549301553051,
+          "switch": 0.777504453619668,
+          "triangle": 0.46430442578129116
+        },
+        "resource_limited": 0,
+        "rmse": 0.6704072196512829,
+        "seconds": 3.044913362999921,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.45964555908314814,
+        "work": {
+          "fit_calls": 6360,
+          "grid_fits": 32836,
+          "leaves": 3180
+        }
+      },
+      "80_matched_flat": {
+        "audit": {},
+        "audit_seconds": 0,
+        "audit_work": {},
+        "coverage90": 0.9283333333333333,
+        "depth": {
+          "0": 78,
+          "1": 264,
+          "2": 258
+        },
+        "groups": {
+          "existing": 0.4972410357739824
+        },
+        "halfwidth": 1.2680545034331694,
+        "mae": 0.4972410357739824,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3087667903161981,
+          "aperiodic": 0.45185345310442343,
+          "burst": 0.4018222909693067,
+          "chirp": 0.6058692941008897,
+          "damped": 0.29033401095104344,
+          "dual": 0.46981139999667276,
+          "mixture": 0.43488943850615014,
+          "pulse": 0.655319734287278,
+          "sine": 0.4369844011247564,
+          "step": 0.5133387162340421,
+          "switch": 0.8016870847198342,
+          "triangle": 0.45000925632374705
+        },
+        "resource_limited": 0,
+        "rmse": 0.6615518266158893,
+        "seconds": 3.080770536000003,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.454459050938788,
+        "work": {
+          "fit_calls": 6360,
+          "grid_fits": 32836,
+          "leaves": 3180
+        }
+      },
+      "80_ordinary": {
+        "coverage90": 0.925,
+        "groups": {
+          "existing": 0.5139186379341817
+        },
+        "halfwidth": 1.273755988551661,
+        "mae": 0.5139186379341817,
+        "per_type": {
+          "am": 0.3256809528317289,
+          "aperiodic": 0.4260308336601658,
+          "burst": 0.40318845343191795,
+          "chirp": 0.6164713662935513,
+          "damped": 0.3880803485937612,
+          "dual": 0.45245656571196163,
+          "mixture": 0.47966758485106104,
+          "pulse": 0.6573192569562798,
+          "sine": 0.4765430749742546,
+          "step": 0.5150384547483313,
+          "switch": 0.8137737708981311,
+          "triangle": 0.5365419783794221
+        },
+        "rmse": 0.6772991047518704,
+        "seconds": 1.692485954999995,
+        "selective_coverage": 0.8583333333333333,
+        "selective_mae": 0.47607340469066334,
+        "work": {
+          "fit_calls": 5488,
+          "grid_fits": 17176,
+          "leaves": 2744
+        }
+      },
+      "8_juxta_flat": {
+        "audit": {
+          "beneficial_budget_blocked": 578,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.317307434000071,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43128,
+          "leaves": 1200
+        },
+        "coverage90": 0.9216666666666666,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.5359108503746343
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5359108503746343,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3573702354765153,
+          "aperiodic": 0.4192333624615589,
+          "burst": 0.4046565868097049,
+          "chirp": 0.597642677081311,
+          "damped": 0.4283412937670527,
+          "dual": 0.46559016308503487,
+          "mixture": 0.508103278909471,
+          "pulse": 0.6995635841002911,
+          "sine": 0.578583507120435,
+          "step": 0.4944672218548904,
+          "switch": 0.7860470010651238,
+          "triangle": 0.6157348623891914
+        },
+        "resource_limited": 222,
+        "rmse": 0.7115535484774255,
+        "seconds": 0.735654775999933,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.49238635444324413,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4792,
+          "leaves": 2400
+        }
+      },
+      "8_juxta_hard": {
+        "audit": {
+          "beneficial_budget_blocked": 578,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.317307434000071,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43128,
+          "leaves": 1200
+        },
+        "coverage90": 0.9216666666666666,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.5359108503746343
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5359108503746343,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3573702354765153,
+          "aperiodic": 0.4192333624615589,
+          "burst": 0.4046565868097049,
+          "chirp": 0.597642677081311,
+          "damped": 0.4283412937670527,
+          "dual": 0.46559016308503487,
+          "mixture": 0.508103278909471,
+          "pulse": 0.6995635841002911,
+          "sine": 0.578583507120435,
+          "step": 0.4944672218548904,
+          "switch": 0.7860470010651238,
+          "triangle": 0.6157348623891914
+        },
+        "resource_limited": 222,
+        "rmse": 0.7115535484774255,
+        "seconds": 0.735654775999933,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.49238635444324413,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4792,
+          "leaves": 2400
+        }
+      },
+      "8_juxta_pyramid": {
+        "audit": {
+          "beneficial_budget_blocked": 578,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.317307434000071,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43128,
+          "leaves": 1200
+        },
+        "coverage90": 0.9216666666666666,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.5359108503746343
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5359108503746343,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3573702354765153,
+          "aperiodic": 0.4192333624615589,
+          "burst": 0.4046565868097049,
+          "chirp": 0.597642677081311,
+          "damped": 0.4283412937670527,
+          "dual": 0.46559016308503487,
+          "mixture": 0.508103278909471,
+          "pulse": 0.6995635841002911,
+          "sine": 0.578583507120435,
+          "step": 0.4944672218548904,
+          "switch": 0.7860470010651238,
+          "triangle": 0.6157348623891914
+        },
+        "resource_limited": 222,
+        "rmse": 0.7115535484774255,
+        "seconds": 0.735654775999933,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.49238635444324413,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4792,
+          "leaves": 2400
+        }
+      },
+      "8_juxta_soft": {
+        "audit": {
+          "beneficial_budget_blocked": 578,
+          "unattempted": 1200
+        },
+        "audit_seconds": 3.317307434000071,
+        "audit_work": {
+          "fit_calls": 2400,
+          "grid_fits": 43128,
+          "leaves": 1200
+        },
+        "coverage90": 0.9216666666666666,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.5359108503746343
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5359108503746343,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3573702354765153,
+          "aperiodic": 0.4192333624615589,
+          "burst": 0.4046565868097049,
+          "chirp": 0.597642677081311,
+          "damped": 0.4283412937670527,
+          "dual": 0.46559016308503487,
+          "mixture": 0.508103278909471,
+          "pulse": 0.6995635841002911,
+          "sine": 0.578583507120435,
+          "step": 0.4944672218548904,
+          "switch": 0.7860470010651238,
+          "triangle": 0.6157348623891914
+        },
+        "resource_limited": 222,
+        "rmse": 0.7115535484774255,
+        "seconds": 0.735654775999933,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.49238635444324413,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4792,
+          "leaves": 2400
+        }
+      },
+      "8_matched_flat": {
+        "audit": {},
+        "audit_seconds": 0,
+        "audit_work": {},
+        "coverage90": 0.9216666666666666,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "existing": 0.5359108503746343
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5359108503746343,
+        "modes": {
+          "COLD": 222,
+          "HOT": 192,
+          "WARM": 186
+        },
+        "per_type": {
+          "am": 0.3573702354765153,
+          "aperiodic": 0.4192333624615589,
+          "burst": 0.4046565868097049,
+          "chirp": 0.597642677081311,
+          "damped": 0.4283412937670527,
+          "dual": 0.46559016308503487,
+          "mixture": 0.508103278909471,
+          "pulse": 0.6995635841002911,
+          "sine": 0.578583507120435,
+          "step": 0.4944672218548904,
+          "switch": 0.7860470010651238,
+          "triangle": 0.6157348623891914
+        },
+        "resource_limited": 222,
+        "rmse": 0.7115535484774255,
+        "seconds": 0.7300510439999925,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.49238635444324413,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4792,
+          "leaves": 2400
+        }
+      },
+      "8_ordinary": {
+        "coverage90": 0.9216666666666666,
+        "groups": {
+          "existing": 0.5359108503746343
+        },
+        "halfwidth": 1.2905509614502966,
+        "mae": 0.5359108503746343,
+        "per_type": {
+          "am": 0.3573702354765153,
+          "aperiodic": 0.4192333624615589,
+          "burst": 0.4046565868097049,
+          "chirp": 0.597642677081311,
+          "damped": 0.4283412937670527,
+          "dual": 0.46559016308503487,
+          "mixture": 0.508103278909471,
+          "pulse": 0.6995635841002911,
+          "sine": 0.578583507120435,
+          "step": 0.4944672218548904,
+          "switch": 0.7860470010651238,
+          "triangle": 0.6157348623891914
+        },
+        "rmse": 0.7115535484774255,
+        "seconds": 0.6563734439999962,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.49238635444324413,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 4792,
+          "leaves": 2400
+        }
+      },
+      "full_six": {
+        "coverage90": 0.9266666666666666,
+        "groups": {
+          "existing": 0.49269037956712636
+        },
+        "halfwidth": 1.223297624607083,
+        "mae": 0.49269037956712636,
+        "per_type": {
+          "am": 0.28366627395113153,
+          "aperiodic": 0.4667811780264159,
+          "burst": 0.4081711682623415,
+          "chirp": 0.6020498993876647,
+          "damped": 0.2738876281305076,
+          "dual": 0.452987821377474,
+          "mixture": 0.4058618501078631,
+          "pulse": 0.662458872682757,
+          "sine": 0.42263505530502976,
+          "step": 0.5155707514936692,
+          "switch": 0.7812516811275704,
+          "triangle": 0.43804738406111837
+        },
+        "rmse": 0.6582373124166917,
+        "seconds": 4.011789942000007,
+        "selective_coverage": 0.8533333333333334,
+        "selective_mae": 0.4491262506963786,
+        "work": {
+          "fit_calls": 7200,
+          "grid_fits": 47920,
+          "leaves": 3600
+        }
+      },
+      "r6c": {
+        "coverage90": 0.9216666666666666,
+        "groups": {
+          "existing": 0.49801143684799776
+        },
+        "halfwidth": 1.2840827741417113,
+        "mae": 0.49801143684799776,
+        "per_type": {
+          "am": 0.32909910341772475,
+          "aperiodic": 0.4480466782354671,
+          "burst": 0.40552846953915,
+          "chirp": 0.6458013540270536,
+          "damped": 0.23902039434425748,
+          "dual": 0.48337438176055675,
+          "mixture": 0.3781705330686023,
+          "pulse": 0.7103065193548255,
+          "sine": 0.41415910619307694,
+          "step": 0.4972083338682315,
+          "switch": 0.7636290570004455,
+          "triangle": 0.3822317092379617
+        },
+        "rmse": 0.6812166104066674,
+        "seconds": 3.8771198289999944,
+        "selective_coverage": 1,
+        "selective_mae": 0.49801143684799776,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 45600,
+          "leaves": 2400
+        }
+      },
+      "r6f_learned80": {
+        "coverage90": 0.925,
+        "groups": {
+          "existing": 0.4985783586686759
+        },
+        "halfwidth": 1.223297624607083,
+        "mae": 0.4985783586686759,
+        "per_type": {
+          "am": 0.28508596898360505,
+          "aperiodic": 0.4370892670203076,
+          "burst": 0.40477315738101666,
+          "chirp": 0.6124225913942332,
+          "damped": 0.28535074271034466,
+          "dual": 0.4563402587798194,
+          "mixture": 0.4442745820073439,
+          "pulse": 0.6736562263536251,
+          "sine": 0.44176467483282655,
+          "step": 0.5266351143541077,
+          "switch": 0.7800447122414654,
+          "triangle": 0.44586678637173893
+        },
+        "rmse": 0.6623130963337908,
+        "seconds": 2.995939115999988,
+        "selective_coverage": 0.8566666666666667,
+        "selective_mae": 0.45591643924642833,
+        "work": {
+          "fit_calls": 6402,
+          "grid_fits": 33628,
+          "leaves": 3201
+        }
+      },
+      "r6f_standard44": {
+        "coverage90": 0.9283333333333333,
+        "groups": {
+          "existing": 0.4986951264983247
+        },
+        "halfwidth": 1.2335954658141874,
+        "mae": 0.4986951264983247,
+        "per_type": {
+          "am": 0.308758721701163,
+          "aperiodic": 0.451327835042014,
+          "burst": 0.4000155448286418,
+          "chirp": 0.5985846309761526,
+          "damped": 0.28326875136930024,
+          "dual": 0.46579236271152064,
+          "mixture": 0.45315637251713947,
+          "pulse": 0.6611382394432519,
+          "sine": 0.4452423941717145,
+          "step": 0.5020321641949418,
+          "switch": 0.7985897810226196,
+          "triangle": 0.46765314702586636
+        },
+        "rmse": 0.6664331126459819,
+        "seconds": 2.520779305000005,
+        "selective_coverage": 0.85,
+        "selective_mae": 0.461559884262964,
+        "work": {
+          "fit_calls": 5912,
+          "grid_fits": 24772,
+          "leaves": 2956
+        }
+      }
+    }
+  },
+  "derived": {
+    "replay": {
+      "mae_vs_r6c_pct": 0.2778343181830234,
+      "grid_vs_r6c_pct": -48.32017543859649,
+      "speedup_vs_r6c": 1.6621947659723983,
+      "mae_vs_matched_pct": 0.24637516357504108,
+      "mae_vs_r6f_standard44_pct": 0.14035770404015047,
+      "novel_vs_r6c_pct": null,
+      "selective_mae_pct": -7.959555113757744,
+      "selective_coverage": 0.85,
+      "hard_gate_mae_pct": 1.471435969610968
+    },
+    "fresh": {
+      "mae_vs_r6c_pct": 2.5936491776665793,
+      "grid_vs_r6c_pct": -45.45614035087719,
+      "speedup_vs_r6c": 1.5754160455915027,
+      "mae_vs_matched_pct": -0.8718664754163274,
+      "mae_vs_r6f_standard44_pct": -0.7944932196135235,
+      "novel_vs_r6c_pct": -0.10282671909960239,
+      "selective_mae_pct": -5.066795949633651,
+      "selective_coverage": 0.8516666666666667,
+      "hard_gate_mae_pct": 0.9441874537857942
+    }
+  },
+  "interpretation": "11 engineering checks and 3/4 primary scientific gates pass. Primary cap44 alpha=0 makes soft and pyramid identical to flat, not a hierarchy gain. Fresh matched comparison favors Juxtapose point estimate but paired interval includes zero; replay point estimate reverses. R6C noninferiority fails (fresh upper .03706 > .02; replay upper .02180). Audit separates budget-blocked and available-slot missed conditional gains; hard-gate counts are diagnostic and not live veto at alpha zero. COLD/WARM/HOT are assigned from initial uncertainty quantiles, not dynamic state transitions during inference; HOT lacks independent authority. At 44, COLD resource limited 224/600. Training/tuning grid cost charged separately; ordinary training time not metered, no complete amortization estimate. Synthetic same-author data, no physical inference, full 5D or production update.",
+  "next_proposal": {
+    "id": "R6H_JUXTAPOSE_CONDITIONAL_REGRET",
+    "status": "PROPOSED_NOT_RUN",
+    "design": "Learn pairwise conditional regret for global vs local branch on family-disjoint development; compare fixed one-branch controls and matched-depth random order, calibrate route confidence and actual fallback transitions using residuals after first branch; keep flat no-gate primary, test gate only as separate calibrated optional module. Freeze fresh exam and paired noninferiority, account all costs and report budget constraints separately."
+  }
+}
