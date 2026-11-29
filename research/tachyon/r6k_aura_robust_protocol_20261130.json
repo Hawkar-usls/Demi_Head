@@ -1,0 +1,29 @@
+{
+  "id": "AURA_R4_TACHYON_R6K_ROBUST_ALTERNATIVE_SPACE",
+  "status": "FROZEN_BEFORE_EXECUTION__STRUCTURED_ONLY__SNAP_HOLD",
+  "parents": {
+    "aura": "5ffb2762063444201776d5501501006d239779ba",
+    "aura_blob": "c2c4d7ba74d8027d03dc344317f87ab76d006fc6",
+    "r6j_four": "8d6c933fd20a85c53ebe945c40dca5144ed4ac98",
+    "r6j_six": "1d219c0189822220ee1d768b61e7033b9ae79581",
+    "r6j_receipt": "bd1fc2d78a94dd29f95e789720b3718e732ff9d8"
+  },
+  "banks": {
+    "train": "160 families ids 8100..8259, all 16 historical types, clean and paired mild corruption",
+    "validation": "60 families ids 8300..8359, paired",
+    "calibration": "60 families ids 8400..8459, paired",
+    "fresh": "120 families ids 8500..8619, 80 known and 40 novel (asymmetric clipped sine, frequency step); 720 cases",
+    "stress": "paired mild and held-out severe temporal block censoring, noise and period distortion; gold unchanged; duplicate rows corrupted consistently"
+  },
+  "design": "Four and six experts, legacy R6C hold4, identical observations and route classes. Clean-only ridge, paired augmentation ridge, augmented + protective guard. Standardized quadratic features; OOD RMS standardized distance not proof of novelty; low cost-adjusted predicted route margin. Guard expands to full route. Max per-case grid fits 76/80, both architectures subject to same average cost ceiling 60.8. Select lambda 10/100, penalties 0/.0005/.001/.002/.004, OOD thresholds none or clean training 90/95 percentile, margin none or .01; validation only, minimize worst clean/mild MAE delta vs R6C + .0005 mean cost, both validation cost <=60.8. If no feasible candidate, pick cheapest and mark infeasible. Fixed four-expert guarded policy primary; six experts comparative only, no posthoc primary selection.",
+  "controls": "R6C exact full, fixed global, fixed local, R3 recreated (original 960 development examples, lambda10 penalty .001), four/six clean/paired/guarded, matched-depth global/local controls for primary; historical oracle after all prospective outputs frozen. Report per condition regret, routes, guard frequency, timings, calibration intervals using separate paired calibration, novel groups, family bootstrap.",
+  "gates": {
+    "fresh_noninferiority": "upper paired 95% CI <= .02",
+    "mild_noninferiority": "upper paired 95% CI <= .02",
+    "severe_noninferiority": "upper paired 95% CI <= .02",
+    "cost": "each condition <=80% R6C actual fits",
+    "novel": "each condition novel MAE <= R6C+.02",
+    "coverage": "each condition >=.85"
+  },
+  "limits": "Same-author synthetic structured forecasts, severe shift unseen in training. OOD score is heuristic; no physical interpretation, no future randomness campaign; no production change. R3 reconstruction is baseline on new families, not replay of published scores."
+}
