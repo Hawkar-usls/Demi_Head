@@ -1,0 +1,119 @@
+name: TACHYON R6I AIFC maximum challenge
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6i_aifc_challenge.py'
+      - '.github/workflows/tachyon-r6i-aifc-challenge.yml'
+      - 'research/tachyon/r6i_aifc_protocol_20261130.json'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen parents
+        run: |
+          test "$(git hash-object tools/tachyon_r6h_conditional_regret.py)" = ee3b38d26ab900ebd83e6eecb59095c6e7b6128c
+          test "$(git hash-object research/tachyon/r6h_conditional_regret_result_20261130.json)" = 4df6faa7cfcc884dc384b658b611fd4281e9c92f
+      - name: Exhaustive retrospective oracle and factorial stress
+        run: python -m tools.tachyon_r6i_aifc_challenge oracle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r6i-oracle
+          path: out/tachyon/r6i/oracle.json
+          if-no-files-found: error
+          retention-days: 60
+  native-aifc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/AIFC
+          ref: e349642eba1c5d2b39b841d85ce4be0e2836761e
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source pin
+        run: |
+          test "$(git rev-parse HEAD)" = e349642eba1c5d2b39b841d85ce4be0e2836761e
+          test "$(git hash-object reference/verifier/frontier.py)" = 88a70f80ad37976b70b7116d6c2af3b0f5c2ceea
+      - name: Install native requirements
+        run: python -m pip install --disable-pip-version-check -r reference/verifier/requirements.txt
+      - name: Native AIFC conformance
+        run: |
+          python tools/check_repo_conformance.py
+          python tools/check_preregistration_conformance.py
+          python -m unittest discover -s reference/tests -v
+          echo R6I_NATIVE_AIFC_TESTS_PASS__NOT_FROZEN
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      freeze_sha: ${{ steps.candidate.outputs.freeze_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen parents
+        run: |
+          test "$(git hash-object tools/tachyon_r6h_conditional_regret.py)" = ee3b38d26ab900ebd83e6eecb59095c6e7b6128c
+          test "$(git hash-object research/tachyon/r6h_conditional_regret_result_20261130.json)" = 4df6faa7cfcc884dc384b658b611fd4281e9c92f
+      - name: Generate one 256-bit candidate per slot and freeze
+        id: candidate
+        run: python -m tools.tachyon_r6i_aifc_challenge freeze
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r6i-pre-return
+          path: |
+            out/tachyon/r6i/freeze.json
+            out/tachyon/r6i/slots.json
+          if-no-files-found: error
+          retention-days: 60
+  future-target:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/AIFC
+          ref: e349642eba1c5d2b39b841d85ce4be0e2836761e
+          path: aifc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r6i-pre-return
+          path: out/tachyon/r6i
+      - name: Generate targets only after hash verified and run AIFC frontier
+        env:
+          EXPECTED_FREEZE_SHA: ${{ needs.freeze.outputs.freeze_sha }}
+        run: |
+          test "$(git -C aifc rev-parse HEAD)" = e349642eba1c5d2b39b841d85ce4be0e2836761e
+          test "$(git -C aifc hash-object reference/verifier/frontier.py)" = 88a70f80ad37976b70b7116d6c2af3b0f5c2ceea
+          python -m tools.tachyon_r6i_aifc_challenge challenge
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r6i-future-targets
+          path: out/tachyon/r6i/challenge.json
+          if-no-files-found: error
+          retention-days: 60
