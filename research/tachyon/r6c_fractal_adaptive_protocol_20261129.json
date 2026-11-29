@@ -1,0 +1,47 @@
+{
+  "id": "TACHYON_R6C_FRACTAL_ADAPTIVE_TEMPORAL_GEOMETRY",
+  "date": "2026-11-29",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "parent": {
+    "r6b_blob": "203f90cf7d7c5e7efb239119c46ad2478683967f",
+    "r6b_result": "1e19e6612d0741739b6ab8a5c47d9515a2c8e210"
+  },
+  "geometry": {
+    "source": "User supplied three-part pyramid: upper diamond, two mirrored lower lobes, Y separation, horizontal strata",
+    "interpretation": "Proposed computational interpretation, not recovered original 12D bytes: left reconstructs local model from admissible observations, right extrapolates candidate, upper diamond validates on a held-back historical suffix and combines. Recursively apply at global and recent windows, then parent synthesis. All views share evidence and are not independent witnesses.",
+    "depth": 2,
+    "authority": "NONE"
+  },
+  "dataset": {
+    "train": "100 new families, six cases each, sine/mixture/triangle",
+    "validation": "40 separate families, six cases each, same waveform classes",
+    "test": "100 fresh families, six cases each, 40 familiar and 60 unseen chirp/switch/aperiodic; no reuse of R6B holdout",
+    "origin": "developer-generated synthetic, not external",
+    "availability": "irregular sampling, approximate periods, clock flags, delayed and duplicated receipts; only admissible observations supplied; hidden family type and future gold excluded from prediction functions"
+  },
+  "arms": [
+    "R6B-style retrained AS-OF",
+    "R6B-style retrained PHASE",
+    "conventional fixed harmonic",
+    "global adaptive harmonic",
+    "multiscale unweighted",
+    "flat validation weighted ensemble (same four experts as pyramid)",
+    "recursive three-part pyramid (same experts, hierarchical validation blending)"
+  ],
+  "experts": "Global and recent half-window, each trend and adaptive harmonic (frequency grid, optional chirp). Reconstruct on prefix, predict historical suffix, validate against suffix, refit on complete admissible history. No forecast target used in model choice. Shared experts/compute for flat and pyramid; timing includes all per-case work.",
+  "metrics": [
+    "MAE/RMSE",
+    "familiar and unseen per-type MAE",
+    "family-cluster bootstrap difference vs flat and phase",
+    "validation-calibrated intervals",
+    "inference time single runner",
+    "counts of rejected data"
+  ],
+  "checks": [
+    "future receipt, clock, duplicate, order, conflict",
+    "gold/type/family mutation does not affect predictor",
+    "flat and pyramid share leaf predictions",
+    "R6/R6B frozen rerun checks"
+  ],
+  "gate": "Report all arms, no model selection using holdout; no automatic adoption or promotion. Gain requires lower MAE vs flat and conventional controls, no unseen regression, uncertainty and cost evaluation. No physical retrocausality or full canonical 5D proof."
+}
