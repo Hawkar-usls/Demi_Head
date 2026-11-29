@@ -1,0 +1,49 @@
+{
+  "id": "TACHYON_R6J_AURA_R3_PROSPECTIVE_ORACLE_DISTILLATION",
+  "status": "FROZEN_BEFORE_EXECUTION__STRUCTURED_ONLY",
+  "date": "2026-11-30",
+  "parents": {
+    "r6c": "a2ab6bc1a5e3b470e435653ceebdf3bb77a9c3d2",
+    "r6h": "ee3b38d26ab900ebd83e6eecb59095c6e7b6128c",
+    "r6i_receipt": "f4bdb006ba6dee2aaf342fd28ce2c0f5832f5aeb",
+    "aura": {
+      "repo": "Hawkar-usls/aura-oracle-tg",
+      "commit": "78ee9a48b6bb350edf3c51f7bd0afae3986d4adb",
+      "blob": "75c3e81daa4e289ed3d875b732a0d1c407d57ce6"
+    }
+  },
+  "method": "Preserve exact four R6C experts, legacy hold4 and historical weighting. Two trend leaves mandatory; optional global/local adaptive leaves cost up to 36 fits each. Learn conditional route excess loss from resolved development data only, with standardized clipped quadratic features and ridge. Choose regularization and nonnegative cost penalty on validation only. Freeze model/policy before calibration and exam. No disclosed R6I test labels or route frequencies used to train.",
+  "data": {
+    "train": "160 families x6 ids 7000..7159; 16 existing mechanisms",
+    "validation": "48 x6 ids 7200..7247",
+    "calibration": "48 x6 ids 7300..7347",
+    "replay": "R6I fresh 600 previously disclosed",
+    "fresh": "100 x6: 60 existing families ids 7500..7559; 40 new mechanisms ids 7560..7599: sawtooth, slow amplitude drift; same author",
+    "stress": "paired corruption of fresh rows (censor receipts, drop rows, perturb nominal period); no new random targets"
+  },
+  "budgets": [
+    4,
+    40,
+    76
+  ],
+  "primary": "76 AURA prospective adaptive route, actual mean cost <=80% R6C; 40 secondary",
+  "controls": [
+    "exact R6C full",
+    "R6H frozen 80",
+    "two cheap trends",
+    "fixed global",
+    "fixed local",
+    "deterministic hash one-branch",
+    "AURA cap40",
+    "AURA cap76",
+    "matched depth fixed global/local/hash (offline diagnostics)"
+  ],
+  "selection": "lambda in [1,10,100], penalty in [0,.00025,.0005,.001,.002]; minimize validation MAE + .0005 mean grid fits; calibration 90% residual intervals and selective threshold; audit oracle only after frozen live outputs",
+  "gates": {
+    "noninferiority": "upper paired family-bootstrap 95% endpoint <= .02 vs R6C fresh",
+    "cost": "<=80% R6C actual grid fits",
+    "novel": "MAE <= R6C+.02 on two new mechanisms",
+    "coverage": ">=.85 fresh empirical coverage"
+  },
+  "limits": "Same-author synthetic structured signals, not independent scientific validation, no random target challenge, no physical inference, no production promotion. Historical suffix is legacy R6C, not strict historical receipt replay; all observations available at final cutoff. SNAP mandatory for any random-future claim and remains HOLD."
+}
