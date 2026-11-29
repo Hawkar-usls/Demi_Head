@@ -1,0 +1,32 @@
+{
+  "schema": "janus.tachyon.cultural_capsule.v1",
+  "id": "TACHYON_EASTER_EGG_HUMANITY_AND_HUMILITY",
+  "visibility": "opt-in easter egg; not secret or encrypted; discoverable in research tree",
+  "date": "2026-11-30",
+  "entries": [
+    {
+      "film": "The Great Dictator (1940)",
+      "creator": "Charlie Chaplin",
+      "scene": "Final address by the barber",
+      "source": "https://www.charliechaplin.com/en/articles/29-the-final-speech-from-the-great-dictator-ThislinkistheentirespeechthatChaplingavefrom",
+      "official_video": "https://www.charliechaplin.com/en/videos/1555-Charlie-Chaplin-Final-Speech-from-The-Great-Dictator",
+      "original_paraphrase_ru": "Технологическая мощь не заменяет человеческого достоинства. Разум и прогресс имеют смысл, когда помогают людям жить свободно и мирно, а не превращают их в инструменты господства."
+    },
+    {
+      "film": "Borat (2006)",
+      "creator": "Sacha Baron Cohen",
+      "scene": "United Pentecostal camp meeting (not a Baptist service)",
+      "source": "https://docs.justia.com/cases/federal/district-courts/mississippi/msndce/2%3A2007cv00042/26020/7/3.html",
+      "original_paraphrase_ru": "Потеряв опору, комический герой оказывается на религиозном собрании, ищет принятия и утешения, а затем продолжает путешествие. Сатира напоминает, что уверенность, групповое согласие и личное переживание не заменяют проверку фактов."
+    }
+  ],
+  "janus_interpretation": "Оригинальная памятка: сохраняй достоинство людей; не превращай уверенность в доказательство; допускай ошибку и возвращайся к источникам.",
+  "constraints": {
+    "verbatim_dialogue": false,
+    "training_input": false,
+    "prompt_injection": false,
+    "runtime_execution": false,
+    "authority": false,
+    "production": false
+  }
+}
