@@ -1,0 +1,60 @@
+name: TACHYON R6J AURA R3 structured distillation
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6j_aura_distillation.py'
+      - '.github/workflows/tachyon-r6j-aura-distillation.yml'
+      - 'research/tachyon/r6j_aura_distillation_protocol_20261130.json'
+permissions:
+  contents: read
+jobs:
+  structured-exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/aura-oracle-tg
+          ref: 78ee9a48b6bb350edf3c51f7bd0afae3986d4adb
+          path: aura
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify immutable parent sources
+        run: |
+          test "$(git -C aura rev-parse HEAD)" = 78ee9a48b6bb350edf3c51f7bd0afae3986d4adb
+          test "$(git -C aura hash-object tools/aura_prospective_oracle_r3.py)" = 75c3e81daa4e289ed3d875b732a0d1c407d57ce6
+          test "$(git hash-object tools/tachyon_r6c_fractal_adaptive.py)" = a2ab6bc1a5e3b470e435653ceebdf3bb77a9c3d2
+          test "$(git hash-object tools/tachyon_r6h_conditional_regret.py)" = ee3b38d26ab900ebd83e6eecb59095c6e7b6128c
+          test "$(git hash-object research/tachyon/r6i_aifc_result_20261130.json)" = f4bdb006ba6dee2aaf342fd28ce2c0f5832f5aeb
+      - run: python -m pip install --disable-pip-version-check numpy==2.2.6
+      - name: Fit AURA student on resolved development data and test structured signals
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          mkdir -p out/tachyon
+          python -m tools.tachyon_r6j_aura_distillation > out/tachyon/r6j.json
+          python - <<'PY'
+          import json
+          r=json.load(open('out/tachyon/r6j.json'))
+          assert r['counts']==[960,288,288,600,600]
+          assert all(r['checks'].values())
+          for k in ('counts','checks','gates','model_hash','training','validation_exhaustive','tuning_seconds','validation_trials'):
+              print('R6J_'+k.upper()+'='+json.dumps(r[k],sort_keys=True))
+          for k,v in r['results'].items():
+              print('R6J_'+k.upper()+'='+json.dumps(v,sort_keys=True))
+          print('R6J_EXAM_COMPLETE__STRUCTURED_ONLY__SNAP_HOLD')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tachyon-r6j-aura-r3
+          path: out/tachyon/r6j.json
+          if-no-files-found: warn
+          retention-days: 90
