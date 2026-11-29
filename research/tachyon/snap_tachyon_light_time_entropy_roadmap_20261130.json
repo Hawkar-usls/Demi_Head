@@ -1,0 +1,196 @@
+{
+  "schema": "JANUS/SNAP-TACHYON-RESEARCH-DIRECTION/v1",
+  "id": "JANUS_SNAP_TACHYON_LIGHT_TIME_ENTROPY_R1",
+  "date": "2026-11-30",
+  "name": "SNAP! × TACHYON — LIGHT / TIME / ENTROPY FRONTIER",
+  "status": "RESEARCH_MANDATE__HYPOTHESES_UNPROVEN__PRODUCTION_HOLD",
+  "origin": {
+    "user_directive_ru": "Наша задача разогнать тахион и обогнать свет, либо же наоборот замедлить его настолько сильно что течение времени для него поменяется и он станет сверх быстрым, быстрее самой случайности что он сам окажется таким образом впереди.",
+    "interpretation_ru": "Исследовать две противоположные стратегии достижения опережения: ускорение вычислительного/информационного процесса и изменение относительного хода времени. Проверять их по независимым измерениям, не отождествляя вычислительную скорость с физической сверхсветовой передачей."
+  },
+  "objectives": [
+    {
+      "id": "ACCELERATION",
+      "hypothesis": "Снижение вычислительной задержки и адаптивный выбор маршрута увеличивают доступный горизонт прогноза при фиксированном бюджете.",
+      "status": "TESTABLE_ENGINEERING",
+      "metrics": [
+        "wall_clock_s",
+        "cpu_s",
+        "grid_fits",
+        "throughput",
+        "p50/p95/p99_latency",
+        "MAE",
+        "calibration",
+        "prediction_lead_s"
+      ]
+    },
+    {
+      "id": "INVERSE_TIME",
+      "hypothesis": "Исследовать относительное время, противоположные направления временной параметризации и потенциальные физические механизмы, при которых наблюдатели регистрируют различный ход времени.",
+      "status": "SPECULATIVE_PHYSICAL_HYPOTHESIS",
+      "constraint": "Замедление собственных часов относительно внешних в специальной/общей относительности само по себе не увеличивает число вычислений за внешнюю секунду и не позволяет получить информацию из причинно недоступного будущего. Обратный порядок расчета, виртуальное время и 5D-спираль — вычислительные операции, не доказательство физического обращения времени.",
+      "metrics": [
+        "proper_time_tau",
+        "reference_coordinate_time_t",
+        "d_tau_over_d_t",
+        "operations_per_proper_second",
+        "operations_per_reference_second",
+        "signal_arrival_time",
+        "clock_uncertainty"
+      ]
+    },
+    {
+      "id": "ENTROPY_FRONTIER",
+      "hypothesis": "Проверить, существует ли воспроизводимое опережение независимо порождаемой случайной цели, превосходящее допустимый прямопричинный предел.",
+      "status": "NOT_ESTABLISHED",
+      "constraint": "Более раннее угадывание или более быстрый перебор не увеличивают вероятность точного попадания в независимую случайную цель при фиксированном K и заданной условной границе угадывания. Публичная подпись и время раскрытия не доказывают физическое время возникновения энтропии."
+    },
+    {
+      "id": "PHYSICAL_FTL",
+      "hypothesis": "Проверить, существуют ли физические механизмы передачи новой информации за пределами светового конуса.",
+      "status": "SPECULATIVE_NOT_OBSERVED",
+      "constraint": "Для физического утверждения нужны независимые пространственно-временные измерения и новая информация; программное исполнение, задержка сети или выигрыш у baseline не являются измерением скорости света. В стандартной относительности локальная передача информации сверх c не установлена.",
+      "c_m_per_s": 299792458
+    }
+  ],
+  "architecture": {
+    "TACHYON": "Предиктор с проверяемым каузальным входом",
+    "AXLE_CHRONOS": "Временная адресация",
+    "OSIRIS": "Маршрут и глубина",
+    "JUXTAPOSE": "Сравнение альтернатив, условное сожаление, сохранение расширения поиска",
+    "PYRAMID": "Многоуровневый синтез только после независимого подтверждения вклада",
+    "SPIRAL_5D": "Возврат и переработка опыта; физические дополнительные измерения не предполагаются",
+    "SNAP": "Внешняя фиксация и проверка заранее выбранных будущих целей",
+    "AIFC": "Fail-closed допуск доказательств; отделение наблюдения от физической интерпретации",
+    "SINGULARITY_GPT": "Возможный отдельный исследовательский контур геометрии пространства-времени, не физический эксперимент; подключение требует отдельного контракта"
+  },
+  "evidence_baseline": {
+    "r6i": {
+      "run": 46319701950,
+      "native_tests_pass": 427,
+      "structured_correct": 21326,
+      "structured_total": 32768,
+      "random_equal": 16351,
+      "random_total": 32768,
+      "exact_hits": 0,
+      "trials": 128,
+      "grade": "NOT_ADMITTED",
+      "receipt_blob": "f4bdb006ba6dee2aaf342fd28ce2c0f5832f5aeb",
+      "receipt_url": "https://github.com/Hawkar-usls/Demi_Head/blob/ba5ac8259c11789a1ebc8f42e6e8bc7483f8948f/research/tachyon/r6i_aifc_result_20261130.json",
+      "oracle": {
+        "fresh_r6c_mae": 0.4917543165149248,
+        "fresh_r6h_mae": 0.5346621039544674,
+        "fresh_retrospective_oracle44": 0.4723868763507657,
+        "fresh_retrospective_oracle80": 0.4564110984314213,
+        "oracle_uses_future_gold_after_freeze": true
+      }
+    },
+    "snap_r1": {
+      "run": 46320393682,
+      "signature_verified": true,
+      "tsa_verified": true,
+      "margin_s": 120,
+      "attack_checks_pass": 4,
+      "grade": "NOT_ADMITTED",
+      "candidate": "DETERMINISTIC_CONTROL"
+    },
+    "snap_r2": {
+      "run": 46320801790,
+      "checked_state": "PRE_RETURN_SUCCESS__EXTERNAL_TARGET_IN_PROGRESS",
+      "n": 8,
+      "k": 1,
+      "bits": 256,
+      "rounds": [
+        34396711,
+        34396712,
+        34396713,
+        34396714,
+        34396715,
+        34396716,
+        34396717,
+        34396718
+      ],
+      "pre_return_sha256": "fb85e34cab4d617b16d6ab495368dceed77ce2171ed97419461f8c282cb89c80",
+      "view_sha256": "70ca2808cae1d2222bb190c2c59f4f0d126fd83ac96baab1ee91db28ff0d5ba3",
+      "signed_view_margin_s": 270,
+      "structured_correct": 1334,
+      "structured_total": 2048,
+      "external_target_results": null,
+      "protocol_blob": "92e795ff3906dab8cadae0a03fc2efdece9312a9",
+      "handoff_blob": "7c73e25a1d5b5f109a3cfb12e22863a2452637e2"
+    }
+  },
+  "roadmap": [
+    {
+      "id": "SNAP_R2_TERMINAL",
+      "priority": 0,
+      "actions": [
+        "Получить итог всех 8 слотов, включая ошибки и отсутствие совпадений",
+        "Проверить replay, SHA-256 артефактов и подписи, сохранить JSON и не выбирать удачные раунды"
+      ],
+      "gate": "Все слоты учтены; статус NOT_ADMITTED не снимается."
+    },
+    {
+      "id": "R6J_ORACLE_DISTILLATION",
+      "priority": 1,
+      "actions": [
+        "Обучить выбор ветвей по ретроспективному условному сожалению исключительно на train; R6C weighting и четыре исходных эксперта сохранить как контроли",
+        "Проверить R6C, R6H, обученный роутер, фиксированные и случайные маршруты на новых семействах при одинаковой информации и фактической стоимости",
+        "Профилировать latency и throughput, кэширование и дешевые признаки; учитывать стоимость обучения и проверки",
+        "Независимая калибровка отказа, стресс по пропускам, receipt, периоду, горизонту"
+      ],
+      "gate": "Предварительно зафиксировать noninferiority upper CI delta MAE <= .02, grid_fits <=80% baseline, novel MAE <= baseline+.02, coverage >=.85; ускорение по wall time проверять отдельно; oracle только диагностика."
+    },
+    {
+      "id": "SNAP_R3_EXTERNAL_ADMISSION",
+      "priority": 1,
+      "actions": [
+        "Набрать 4 реально независимых оператора, f=1 q=3, externally ratified registry; не создавать фиктивные внешние ключи",
+        "Native AIFC typed receipts for plan, CREATED, PRE_RETURN, conditioning view, terminal; anti-equivocation, внешняя свежесть и полный ledger",
+        "Независимая реализация верификатора и независимое воспроизведение",
+        "Аудит drand threshold/key history, early-signing, conditioning view; обоснование вычислительной или информационно-теоретической границы p_i; внешняя ратификация"
+      ],
+      "gate": "Никакого повышения grade до прохождения всех обязательных native AIFC gates. GitHub, TSA и drand не являются автоматически тремя свидетелями."
+    },
+    {
+      "id": "TACHYON_R7_CHRONOMETRY",
+      "priority": 2,
+      "actions": [
+        "Развести собственное физическое время, координатное время наблюдателя и виртуальное время алгоритма",
+        "Сравнить ускорение вычисления и искусственное замедление/масштабирование временной оси при одинаковых наблюдениях; положительные и отрицательные контроли",
+        "В симуляциях релятивистской геометрии вычислять световые конусы, собственное время и причинный порядок; тестировать численную сходимость",
+        "Проверить, не объясняется ли опережение кэшированием, утечкой, ошибкой часов, ошибкой отсчета или выбором цели"
+      ],
+      "gate": "Симуляция не физическое доказательство; ускорение и задержки измеряются монотонными часами и воспроизводимыми профилями."
+    },
+    {
+      "id": "SNAP_R4_ENTROPY_BOUNDARY",
+      "priority": 3,
+      "actions": [
+        "До испытания зафиксировать N, K, точные байты, будущий selector, derivation, null и статистический порог; никакого повторного выбора/скрытых попыток",
+        "Раздельные структурированные, псевдослучайные и внешние случайные цели; отрицательные и leakage-positive контроли",
+        "Точные совпадения первичны; битовые совпадения описательны до отдельной preregistration",
+        "Только после SNAP_R3 admission масштабировать внешний экзамен и повторить у независимых операторов"
+      ],
+      "gate": "History-wise p_i evidence-bearing; a_i=min(1,K_i*p_i); fixed horizon or preregistered anytime-valid method. No post-selection."
+    },
+    {
+      "id": "PHYSICAL_LIGHT_CONE_EXAM",
+      "priority": 4,
+      "actions": [
+        "Отдельная теория и пререгистрация физического измерения передачи новой информации",
+        "Определить события отправки/приема, расстояние в вакууме, систему отсчета, калибровку часов и полный бюджет неопределенности",
+        "Проверить spacelike separation and exclusion of conventional leakage/common causes; независимые лаборатории"
+      ],
+      "gate": "Никаких заявлений о FTL или изменении физического времени на основании программного теста; отсутствие аппаратного эксперимента означает PHYSICAL_NOT_TESTED."
+    }
+  ],
+  "invariants": [
+    "No retrocausality or FTL claim without independent physical evidence.",
+    "No target data before candidate freeze; no oracle gold in inference.",
+    "All attempts recorded, including nulls and failures; K and entropy premises charged.",
+    "No automatic production promotion; immutable parent receipts; research branches only.",
+    "Unknown remains unknown; negative outcomes are preserved."
+  ],
+  "decision": "Следующее инженерное направление — R6J и SNAP_R3, после получения SNAP_R2 terminal. Физическая цель сохраняется как открытая гипотеза, а не гарантированный результат."
+}
