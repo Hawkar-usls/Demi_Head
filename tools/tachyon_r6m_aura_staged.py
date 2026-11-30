@@ -87,17 +87,18 @@ def cache(banks,parent):
             v=[finish(x,parent,stage(x,parent),i) for i in (4,6)]
             # The extra teacher-stage probe is charged separately.
             w.update(z[0].work)
-            base=l.fixed(x,4,parent) if False else k.live(x,4,forced=(4,5))
+            base=k.live(x,4,forced=(4,5))
             for vv in v+[base]:w.update(vv["work"])
             y=r["gold"];o.append((z[1],[abs(y-vv["pred"]) for vv in v],[vv["work"]["grid_fits"] for vv in v],abs(y-base["pred"]),base["work"]["grid_fits"]))
         out[name]=o
     return out,{"work":dict(w),"seconds":time.perf_counter()-start}
 def density(val,rows,parent,meta):
     # val already holds both architecture losses and costs.
-    ref={}
+    ref={};ref_work=Counter();start=time.perf_counter()
     for name,bank in rows.items():
         m=[l.live(c.public(r),parent,meta,"meta") for r in bank]
         ref[name]=mean([v["work"]["grid_fits"] for v in m])
+        for v in m:ref_work.update(v["work"])
     trials=[]
     for t in range(-1,37):
         scores={}
@@ -107,7 +108,7 @@ def density(val,rows,parent,meta):
             scores[name]={"grid":cost,"ratio":cost/mean([r[4] for r in data]),"delta":mean([r[1][i]-r[3] for r,i in zip(data,ix)])}
         trials.append({"threshold":t,"scores":scores,"ratio":max(z["ratio"] for z in scores.values()),"objective":max(z["delta"] for z in scores.values())+.0005*mean([z["grid"] for z in scores.values()]),"match":mean([abs(z["grid"]-ref[n]) for n,z in scores.items()])})
     feasible=[z for z in trials if z["ratio"]<=.8]
-    return {"density":min(feasible,key=lambda z:z["objective"]) if feasible else min(trials,key=lambda z:z["ratio"]),"density_matched":min(trials,key=lambda z:z["match"]),"r5_validation_grid":ref,"trials":trials}
+    return {"density":min(feasible,key=lambda z:z["objective"]) if feasible else min(trials,key=lambda z:z["ratio"]),"density_matched":min(trials,key=lambda z:z["match"]),"r5_validation_grid":ref,"r5_validation_work":dict(ref_work),"density_tuning_seconds":time.perf_counter()-start,"trials":trials}
 ARMS=("r6c","four","six","r5","density","density_matched","staged")
 def evaluate(rows,parent,meta,policy):
     out={};work={}
@@ -170,7 +171,7 @@ def main():
     for name,v in results.items():
         s=v["scores"]["staged"];base=v["scores"]["r6c"]
         gates[name]={"noninferiority":v["paired"]["r6c"]["percentile95"][1]<=.02,"cost":s["work"]["grid_fits"]<=.8*base["work"]["grid_fits"],"novel":s["novel_mae"]<=base["novel_mae"]+.02,"coverage":s["coverage"]>=.85}
-    result={"id":"AURA_R6_TACHYON_R6M","status":"STRUCTURED_ONLY__SNAP_HOLD__PRODUCTION_HOLD","checks":checks,"gates":gates,"counts":[len(tr),len(val),len(cal),len(fresh)],"model_hash":frozen,"selected":staged["policy"],"density":p["density"],"density_matched":p["density_matched"],"training":tw,"validation":vw,"tuning":tuning,"calibration":q,"calibration_work":cw,"results":results}
+    result={"id":"AURA_R6_TACHYON_R6M","status":"STRUCTURED_ONLY__SNAP_HOLD__PRODUCTION_HOLD","checks":checks,"gates":gates,"counts":[len(tr),len(val),len(cal),len(fresh)],"model_hash":frozen,"selected":staged["policy"],"density":p["density"],"density_matched":p["density_matched"],"density_validation_work":p["r5_validation_work"],"density_tuning_seconds":p["density_tuning_seconds"],"training":tw,"validation":vw,"tuning":tuning,"calibration":q,"calibration_work":cw,"results":results}
     save("result.json",result)
     print("R6M_SUMMARY="+json.dumps({k:v for k,v in result.items() if k!="results"},sort_keys=True),flush=True)
     for name,v in results.items():print("R6M_"+name.upper()+"="+json.dumps(v,sort_keys=True),flush=True)
