@@ -1,0 +1,36 @@
+{
+  "id": "TACHYON_R6_AXLE_CHRONOS",
+  "date": "2026-11-29",
+  "status": "FROZEN_BEFORE_FIRST_TRAINING",
+  "parents": {
+    "r5c_blob": "f535f2337facedcb327d8766658399f8af9a2ec0",
+    "r5b_blob": "5f462b79177ca5fcb86f4e8c14266e0ead3078a8",
+    "axle_r3": "https://github.com/Hawkar-usls/janus-meta-registry/blob/836451c79d4e29073a7d2a80d1d3e7e67e0d0b06/data/harrewijn-temporal-geometry-r1/JANUS_AXLE_CHRONOS_R3_TEMPORAL_GEOMETRY_SYNTHESIS.json"
+  },
+  "scope": "Synthetic-only research sidecar, no production weights, no patient data, no physical retrocausality claim",
+  "splits": {
+    "train": "R5C 80 families",
+    "validation": "R5C 20 families",
+    "test": "R5C 32 families, same generator; four as-of snapshots each; developer-heldout not external"
+  },
+  "arms": [
+    "historical R5C retrained on original train, raw retrospective input (leakage diagnostic, not fair competitor)",
+    "matched R5C baseline on admissible as-of snapshots",
+    "AXLE feature model trained on identical snapshots",
+    "AXLE model with frozen R5B corroboration gate (rule gain must not be attributed to learning)",
+    "R5B rule on admissible snapshots"
+  ],
+  "features": "Existing R5C 31 plus per-slot circular UTC annual/month/week averages and receipt lag and availability age. Absolute family IDs, raw strings, future receipts, gold and scenario excluded. Base model zero-padded to same parameter count; same SGD epochs and shuffle.",
+  "timeline": "event reference fixed; receipt cutoff independent; synthetic receipts shifted with event timestamps; before, partial, complete, late duplicate/late snapshot. Gold is source scenario contract plus visibility: supported label only if both original corroborating witnesses in both slots available; otherwise abstain. No physical event identity inferred.",
+  "metrics": [
+    "exact label accuracy including refusals",
+    "coverage",
+    "selective accuracy",
+    "unsupported assertions",
+    "incorrect assertions",
+    "raw log loss",
+    "legacy task retention",
+    "paired transitions"
+  ],
+  "gate": "No adoption. Improvement requires comparison against strong as-of rule, no unsafe gains, external source exam later. Threshold per learned arm selected only on validation. No claim that historical raw diagnostic is a fair model comparator."
+}

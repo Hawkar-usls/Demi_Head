@@ -1,0 +1,21 @@
+{
+  "id": "AURA_R5_TACHYON_R6L_ARCHITECTURE_ADAPTATION",
+  "status": "FROZEN_BEFORE_EXECUTION__STRUCTURED_ONLY__SNAP_HOLD",
+  "parents": {
+    "r6k_receipt": "28cd506a58c0d6104058c6e1e8a10c2c5c371cc1",
+    "r6k_code": "ed29fe7a244a87df816fa61d0db3dc3b45f02029",
+    "r6k_run": 46325767145,
+    "r6k_model_sha256": "e9a60ee0dfd028fb929cc745df2570311b9e6fd8c452313c0b16ce0243e06fe1",
+    "aura_commit": "256a08df5feb091f082d4fd9502a33ca995bda1a",
+    "aura_blob": "e9f800aac263506b23dbc97d8fcab0d87a391606"
+  },
+  "banks": {
+    "train": "80 families 8700..8779",
+    "validation": "40 families 8800..8839",
+    "calibration": "40 families 8900..8939",
+    "test": "100 families 9100..9199, 60 existing and 40 new mechanisms plateau pulse and asymmetric dual chirp; each six observations",
+    "conditions": "clean, mild, severe R6K corruption on all banks with disjoint corruption seeds; compound holdout adds late block censoring and value clipping to severe test only, unchanged gold"
+  },
+  "design": "Read immutable R6K artifact model.json and verify SHA256; no retraining R4. Fit AURA R5 from pre-target raw admitted-history summary only, no expert computations before architecture choice. Labels are resolved development differences loss6-loss4 and actual grids6-grids4. Ridge 10/100; validation penalty 0,.0005,.001,.002 and bias -.04,0,.04; select feasible <=80% R6C grids in each validation condition minimizing worst MAE delta plus .0005 average grid count, fallback min max normalized cost if infeasible and mark. Deploy only selected four or six guarded R4 route. Fixed four/six controls, R6C, and four-expert R3; retrospective architecture oracle after prediction freeze. Paired calibration pooled 90% radius vs architecture x count (<20) conditional radius, minimum 30 calibration rows otherwise pooled; explicit fallback, no distribution-free guarantee under shift. Primary meta router with grouped interval; report pooled and group coverage and widths, times and architecture choices. All condition gates required: paired upper CI <=.02, grids <=80% R6C, novel MAE <=R6C+.02, empirical coverage >=.85. No posthoc selection or promotion.",
+  "limits": "Same-author synthetic, not external scientific validation. Architecture oracle limited to two fixed R4 policies. Costs exclude offline training only when clearly separated. No random target experiment; SNAP R4 remains blocked."
+}

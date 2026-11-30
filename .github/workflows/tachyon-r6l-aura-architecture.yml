@@ -1,0 +1,57 @@
+name: TACHYON R6L AURA R5 architecture adaptation
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6l_aura_architecture.py'
+      - '.github/workflows/tachyon-r6l-aura-architecture.yml'
+      - 'research/tachyon/r6l_aura_architecture_protocol_20261130.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  structured-exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/aura-oracle-tg
+          ref: 256a08df5feb091f082d4fd9502a33ca995bda1a
+          path: aura
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source pins and mandatory SNAP hold
+        run: |
+          test "$(git -C aura rev-parse HEAD)" = 256a08df5feb091f082d4fd9502a33ca995bda1a
+          test "$(git -C aura hash-object tools/aura_architecture_router_r5.py)" = e9f800aac263506b23dbc97d8fcab0d87a391606
+          test "$(git -C aura hash-object tools/aura_robust_alternative_r4.py)" = c2c4d7ba74d8027d03dc344317f87ab76d006fc6
+          test "$(git hash-object tools/tachyon_r6k_aura_robust.py)" = ed29fe7a244a87df816fa61d0db3dc3b45f02029
+          test "$(git hash-object research/tachyon/r6k_aura_robust_result_20261130.json)" = 28cd506a58c0d6104058c6e1e8a10c2c5c371cc1
+          test "$(git hash-object research/tachyon/aura_snap_federation_policy_20261130.json)" = b7086d8ce339084cd4b4c13c997cac3fba24239b
+      - uses: actions/download-artifact@v4
+        with:
+          name: tachyon-r6k-aura-r4
+          run-id: 46325767145
+          github-token: ${{ github.token }}
+          path: parent-r6k
+      - name: Verify frozen R4 model
+        run: echo 'e9a60ee0dfd028fb929cc745df2570311b9e6fd8c452313c0b16ce0243e06fe1  parent-r6k/model.json' | sha256sum -c -
+      - run: python -m pip install --disable-pip-version-check numpy==2.2.6
+      - name: Train architecture selector and run structured exam
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -m tools.tachyon_r6l_aura_architecture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tachyon-r6l-aura-r5
+          path: out/tachyon/r6l/
+          if-no-files-found: warn
+          retention-days: 90
