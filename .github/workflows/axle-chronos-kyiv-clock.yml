@@ -1,0 +1,23 @@
+name: AXLE CHRONOS R7 Kyiv live clock
+on:
+  pull_request:
+    paths:
+      - 'tools/axle_chronos_kyiv_clock.py'
+      - '.github/workflows/axle-chronos-kyiv-clock.yml'
+permissions:
+  contents: read
+jobs:
+  clock:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/axle_chronos_kyiv_clock.py | tee clock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: axle-chronos-kyiv-clock
+          path: clock.json
