@@ -1,0 +1,37 @@
+{
+  "schema": "janus.samurai.r3.contract.v1",
+  "parent_pr": 124,
+  "parent_head": "f5952a2476d38ab6501209ee4c5cba913921b039",
+  "source": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "path": "data/Самурай.json",
+    "git_blob_sha1": "ce493919116cc1ffe2cba69d6859d9190c4a5790"
+  },
+  "mechanisms": {
+    "semantic_revision": "explicit scoped atoms and strong Kleene three-valued operators",
+    "protected_identity": "unchanged identifier plus complete input/event history",
+    "epistemic_humility": "unknown or conflicting synthetic facts -> UNKNOWN, external inputs never admitted",
+    "experience_consolidation": "lesson candidates only; no durable memory write",
+    "predictive_semantics": "conservative dependency impact computed before reevaluation; not native TACHYON",
+    "autodidact": "renamed synthetic entities, no learned parameters or novel-domain holdout",
+    "native_snap": "HOLD"
+  },
+  "reference_exam": {
+    "total": 110,
+    "passed": 110,
+    "engine": "V8 execution of same function bodies",
+    "ci": "pending",
+    "independent": false
+  },
+  "native_admission": {
+    "status": "HOLD",
+    "requires": [
+      "pin actual model checkpoint and native runner",
+      "independent examiner commits sealed cases and rubric before model outputs",
+      "baseline vs SAMURAI under same model/budget",
+      "measure revisions, clean retention, abstention, false admissions, provenance and prediction precision/recall",
+      "no training on examination cases",
+      "separate consent and review for persistent-memory admission"
+    ]
+  }
+}
