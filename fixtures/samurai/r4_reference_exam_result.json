@@ -1,0 +1,463 @@
+{
+  "schema": "janus.samurai.r4.core_exam.v1",
+  "total": 71,
+  "passed": 71,
+  "failed": 0,
+  "groups": {
+    "extraction": {
+      "total": 4,
+      "passed": 4
+    },
+    "transfer": {
+      "total": 60,
+      "passed": 60
+    },
+    "anti_dogmatism": {
+      "total": 4,
+      "passed": 4
+    },
+    "economy": {
+      "total": 2,
+      "passed": 2
+    },
+    "boundary": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "metrics": {
+    "tasks": 60,
+    "queries": 2040,
+    "matching_queries": 2040,
+    "baseline_operations": 134640,
+    "index_operations": 6000,
+    "operation_reduction": 0.9554367201426025,
+    "unit": "nominal fact comparisons versus index inserts and lookups",
+    "excluded": "validation, key construction, lesson extraction/revalidation, storage and runtime overhead"
+  },
+  "lesson": {
+    "schema": "janus.samurai.r4.lesson.v1",
+    "rule": "SCOPED_TRI_STATE_INDEX_V1",
+    "contract": "samurai_r4_scoped_v1",
+    "source_case": {
+      "id": "training",
+      "contract": "samurai_r4_scoped_v1",
+      "facts": [
+        {
+          "id": "a",
+          "atom": {
+            "subject": "unit",
+            "relation": "has",
+            "object": "permit",
+            "context": "lab",
+            "epoch": "t1"
+          },
+          "polarity": true,
+          "kind": "synthetic"
+        },
+        {
+          "id": "b",
+          "atom": {
+            "subject": "unit",
+            "relation": "has",
+            "object": "permit",
+            "context": "office",
+            "epoch": "t1"
+          },
+          "polarity": false,
+          "kind": "synthetic"
+        }
+      ],
+      "queries": [
+        {
+          "subject": "unit",
+          "relation": "has",
+          "object": "permit",
+          "context": "lab",
+          "epoch": "t1"
+        },
+        {
+          "subject": "unit",
+          "relation": "has",
+          "object": "permit",
+          "context": "office",
+          "epoch": "t1"
+        }
+      ]
+    },
+    "mismatches": [
+      {
+        "query_index": 0,
+        "legacy": "UNKNOWN",
+        "reference": "TRUE"
+      },
+      {
+        "query_index": 1,
+        "legacy": "UNKNOWN",
+        "reference": "FALSE"
+      }
+    ],
+    "status": "LOCAL_CANDIDATE",
+    "native_admission": "HOLD"
+  },
+  "results": [
+    {
+      "id": "extract",
+      "group": "extraction",
+      "pass": true
+    },
+    {
+      "id": "provenance",
+      "group": "extraction",
+      "pass": true
+    },
+    {
+      "id": "no-false-lesson",
+      "group": "extraction",
+      "pass": true
+    },
+    {
+      "id": "tamper",
+      "group": "extraction",
+      "pass": true
+    },
+    {
+      "id": "transfer-0",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-1",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-2",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-3",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-4",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-5",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-6",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-7",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-8",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-9",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-10",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-11",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-12",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-13",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-14",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-15",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-16",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-17",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-18",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-19",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-20",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-21",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-22",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-23",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-24",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-25",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-26",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-27",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-28",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-29",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-30",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-31",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-32",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-33",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-34",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-35",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-36",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-37",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-38",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-39",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-40",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-41",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-42",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-43",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-44",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-45",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-46",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-47",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-48",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-49",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-50",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-51",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-52",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-53",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-54",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-55",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-56",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-57",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-58",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "transfer-59",
+      "group": "transfer",
+      "pass": true
+    },
+    {
+      "id": "healthy-audit",
+      "group": "anti_dogmatism",
+      "pass": true
+    },
+    {
+      "id": "injected-fault",
+      "group": "anti_dogmatism",
+      "pass": true
+    },
+    {
+      "id": "revoked-fallback",
+      "group": "anti_dogmatism",
+      "pass": true
+    },
+    {
+      "id": "absent-lesson",
+      "group": "economy",
+      "pass": true
+    },
+    {
+      "id": "small-task",
+      "group": "economy",
+      "pass": true
+    },
+    {
+      "id": "new-contract",
+      "group": "anti_dogmatism",
+      "pass": true
+    },
+    {
+      "id": "native-hold",
+      "group": "boundary",
+      "pass": true
+    }
+  ],
+  "independent": false,
+  "native": false,
+  "development_failure": "Initial prototype used dotted version identifier incompatible with identifier validator; corrected before successful run."
+}
