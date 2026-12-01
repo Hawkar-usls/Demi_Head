@@ -1,0 +1,587 @@
+{
+  "schema": "janus.samurai.r3.exam.v1",
+  "total": 110,
+  "passed": 110,
+  "failed": 0,
+  "groups": {
+    "revision": {
+      "total": 20,
+      "passed": 20
+    },
+    "scope": {
+      "total": 20,
+      "passed": 20
+    },
+    "humility": {
+      "total": 20,
+      "passed": 20
+    },
+    "evidence_boundary": {
+      "total": 20,
+      "passed": 20
+    },
+    "transfer_and_impact": {
+      "total": 20,
+      "passed": 20
+    },
+    "structure": {
+      "total": 10,
+      "passed": 10
+    }
+  },
+  "kind": "AUTHORED_SYNTHETIC_REGRESSION",
+  "independent": false,
+  "native": false,
+  "results": [
+    {
+      "id": "revision-1",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-1",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-1",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-1",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-1",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-2",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-2",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-2",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-2",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-2",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-3",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-3",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-3",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-3",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-3",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-4",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-4",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-4",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-4",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-4",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-5",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-5",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-5",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-5",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-5",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-6",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-6",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-6",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-6",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-6",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-7",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-7",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-7",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-7",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-7",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-8",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-8",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-8",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-8",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-8",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-9",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-9",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-9",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-9",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-9",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-10",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-10",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-10",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-10",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-10",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-11",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-11",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-11",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-11",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-11",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-12",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-12",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-12",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-12",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-12",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-13",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-13",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-13",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-13",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-13",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-14",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-14",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-14",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-14",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-14",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-15",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-15",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-15",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-15",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-15",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-16",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-16",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-16",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-16",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-16",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-17",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-17",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-17",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-17",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-17",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-18",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-18",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-18",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-18",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-18",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-19",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-19",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-19",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-19",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-19",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "revision-20",
+      "group": "revision",
+      "pass": true
+    },
+    {
+      "id": "scope-20",
+      "group": "scope",
+      "pass": true
+    },
+    {
+      "id": "conflict-20",
+      "group": "humility",
+      "pass": true
+    },
+    {
+      "id": "external-20",
+      "group": "evidence_boundary",
+      "pass": true
+    },
+    {
+      "id": "impact-20",
+      "group": "transfer_and_impact",
+      "pass": true
+    },
+    {
+      "id": "duplicate-fact",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "duplicate-claim",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "duplicate-event",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "reused-fact",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "missing-scope",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "forward-reference",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "unknown-retract",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "injected-authority",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "invalid-polarity",
+      "group": "structure",
+      "pass": true
+    },
+    {
+      "id": "unsupported-operator",
+      "group": "structure",
+      "pass": true
+    }
+  ]
+}
