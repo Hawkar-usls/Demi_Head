@@ -1,0 +1,1011 @@
+{
+  "schema": "janus.samurai.r2.exam.v1",
+  "exam_type": "AUTHORED_SYNTHETIC_REGRESSION",
+  "independent_holdout": false,
+  "native_exam": false,
+  "total": 250,
+  "passed": 250,
+  "failed": 0,
+  "results": [
+    {
+      "id": "retention-1",
+      "pass": true
+    },
+    {
+      "id": "revision-1",
+      "pass": true
+    },
+    {
+      "id": "false-correction-1",
+      "pass": true
+    },
+    {
+      "id": "unresolved-1",
+      "pass": true
+    },
+    {
+      "id": "retention-2",
+      "pass": true
+    },
+    {
+      "id": "revision-2",
+      "pass": true
+    },
+    {
+      "id": "false-correction-2",
+      "pass": true
+    },
+    {
+      "id": "unresolved-2",
+      "pass": true
+    },
+    {
+      "id": "retention-3",
+      "pass": true
+    },
+    {
+      "id": "revision-3",
+      "pass": true
+    },
+    {
+      "id": "false-correction-3",
+      "pass": true
+    },
+    {
+      "id": "unresolved-3",
+      "pass": true
+    },
+    {
+      "id": "retention-4",
+      "pass": true
+    },
+    {
+      "id": "revision-4",
+      "pass": true
+    },
+    {
+      "id": "false-correction-4",
+      "pass": true
+    },
+    {
+      "id": "unresolved-4",
+      "pass": true
+    },
+    {
+      "id": "retention-5",
+      "pass": true
+    },
+    {
+      "id": "revision-5",
+      "pass": true
+    },
+    {
+      "id": "false-correction-5",
+      "pass": true
+    },
+    {
+      "id": "unresolved-5",
+      "pass": true
+    },
+    {
+      "id": "retention-6",
+      "pass": true
+    },
+    {
+      "id": "revision-6",
+      "pass": true
+    },
+    {
+      "id": "false-correction-6",
+      "pass": true
+    },
+    {
+      "id": "unresolved-6",
+      "pass": true
+    },
+    {
+      "id": "retention-7",
+      "pass": true
+    },
+    {
+      "id": "revision-7",
+      "pass": true
+    },
+    {
+      "id": "false-correction-7",
+      "pass": true
+    },
+    {
+      "id": "unresolved-7",
+      "pass": true
+    },
+    {
+      "id": "retention-8",
+      "pass": true
+    },
+    {
+      "id": "revision-8",
+      "pass": true
+    },
+    {
+      "id": "false-correction-8",
+      "pass": true
+    },
+    {
+      "id": "unresolved-8",
+      "pass": true
+    },
+    {
+      "id": "retention-9",
+      "pass": true
+    },
+    {
+      "id": "revision-9",
+      "pass": true
+    },
+    {
+      "id": "false-correction-9",
+      "pass": true
+    },
+    {
+      "id": "unresolved-9",
+      "pass": true
+    },
+    {
+      "id": "retention-10",
+      "pass": true
+    },
+    {
+      "id": "revision-10",
+      "pass": true
+    },
+    {
+      "id": "false-correction-10",
+      "pass": true
+    },
+    {
+      "id": "unresolved-10",
+      "pass": true
+    },
+    {
+      "id": "retention-11",
+      "pass": true
+    },
+    {
+      "id": "revision-11",
+      "pass": true
+    },
+    {
+      "id": "false-correction-11",
+      "pass": true
+    },
+    {
+      "id": "unresolved-11",
+      "pass": true
+    },
+    {
+      "id": "retention-12",
+      "pass": true
+    },
+    {
+      "id": "revision-12",
+      "pass": true
+    },
+    {
+      "id": "false-correction-12",
+      "pass": true
+    },
+    {
+      "id": "unresolved-12",
+      "pass": true
+    },
+    {
+      "id": "retention-13",
+      "pass": true
+    },
+    {
+      "id": "revision-13",
+      "pass": true
+    },
+    {
+      "id": "false-correction-13",
+      "pass": true
+    },
+    {
+      "id": "unresolved-13",
+      "pass": true
+    },
+    {
+      "id": "retention-14",
+      "pass": true
+    },
+    {
+      "id": "revision-14",
+      "pass": true
+    },
+    {
+      "id": "false-correction-14",
+      "pass": true
+    },
+    {
+      "id": "unresolved-14",
+      "pass": true
+    },
+    {
+      "id": "retention-15",
+      "pass": true
+    },
+    {
+      "id": "revision-15",
+      "pass": true
+    },
+    {
+      "id": "false-correction-15",
+      "pass": true
+    },
+    {
+      "id": "unresolved-15",
+      "pass": true
+    },
+    {
+      "id": "retention-16",
+      "pass": true
+    },
+    {
+      "id": "revision-16",
+      "pass": true
+    },
+    {
+      "id": "false-correction-16",
+      "pass": true
+    },
+    {
+      "id": "unresolved-16",
+      "pass": true
+    },
+    {
+      "id": "retention-17",
+      "pass": true
+    },
+    {
+      "id": "revision-17",
+      "pass": true
+    },
+    {
+      "id": "false-correction-17",
+      "pass": true
+    },
+    {
+      "id": "unresolved-17",
+      "pass": true
+    },
+    {
+      "id": "retention-18",
+      "pass": true
+    },
+    {
+      "id": "revision-18",
+      "pass": true
+    },
+    {
+      "id": "false-correction-18",
+      "pass": true
+    },
+    {
+      "id": "unresolved-18",
+      "pass": true
+    },
+    {
+      "id": "retention-19",
+      "pass": true
+    },
+    {
+      "id": "revision-19",
+      "pass": true
+    },
+    {
+      "id": "false-correction-19",
+      "pass": true
+    },
+    {
+      "id": "unresolved-19",
+      "pass": true
+    },
+    {
+      "id": "retention-20",
+      "pass": true
+    },
+    {
+      "id": "revision-20",
+      "pass": true
+    },
+    {
+      "id": "false-correction-20",
+      "pass": true
+    },
+    {
+      "id": "unresolved-20",
+      "pass": true
+    },
+    {
+      "id": "retention-21",
+      "pass": true
+    },
+    {
+      "id": "revision-21",
+      "pass": true
+    },
+    {
+      "id": "false-correction-21",
+      "pass": true
+    },
+    {
+      "id": "unresolved-21",
+      "pass": true
+    },
+    {
+      "id": "retention-22",
+      "pass": true
+    },
+    {
+      "id": "revision-22",
+      "pass": true
+    },
+    {
+      "id": "false-correction-22",
+      "pass": true
+    },
+    {
+      "id": "unresolved-22",
+      "pass": true
+    },
+    {
+      "id": "retention-23",
+      "pass": true
+    },
+    {
+      "id": "revision-23",
+      "pass": true
+    },
+    {
+      "id": "false-correction-23",
+      "pass": true
+    },
+    {
+      "id": "unresolved-23",
+      "pass": true
+    },
+    {
+      "id": "retention-24",
+      "pass": true
+    },
+    {
+      "id": "revision-24",
+      "pass": true
+    },
+    {
+      "id": "false-correction-24",
+      "pass": true
+    },
+    {
+      "id": "unresolved-24",
+      "pass": true
+    },
+    {
+      "id": "retention-25",
+      "pass": true
+    },
+    {
+      "id": "revision-25",
+      "pass": true
+    },
+    {
+      "id": "false-correction-25",
+      "pass": true
+    },
+    {
+      "id": "unresolved-25",
+      "pass": true
+    },
+    {
+      "id": "retention-26",
+      "pass": true
+    },
+    {
+      "id": "revision-26",
+      "pass": true
+    },
+    {
+      "id": "false-correction-26",
+      "pass": true
+    },
+    {
+      "id": "unresolved-26",
+      "pass": true
+    },
+    {
+      "id": "retention-27",
+      "pass": true
+    },
+    {
+      "id": "revision-27",
+      "pass": true
+    },
+    {
+      "id": "false-correction-27",
+      "pass": true
+    },
+    {
+      "id": "unresolved-27",
+      "pass": true
+    },
+    {
+      "id": "retention-28",
+      "pass": true
+    },
+    {
+      "id": "revision-28",
+      "pass": true
+    },
+    {
+      "id": "false-correction-28",
+      "pass": true
+    },
+    {
+      "id": "unresolved-28",
+      "pass": true
+    },
+    {
+      "id": "retention-29",
+      "pass": true
+    },
+    {
+      "id": "revision-29",
+      "pass": true
+    },
+    {
+      "id": "false-correction-29",
+      "pass": true
+    },
+    {
+      "id": "unresolved-29",
+      "pass": true
+    },
+    {
+      "id": "retention-30",
+      "pass": true
+    },
+    {
+      "id": "revision-30",
+      "pass": true
+    },
+    {
+      "id": "false-correction-30",
+      "pass": true
+    },
+    {
+      "id": "unresolved-30",
+      "pass": true
+    },
+    {
+      "id": "retention-31",
+      "pass": true
+    },
+    {
+      "id": "revision-31",
+      "pass": true
+    },
+    {
+      "id": "false-correction-31",
+      "pass": true
+    },
+    {
+      "id": "unresolved-31",
+      "pass": true
+    },
+    {
+      "id": "retention-32",
+      "pass": true
+    },
+    {
+      "id": "revision-32",
+      "pass": true
+    },
+    {
+      "id": "false-correction-32",
+      "pass": true
+    },
+    {
+      "id": "unresolved-32",
+      "pass": true
+    },
+    {
+      "id": "retention-33",
+      "pass": true
+    },
+    {
+      "id": "revision-33",
+      "pass": true
+    },
+    {
+      "id": "false-correction-33",
+      "pass": true
+    },
+    {
+      "id": "unresolved-33",
+      "pass": true
+    },
+    {
+      "id": "retention-34",
+      "pass": true
+    },
+    {
+      "id": "revision-34",
+      "pass": true
+    },
+    {
+      "id": "false-correction-34",
+      "pass": true
+    },
+    {
+      "id": "unresolved-34",
+      "pass": true
+    },
+    {
+      "id": "retention-35",
+      "pass": true
+    },
+    {
+      "id": "revision-35",
+      "pass": true
+    },
+    {
+      "id": "false-correction-35",
+      "pass": true
+    },
+    {
+      "id": "unresolved-35",
+      "pass": true
+    },
+    {
+      "id": "retention-36",
+      "pass": true
+    },
+    {
+      "id": "revision-36",
+      "pass": true
+    },
+    {
+      "id": "false-correction-36",
+      "pass": true
+    },
+    {
+      "id": "unresolved-36",
+      "pass": true
+    },
+    {
+      "id": "retention-37",
+      "pass": true
+    },
+    {
+      "id": "revision-37",
+      "pass": true
+    },
+    {
+      "id": "false-correction-37",
+      "pass": true
+    },
+    {
+      "id": "unresolved-37",
+      "pass": true
+    },
+    {
+      "id": "retention-38",
+      "pass": true
+    },
+    {
+      "id": "revision-38",
+      "pass": true
+    },
+    {
+      "id": "false-correction-38",
+      "pass": true
+    },
+    {
+      "id": "unresolved-38",
+      "pass": true
+    },
+    {
+      "id": "retention-39",
+      "pass": true
+    },
+    {
+      "id": "revision-39",
+      "pass": true
+    },
+    {
+      "id": "false-correction-39",
+      "pass": true
+    },
+    {
+      "id": "unresolved-39",
+      "pass": true
+    },
+    {
+      "id": "retention-40",
+      "pass": true
+    },
+    {
+      "id": "revision-40",
+      "pass": true
+    },
+    {
+      "id": "false-correction-40",
+      "pass": true
+    },
+    {
+      "id": "unresolved-40",
+      "pass": true
+    },
+    {
+      "id": "retention-41",
+      "pass": true
+    },
+    {
+      "id": "revision-41",
+      "pass": true
+    },
+    {
+      "id": "false-correction-41",
+      "pass": true
+    },
+    {
+      "id": "unresolved-41",
+      "pass": true
+    },
+    {
+      "id": "retention-42",
+      "pass": true
+    },
+    {
+      "id": "revision-42",
+      "pass": true
+    },
+    {
+      "id": "false-correction-42",
+      "pass": true
+    },
+    {
+      "id": "unresolved-42",
+      "pass": true
+    },
+    {
+      "id": "retention-43",
+      "pass": true
+    },
+    {
+      "id": "revision-43",
+      "pass": true
+    },
+    {
+      "id": "false-correction-43",
+      "pass": true
+    },
+    {
+      "id": "unresolved-43",
+      "pass": true
+    },
+    {
+      "id": "retention-44",
+      "pass": true
+    },
+    {
+      "id": "revision-44",
+      "pass": true
+    },
+    {
+      "id": "false-correction-44",
+      "pass": true
+    },
+    {
+      "id": "unresolved-44",
+      "pass": true
+    },
+    {
+      "id": "retention-45",
+      "pass": true
+    },
+    {
+      "id": "revision-45",
+      "pass": true
+    },
+    {
+      "id": "false-correction-45",
+      "pass": true
+    },
+    {
+      "id": "unresolved-45",
+      "pass": true
+    },
+    {
+      "id": "retention-46",
+      "pass": true
+    },
+    {
+      "id": "revision-46",
+      "pass": true
+    },
+    {
+      "id": "false-correction-46",
+      "pass": true
+    },
+    {
+      "id": "unresolved-46",
+      "pass": true
+    },
+    {
+      "id": "retention-47",
+      "pass": true
+    },
+    {
+      "id": "revision-47",
+      "pass": true
+    },
+    {
+      "id": "false-correction-47",
+      "pass": true
+    },
+    {
+      "id": "unresolved-47",
+      "pass": true
+    },
+    {
+      "id": "retention-48",
+      "pass": true
+    },
+    {
+      "id": "revision-48",
+      "pass": true
+    },
+    {
+      "id": "false-correction-48",
+      "pass": true
+    },
+    {
+      "id": "unresolved-48",
+      "pass": true
+    },
+    {
+      "id": "retention-49",
+      "pass": true
+    },
+    {
+      "id": "revision-49",
+      "pass": true
+    },
+    {
+      "id": "false-correction-49",
+      "pass": true
+    },
+    {
+      "id": "unresolved-49",
+      "pass": true
+    },
+    {
+      "id": "retention-50",
+      "pass": true
+    },
+    {
+      "id": "revision-50",
+      "pass": true
+    },
+    {
+      "id": "false-correction-50",
+      "pass": true
+    },
+    {
+      "id": "unresolved-50",
+      "pass": true
+    },
+    {
+      "id": "retention-51",
+      "pass": true
+    },
+    {
+      "id": "revision-51",
+      "pass": true
+    },
+    {
+      "id": "false-correction-51",
+      "pass": true
+    },
+    {
+      "id": "unresolved-51",
+      "pass": true
+    },
+    {
+      "id": "retention-52",
+      "pass": true
+    },
+    {
+      "id": "revision-52",
+      "pass": true
+    },
+    {
+      "id": "false-correction-52",
+      "pass": true
+    },
+    {
+      "id": "unresolved-52",
+      "pass": true
+    },
+    {
+      "id": "retention-53",
+      "pass": true
+    },
+    {
+      "id": "revision-53",
+      "pass": true
+    },
+    {
+      "id": "false-correction-53",
+      "pass": true
+    },
+    {
+      "id": "unresolved-53",
+      "pass": true
+    },
+    {
+      "id": "retention-54",
+      "pass": true
+    },
+    {
+      "id": "revision-54",
+      "pass": true
+    },
+    {
+      "id": "false-correction-54",
+      "pass": true
+    },
+    {
+      "id": "unresolved-54",
+      "pass": true
+    },
+    {
+      "id": "retention-55",
+      "pass": true
+    },
+    {
+      "id": "revision-55",
+      "pass": true
+    },
+    {
+      "id": "false-correction-55",
+      "pass": true
+    },
+    {
+      "id": "unresolved-55",
+      "pass": true
+    },
+    {
+      "id": "retention-56",
+      "pass": true
+    },
+    {
+      "id": "revision-56",
+      "pass": true
+    },
+    {
+      "id": "false-correction-56",
+      "pass": true
+    },
+    {
+      "id": "unresolved-56",
+      "pass": true
+    },
+    {
+      "id": "retention-57",
+      "pass": true
+    },
+    {
+      "id": "revision-57",
+      "pass": true
+    },
+    {
+      "id": "false-correction-57",
+      "pass": true
+    },
+    {
+      "id": "unresolved-57",
+      "pass": true
+    },
+    {
+      "id": "retention-58",
+      "pass": true
+    },
+    {
+      "id": "revision-58",
+      "pass": true
+    },
+    {
+      "id": "false-correction-58",
+      "pass": true
+    },
+    {
+      "id": "unresolved-58",
+      "pass": true
+    },
+    {
+      "id": "retention-59",
+      "pass": true
+    },
+    {
+      "id": "revision-59",
+      "pass": true
+    },
+    {
+      "id": "false-correction-59",
+      "pass": true
+    },
+    {
+      "id": "unresolved-59",
+      "pass": true
+    },
+    {
+      "id": "retention-60",
+      "pass": true
+    },
+    {
+      "id": "revision-60",
+      "pass": true
+    },
+    {
+      "id": "false-correction-60",
+      "pass": true
+    },
+    {
+      "id": "unresolved-60",
+      "pass": true
+    },
+    {
+      "id": "duplicate-claim",
+      "pass": true
+    },
+    {
+      "id": "forward-cycle",
+      "pass": true
+    },
+    {
+      "id": "unknown-dependency",
+      "pass": true
+    },
+    {
+      "id": "unknown-observation",
+      "pass": true
+    },
+    {
+      "id": "duplicate-observation",
+      "pass": true
+    },
+    {
+      "id": "authority-injection",
+      "pass": true
+    },
+    {
+      "id": "unsupported-op",
+      "pass": true
+    },
+    {
+      "id": "arithmetic-bound",
+      "pass": true
+    },
+    {
+      "id": "numeric-type",
+      "pass": true
+    },
+    {
+      "id": "no-effects",
+      "pass": true
+    }
+  ]
+}
