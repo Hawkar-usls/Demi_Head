@@ -1,0 +1,44 @@
+{
+  "schema": "janus.demihead.samurai.r2.contract.v1",
+  "parent": {
+    "pr": 123,
+    "head": "a93fff714c00562ba0efce2685bc88fcd4992624"
+  },
+  "source": {
+    "path": "fixtures/samurai/Самурай.json",
+    "git_blob_sha1": "ce493919116cc1ffe2cba69d6859d9190c4a5790",
+    "route_ids": [
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05",
+      "J06",
+      "J07"
+    ]
+  },
+  "invariants": {
+    "identity_stable": true,
+    "original_preserved": true,
+    "exact_counterexample_required": true,
+    "unverified_external_claims_hold": true,
+    "dependent_claims_recomputed_or_held": true,
+    "declared_roots_not_authenticated": true,
+    "authority_delta": 0,
+    "native_model_write": false
+  },
+  "domain": "bounded integer expressions; constants are synthetic inputs, not facts about the world",
+  "limitations": [
+    "not append-only durable storage; returns a complete history packet, no persistence",
+    "no independent external evidence verification",
+    "no native inference or learned belief revision",
+    "authored tests, not held-out"
+  ],
+  "exam": {
+    "total": 250,
+    "passed": 250,
+    "execution": "same JS function bodies executed in V8 before commit",
+    "ci": "pending"
+  },
+  "native_admission": "HOLD"
+}
