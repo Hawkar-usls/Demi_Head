@@ -1,0 +1,51 @@
+{
+  "schema": "janus.samurai.r4.contract.v1",
+  "parent_pr": 125,
+  "parent_head": "d98d80614a738ebb7741bcfaf0b763136f50731c",
+  "source": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "path": "data/Самурай.json",
+    "git_blob_sha1": "ce493919116cc1ffe2cba69d6859d9190c4a5790"
+  },
+  "mechanisms": {
+    "lesson_extraction": "reproduce scope-blind error and select prewritten indexed lookup",
+    "wisdom_memory": "isolated hash-linked exclusive local snapshots; test pending",
+    "error_anticipation": "scope-risk flag, not probability forecast",
+    "semantic_transfer": "four structurally similar symbolic domains",
+    "cognitive_economy": "nominal lookup operations, not measured CPU",
+    "anti_dogmatism": "reproduce candidate mismatch, record revocation, exact-scan fallback",
+    "native_admission": "HOLD"
+  },
+  "metrics": {
+    "tasks": 60,
+    "queries": 2040,
+    "matching_queries": 2040,
+    "baseline_operations": 134640,
+    "index_operations": 6000,
+    "operation_reduction": 0.9554367201426025,
+    "unit": "nominal fact comparisons versus index inserts and lookups",
+    "excluded": "validation, key construction, lesson extraction/revalidation, storage and runtime overhead"
+  },
+  "core_exam": {
+    "total": 71,
+    "passed": 71,
+    "independent": false,
+    "ci": "pending"
+  },
+  "development_failure": "Initial prototype used dotted version identifier incompatible with identifier validator; corrected before successful run.",
+  "limits": [
+    "no live model or memory writes",
+    "trusted external head required; forks and rollback not globally prevented",
+    "no multiwriter CAS",
+    "no actual CPU or latency measurement",
+    "prewritten rule selection rather than learning new rules",
+    "counterexample audit verifies supplied candidate mismatch, not its provenance"
+  ],
+  "native_gate": [
+    "pin native checkpoint and runner",
+    "independent heldout tasks and matched baseline",
+    "memory provenance receipt and explicit admission",
+    "measure end-to-end CPU/latency including overhead",
+    "retain clean performance and safety boundaries"
+  ]
+}
