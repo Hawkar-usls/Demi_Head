@@ -1,0 +1,64 @@
+{
+  "id": "RUBICON_NIMB_GLOW_P0",
+  "priority": "P0",
+  "source": {
+    "repo": "Hawkar-usls/janus-meta-registry",
+    "commit": "5b569b4b1a2575ceb2a9ffad3e392206a2d7fb2b",
+    "path": "data/NIMB.json",
+    "blob": "46877a6a151736cb510e692a552ec3984bc12a49"
+  },
+  "base": "95162f7805a75bad226f69a81b80788ed7a0ccfa",
+  "policy": "Exact symbolic finite space; no destructive elimination. Observed user messages separate from counterfactual hypotheses. All receipts retained, exact duplicates only collapsed. No physical claim.",
+  "budget": {
+    "page_max": 256,
+    "external_calls": 0,
+    "paid_compute": 0
+  },
+  "status": "SHADOW_ONLY",
+  "verified_in_this_cycle": "authored V8 function exam",
+  "report": {
+    "checks": 4262,
+    "roundtrips": 4096,
+    "neighbors": 141,
+    "total": "1237183127957274624",
+    "observedRank": "1236892529127849983",
+    "histogram": [
+      "1",
+      "141",
+      "9440",
+      "399018",
+      "11942367",
+      "269022687",
+      "4732784090",
+      "66584547336",
+      "760838126503",
+      "7130743593883",
+      "55114940644764",
+      "351929889383618",
+      "1853250716737329",
+      "8004503988489561",
+      "28079829149771658",
+      "78773554264081964",
+      "172580580649772904",
+      "284576756382064384",
+      "332260747823176704",
+      "244917701461278720",
+      "85721195511447552"
+    ],
+    "mergeReceipts": 4
+  },
+  "limitations": [
+    "No independent exam or native integration",
+    "No actual branch simulation or semantic evaluation",
+    "No persistent storage or cryptographic receipt authentication",
+    "Open text DAG and predictive scheduling not implemented",
+    "NIMB_GLOW specification supplied in chat; original NIMB source pinned",
+    "No weight updates, no deployment, no runtime wiring"
+  ],
+  "next": [
+    "append-only persistent ledger with authenticated receipts",
+    "open text content IDs and versioned question DAG",
+    "budgeted fair scheduler and TACHYON prospective regret",
+    "independent SNAP!"
+  ]
+}
