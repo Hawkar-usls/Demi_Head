@@ -1,0 +1,44 @@
+{
+  "schema": "janus.samurai.r52.contract.v1",
+  "parent": {
+    "pr": 128,
+    "head": "dcc609cddb654f52f482e381e45bf4522fef7cc5"
+  },
+  "armor": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "path": "data/JANUS-ARMOR-OF-GOD-CURRENT-AUTHORITY.json",
+    "blob_sha1": "37da812307efc8c9ffeb1ec866b9cb102facf352",
+    "version": "v1.18",
+    "binding": "selected design invariants only; authority document not loaded by worker; no runtime ARMOR bypass or replacement",
+    "invariants": [
+      "MORE_COMPUTE != MORE_TRUTH",
+      "UNRESOLVED != FAILURE",
+      "EVIDENCE != PERMISSION",
+      "UNKNOWN != HOSTILE"
+    ]
+  },
+  "mechanisms": {
+    "intelligence_bypass": "exact scan when index construction unjustified",
+    "resident_metabolism": "600 immutable snapshots per worker, 3400 sequential batches",
+    "adaptive_complexity": "prewritten cumulative scan work threshold; no learning or neural inference",
+    "longitudinal_economy": "12 isolated workers, repeat identical workload across strategies",
+    "armor": "three-valued outputs; external facts not admitted, conflicting facts and missing epoch remain UNKNOWN; no effect authority",
+    "snap": "HOLD; externally authored blinded tasks required"
+  },
+  "admission": {
+    "correctness": "PASS_AUTHORED_SYNTHETIC",
+    "performance": "HOLD_INCREMENTAL_GAIN_SMALL_AND_UNCERTAIN",
+    "native": "HOLD",
+    "independent": "HOLD"
+  },
+  "limits": [
+    "No actual native TACHYON, I0 or neural model invocation",
+    "No learned weights or persistent knowledge changes",
+    "No real-world source authentication",
+    "No independent examiner or frozen external holdout",
+    "Same workload repeated three times per strategy",
+    "Peak RSS high-water effectively identical; not incremental memory",
+    "No production ARMOR runtime binding",
+    "No durable session across process restarts"
+  ]
+}
