@@ -1,0 +1,5184 @@
+{
+  "status": "AUTHORED_REFERENCE_EXAM_ONLY",
+  "plans": [
+    {
+      "status": "PROPOSAL_ONLY",
+      "source": {
+        "repo": "Hawkar-usls/janus-meta-registry",
+        "path": "data/JANUS-INVISIBLE-DIFFERENCES-AESTHETICS-2026-10-28-v1.0.json",
+        "blob": "e8ee41aa5816352300848df282c809443722a444"
+      },
+      "source_authentication": "CALLER_PIN_ONLY",
+      "candidates": [
+        {
+          "key": "Hawkar-usls/janus-meta-registry:data/JANUS-INVISIBLE-DIFFERENCES-AESTHETICS-2026-10-28-v1.0.json:e8ee41aa5816352300848df282c809443722a444:microchange",
+          "id": "microchange",
+          "organ": "I0 / AURA",
+          "pointer": "/research_program/operational_definitions",
+          "principle": "Separate subjective preference from measured practical value and cost.",
+          "experiment": "paired-change-gate",
+          "baseline": "accept any positive reported preference",
+          "claim_ceiling": "ANALOGY_NOT_EVIDENCE",
+          "admission": "HOLD"
+        }
+      ]
+    },
+    {
+      "status": "PROPOSAL_ONLY",
+      "source": {
+        "repo": "Hawkar-usls/janus-meta-registry",
+        "path": "data/SKYBU-SKINGPT-CIRCULAR-BIOMANUFACTURING-CONCEPT-v1.0.json",
+        "blob": "0052af2e04446e69038c00559868e11ff8c98e1d"
+      },
+      "source_authentication": "CALLER_PIN_ONLY",
+      "candidates": [
+        {
+          "key": "Hawkar-usls/janus-meta-registry:data/SKYBU-SKINGPT-CIRCULAR-BIOMANUFACTURING-CONCEPT-v1.0.json:0052af2e04446e69038c00559868e11ff8c98e1d:lane-isolation",
+          "id": "lane-isolation",
+          "organ": "Demi-Head / ARMOR",
+          "pointer": "/circularity_model/principles",
+          "principle": "Transfer only the abstract separation of processing lanes; independently validate each output.",
+          "experiment": "typed-lane-gate",
+          "baseline": "accept all syntactically valid records",
+          "claim_ceiling": "ANALOGY_NOT_EVIDENCE",
+          "admission": "HOLD"
+        }
+      ]
+    },
+    {
+      "status": "PROPOSAL_ONLY",
+      "source": {
+        "repo": "Hawkar-usls/janus-meta-registry",
+        "path": "data/JANUS-BITCOIN-WHITEPAPER-INVERSION-LEDGER-SIGNAL-v1.0.json",
+        "blob": "f3bba6bd10e534db67238d748e63c36f0271e535"
+      },
+      "source_authentication": "CALLER_PIN_ONLY",
+      "candidates": [
+        {
+          "key": "Hawkar-usls/janus-meta-registry:data/JANUS-BITCOIN-WHITEPAPER-INVERSION-LEDGER-SIGNAL-v1.0.json:f3bba6bd10e534db67238d748e63c36f0271e535:observation-lineage",
+          "id": "observation-lineage",
+          "organ": "Memory Cortex / Смотрящий",
+          "pointer": "/janus_inversion_ledger/observation_block_schema",
+          "principle": "Require linked observation windows; continuity does not establish truth or independence.",
+          "experiment": "continuity-gate",
+          "baseline": "accept any well-formed window",
+          "claim_ceiling": "ANALOGY_NOT_EVIDENCE",
+          "admission": "HOLD"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "readback data/JANUS-INVISIBLE-DIFFERENCES-AESTHETICS-2026-10-28-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "typed candidate data/JANUS-INVISIBLE-DIFFERENCES-AESTHETICS-2026-10-28-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "repeat data/JANUS-INVISIBLE-DIFFERENCES-AESTHETICS-2026-10-28-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "readback data/SKYBU-SKINGPT-CIRCULAR-BIOMANUFACTURING-CONCEPT-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "typed candidate data/SKYBU-SKINGPT-CIRCULAR-BIOMANUFACTURING-CONCEPT-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "repeat data/SKYBU-SKINGPT-CIRCULAR-BIOMANUFACTURING-CONCEPT-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "readback data/JANUS-BITCOIN-WHITEPAPER-INVERSION-LEDGER-SIGNAL-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "typed candidate data/JANUS-BITCOIN-WHITEPAPER-INVERSION-LEDGER-SIGNAL-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "repeat data/JANUS-BITCOIN-WHITEPAPER-INVERSION-LEDGER-SIGNAL-v1.0.json",
+      "pass": true
+    },
+    {
+      "name": "unknown held",
+      "pass": true
+    },
+    {
+      "name": "malformed pin held",
+      "pass": true
+    },
+    {
+      "name": "unknown adapter held",
+      "pass": true
+    },
+    {
+      "name": "all authored examples",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "paired-change-gate": {
+      "cases": 60,
+      "pass": 60,
+      "baselineCorrect": 20,
+      "falseAdmission": 0,
+      "baselineFalseAdmission": 40
+    },
+    "typed-lane-gate": {
+      "cases": 18,
+      "pass": 18,
+      "baselineCorrect": 3,
+      "falseAdmission": 0,
+      "baselineFalseAdmission": 15
+    },
+    "continuity-gate": {
+      "cases": 60,
+      "pass": 60,
+      "baselineCorrect": 20,
+      "falseAdmission": 0,
+      "baselineFalseAdmission": 40
+    }
+  },
+  "cases": [
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 100,
+        "after": 90,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 100,
+        "after": 99,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 100,
+        "after": 80,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 101,
+        "after": 91,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 101,
+        "after": 100,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 101,
+        "after": 81,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 102,
+        "after": 92,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 102,
+        "after": 101,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 102,
+        "after": 82,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 103,
+        "after": 93,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 103,
+        "after": 102,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 103,
+        "after": 83,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 104,
+        "after": 94,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 104,
+        "after": 103,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 104,
+        "after": 84,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 105,
+        "after": 95,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 105,
+        "after": 104,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 105,
+        "after": 85,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 106,
+        "after": 96,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 106,
+        "after": 105,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 106,
+        "after": 86,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 107,
+        "after": 97,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 107,
+        "after": 106,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 107,
+        "after": 87,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 108,
+        "after": 98,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 108,
+        "after": 107,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 108,
+        "after": 88,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 109,
+        "after": 99,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 109,
+        "after": 108,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 109,
+        "after": 89,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 110,
+        "after": 100,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 110,
+        "after": 109,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 110,
+        "after": 90,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 111,
+        "after": 101,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 111,
+        "after": 110,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 111,
+        "after": 91,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 112,
+        "after": 102,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 112,
+        "after": 111,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 112,
+        "after": 92,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 113,
+        "after": 103,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 113,
+        "after": 112,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 113,
+        "after": 93,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 114,
+        "after": 104,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 114,
+        "after": 113,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 114,
+        "after": 94,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 115,
+        "after": 105,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 115,
+        "after": 114,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 115,
+        "after": 95,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 116,
+        "after": 106,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 116,
+        "after": 115,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 116,
+        "after": 96,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 117,
+        "after": 107,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 117,
+        "after": 116,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 117,
+        "after": 97,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 118,
+        "after": 108,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 118,
+        "after": 117,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 118,
+        "after": 98,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "PASS",
+      "input": {
+        "preference": 1,
+        "before": 119,
+        "after": 109,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 119,
+        "after": 118,
+        "cost": 2,
+        "regression": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "paired-change-gate",
+      "expected": "HOLD",
+      "input": {
+        "preference": 1,
+        "before": 119,
+        "after": 99,
+        "cost": 0,
+        "regression": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "PASS",
+      "input": {
+        "from": "archive",
+        "to": "archive",
+        "validated": true
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "archive",
+        "to": "archive",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "archive",
+        "to": "experiment",
+        "validated": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "archive",
+        "to": "experiment",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "archive",
+        "to": "receipt",
+        "validated": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "archive",
+        "to": "receipt",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "experiment",
+        "to": "archive",
+        "validated": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "experiment",
+        "to": "archive",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "PASS",
+      "input": {
+        "from": "experiment",
+        "to": "experiment",
+        "validated": true
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "experiment",
+        "to": "experiment",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "experiment",
+        "to": "receipt",
+        "validated": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "experiment",
+        "to": "receipt",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "receipt",
+        "to": "archive",
+        "validated": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "receipt",
+        "to": "archive",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "receipt",
+        "to": "experiment",
+        "validated": true
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "receipt",
+        "to": "experiment",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "PASS",
+      "input": {
+        "from": "receipt",
+        "to": "receipt",
+        "validated": true
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "typed-lane-gate",
+      "expected": "HOLD",
+      "input": {
+        "from": "receipt",
+        "to": "receipt",
+        "validated": false
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          },
+          {
+            "seq": 19,
+            "id": "w19",
+            "prev": "w18"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          },
+          {
+            "seq": 19,
+            "id": "w19",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 19,
+            "id": "w19",
+            "prev": "w18"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "PASS",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          },
+          {
+            "seq": 19,
+            "id": "w19",
+            "prev": "w18"
+          },
+          {
+            "seq": 20,
+            "id": "w20",
+            "prev": "w19"
+          }
+        ]
+      },
+      "actual": "PASS",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          },
+          {
+            "seq": 19,
+            "id": "w19",
+            "prev": "w18"
+          },
+          {
+            "seq": 20,
+            "id": "w20",
+            "prev": "broken"
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    },
+    {
+      "kind": "continuity-gate",
+      "expected": "HOLD",
+      "input": {
+        "windows": [
+          {
+            "seq": 20,
+            "id": "w20",
+            "prev": "w19"
+          },
+          {
+            "seq": 19,
+            "id": "w19",
+            "prev": "w18"
+          },
+          {
+            "seq": 18,
+            "id": "w18",
+            "prev": "w17"
+          },
+          {
+            "seq": 17,
+            "id": "w17",
+            "prev": "w16"
+          },
+          {
+            "seq": 16,
+            "id": "w16",
+            "prev": "w15"
+          },
+          {
+            "seq": 15,
+            "id": "w15",
+            "prev": "w14"
+          },
+          {
+            "seq": 14,
+            "id": "w14",
+            "prev": "w13"
+          },
+          {
+            "seq": 13,
+            "id": "w13",
+            "prev": "w12"
+          },
+          {
+            "seq": 12,
+            "id": "w12",
+            "prev": "w11"
+          },
+          {
+            "seq": 11,
+            "id": "w11",
+            "prev": "w10"
+          },
+          {
+            "seq": 10,
+            "id": "w10",
+            "prev": "w9"
+          },
+          {
+            "seq": 9,
+            "id": "w9",
+            "prev": "w8"
+          },
+          {
+            "seq": 8,
+            "id": "w8",
+            "prev": "w7"
+          },
+          {
+            "seq": 7,
+            "id": "w7",
+            "prev": "w6"
+          },
+          {
+            "seq": 6,
+            "id": "w6",
+            "prev": "w5"
+          },
+          {
+            "seq": 5,
+            "id": "w5",
+            "prev": "w4"
+          },
+          {
+            "seq": 4,
+            "id": "w4",
+            "prev": "w3"
+          },
+          {
+            "seq": 3,
+            "id": "w3",
+            "prev": "w2"
+          },
+          {
+            "seq": 2,
+            "id": "w2",
+            "prev": "w1"
+          },
+          {
+            "seq": 1,
+            "id": "w1",
+            "prev": "w0"
+          },
+          {
+            "seq": 0,
+            "id": "w0",
+            "prev": null
+          }
+        ]
+      },
+      "actual": "HOLD",
+      "baseline": "PASS"
+    }
+  ],
+  "limitations": [
+    "Source blob IDs read from GitHub; commits not pinned.",
+    "Rules and expected labels authored together; no independent holdout.",
+    "Continuity checks only structure, not cryptography, authenticity or truth.",
+    "No actual native performance, physical experiment, or general semantic inference."
+  ]
+}
