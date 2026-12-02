@@ -1,0 +1,421 @@
+{
+  "schema": "janus.samurai.r5.local_metrology.v1",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "node": "v22.16.0"
+  },
+  "source_pins": {
+    "r4_core": "a276a3fe3f61a15d638eb79a58be0ee57c928ca5",
+    "r4_journal": "4da481b56ec5458a3288f3aa89ba2728035d3916",
+    "r5_worker": "5f3cd6ec5cb7ba6d7a42c764878ecc9c3f6ba075"
+  },
+  "source_readback_match": true,
+  "repeats": 3,
+  "tasks_per_worker": 120,
+  "queries_per_worker": 5840,
+  "output_digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+  "all_outputs_match": true,
+  "summary_medians": {
+    "scan": {
+      "setup_cpu_us": 0,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 105951,
+      "batch_wall_ms": 78.546541,
+      "lifecycle_cpu_us": 133449,
+      "parent_wall_ms": 114.71876599999575,
+      "max_rss_kib": 95512
+    },
+    "ram": {
+      "setup_cpu_us": 452,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 95927,
+      "batch_wall_ms": 66.566749,
+      "lifecycle_cpu_us": 124267,
+      "parent_wall_ms": 99.28156700000557,
+      "max_rss_kib": 95512
+    },
+    "disk": {
+      "setup_cpu_us": 1956,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 114069,
+      "batch_wall_ms": 82.17696,
+      "lifecycle_cpu_us": 142980,
+      "parent_wall_ms": 117.19015900000329,
+      "max_rss_kib": 95512
+    },
+    "adaptive": {
+      "setup_cpu_us": 1963,
+      "pilot_cpu_us": 216014,
+      "batch_cpu_us": 83884,
+      "batch_wall_ms": 71.013,
+      "lifecycle_cpu_us": 339501,
+      "parent_wall_ms": 281.9670199999962,
+      "max_rss_kib": 95512
+    }
+  },
+  "runs": [
+    {
+      "mode": "scan",
+      "repeat": 0,
+      "setup_cpu_us": 0,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 105951,
+      "batch_wall_ms": 76.007858,
+      "lifecycle_cpu_us": 133449,
+      "measured_lifecycle_wall_ms": 77.034845,
+      "parent_wall_ms": 114.23659600001201,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "scan": 120
+      }
+    },
+    {
+      "mode": "ram",
+      "repeat": 0,
+      "setup_cpu_us": 458,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 95927,
+      "batch_wall_ms": 66.566749,
+      "lifecycle_cpu_us": 125748,
+      "measured_lifecycle_wall_ms": 68.097955,
+      "parent_wall_ms": 103.08022799999605,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "ram": 120
+      }
+    },
+    {
+      "mode": "disk",
+      "repeat": 0,
+      "setup_cpu_us": 2311,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 112926,
+      "batch_wall_ms": 79.632181,
+      "lifecycle_cpu_us": 141857,
+      "measured_lifecycle_wall_ms": 84.695107,
+      "parent_wall_ms": 115.54415599999857,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "disk": 120
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 0,
+      "setup_cpu_us": 1960,
+      "pilot_cpu_us": 216014,
+      "batch_cpu_us": 92114,
+      "batch_wall_ms": 72.227494,
+      "lifecycle_cpu_us": 339501,
+      "measured_lifecycle_wall_ms": 247.132544,
+      "parent_wall_ms": 281.6832570000116,
+      "max_rss_kib": 95512,
+      "policy": {
+        "version": "samurai_r5_pilot_v1",
+        "contract": "samurai_r4_scoped_v1",
+        "routes": {
+          "small": "SCAN",
+          "medium": "SCAN",
+          "large": "SCAN"
+        },
+        "samples": {
+          "small": {
+            "scan_cpu_us": [
+              1788,
+              1350,
+              419
+            ],
+            "recall_cpu_us": [
+              3604,
+              6901,
+              3069
+            ]
+          },
+          "medium": {
+            "scan_cpu_us": [
+              8477,
+              4738,
+              2892
+            ],
+            "recall_cpu_us": [
+              9485,
+              8858,
+              4697
+            ]
+          },
+          "large": {
+            "scan_cpu_us": [
+              38790,
+              21096,
+              21262
+            ],
+            "recall_cpu_us": [
+              32185,
+              24004,
+              18002
+            ]
+          }
+        }
+      },
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "SCAN_POLICY": 120
+      }
+    },
+    {
+      "mode": "ram",
+      "repeat": 1,
+      "setup_cpu_us": 445,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 102153,
+      "batch_wall_ms": 72.164159,
+      "lifecycle_cpu_us": 124267,
+      "measured_lifecycle_wall_ms": 73.584879,
+      "parent_wall_ms": 99.28156700000557,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "ram": 120
+      }
+    },
+    {
+      "mode": "disk",
+      "repeat": 1,
+      "setup_cpu_us": 1956,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 117433,
+      "batch_wall_ms": 85.066622,
+      "lifecycle_cpu_us": 142980,
+      "measured_lifecycle_wall_ms": 89.05648,
+      "parent_wall_ms": 117.19015900000329,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "disk": 120
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 1,
+      "setup_cpu_us": 1963,
+      "pilot_cpu_us": 251040,
+      "batch_cpu_us": 68390,
+      "batch_wall_ms": 65.38598,
+      "lifecycle_cpu_us": 350314,
+      "measured_lifecycle_wall_ms": 268.54234,
+      "parent_wall_ms": 305.79143799999997,
+      "max_rss_kib": 95512,
+      "policy": {
+        "version": "samurai_r5_pilot_v1",
+        "contract": "samurai_r4_scoped_v1",
+        "routes": {
+          "small": "SCAN",
+          "medium": "SCAN",
+          "large": "RECALL"
+        },
+        "samples": {
+          "small": {
+            "scan_cpu_us": [
+              1790,
+              4366,
+              557
+            ],
+            "recall_cpu_us": [
+              5477,
+              10620,
+              2605
+            ]
+          },
+          "medium": {
+            "scan_cpu_us": [
+              9969,
+              3117,
+              9924
+            ],
+            "recall_cpu_us": [
+              12301,
+              10354,
+              6273
+            ]
+          },
+          "large": {
+            "scan_cpu_us": [
+              42887,
+              25338,
+              26247
+            ],
+            "recall_cpu_us": [
+              33890,
+              20121,
+              20394
+            ]
+          }
+        }
+      },
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "SCAN_POLICY": 80,
+        "VERIFIED_LOCAL_CHAIN": 40
+      }
+    },
+    {
+      "mode": "scan",
+      "repeat": 1,
+      "setup_cpu_us": 0,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 105532,
+      "batch_wall_ms": 78.546541,
+      "lifecycle_cpu_us": 132246,
+      "measured_lifecycle_wall_ms": 79.463142,
+      "parent_wall_ms": 114.71876599999575,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "scan": 120
+      }
+    },
+    {
+      "mode": "disk",
+      "repeat": 2,
+      "setup_cpu_us": 1729,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 114069,
+      "batch_wall_ms": 82.17696,
+      "lifecycle_cpu_us": 156508,
+      "measured_lifecycle_wall_ms": 86.162482,
+      "parent_wall_ms": 130.46748699999,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "disk": 120
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 2,
+      "setup_cpu_us": 2581,
+      "pilot_cpu_us": 205283,
+      "batch_cpu_us": 83884,
+      "batch_wall_ms": 71.013,
+      "lifecycle_cpu_us": 323243,
+      "measured_lifecycle_wall_ms": 244.884274,
+      "parent_wall_ms": 281.9670199999962,
+      "max_rss_kib": 95512,
+      "policy": {
+        "version": "samurai_r5_pilot_v1",
+        "contract": "samurai_r4_scoped_v1",
+        "routes": {
+          "small": "SCAN",
+          "medium": "SCAN",
+          "large": "SCAN"
+        },
+        "samples": {
+          "small": {
+            "scan_cpu_us": [
+              1697,
+              2121,
+              447
+            ],
+            "recall_cpu_us": [
+              6556,
+              6783,
+              2409
+            ]
+          },
+          "medium": {
+            "scan_cpu_us": [
+              7856,
+              5514,
+              3027
+            ],
+            "recall_cpu_us": [
+              10374,
+              8659,
+              4259
+            ]
+          },
+          "large": {
+            "scan_cpu_us": [
+              30346,
+              19575,
+              24372
+            ],
+            "recall_cpu_us": [
+              26291,
+              17915,
+              21481
+            ]
+          }
+        }
+      },
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "SCAN_POLICY": 120
+      }
+    },
+    {
+      "mode": "scan",
+      "repeat": 2,
+      "setup_cpu_us": 0,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 121865,
+      "batch_wall_ms": 80.893146,
+      "lifecycle_cpu_us": 148834,
+      "measured_lifecycle_wall_ms": 81.943137,
+      "parent_wall_ms": 115.59019400000636,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "scan": 120
+      }
+    },
+    {
+      "mode": "ram",
+      "repeat": 2,
+      "setup_cpu_us": 452,
+      "pilot_cpu_us": 0,
+      "batch_cpu_us": 91255,
+      "batch_wall_ms": 61.719438,
+      "lifecycle_cpu_us": 115480,
+      "measured_lifecycle_wall_ms": 63.202521,
+      "parent_wall_ms": 91.43180899999948,
+      "max_rss_kib": 95512,
+      "policy": null,
+      "digest": "821962fac9ba309d139cfd38f3bfadabc2206fa6f83135e92f700a5b4db6d8ea",
+      "queries": 5840,
+      "reasons": {
+        "ram": 120
+      }
+    }
+  ],
+  "local_checks": {
+    "passed": 17,
+    "failed": 0
+  },
+  "scope": "Measurements from actual local isolated workers on authored synthetic tasks; copied numeric records from execution output; not independent or native JANUS; CPU process time includes setup/pilot/work/cleanup up to sampling; parent wall includes launch and exit. maxRSS same in all runs, not discriminating.",
+  "performance_admission": "HOLD_R5_LOSES_END_TO_END",
+  "native_admission": "HOLD"
+}

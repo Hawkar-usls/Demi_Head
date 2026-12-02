@@ -1,0 +1,31 @@
+{
+  "schema": "janus.samurai.r5.contract.v1",
+  "parent": {
+    "pr": 126,
+    "commit": "c4546306fa43adb20b09f3af27a95c38a0e916ae"
+  },
+  "source": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "path": "data/Самурай.json",
+    "blob_sha1": "ce493919116cc1ffe2cba69d6859d9190c4a5790"
+  },
+  "mechanisms": {
+    "experience_metabolism": "pilot CPU measurements by workload bucket, 15% margin before recall",
+    "wisdom_decay": "caller-supplied logical age limit ten; not real clock attestation",
+    "adaptive_recall": "pinned local chain, stale/revoked/incompatible fallback",
+    "meta_learning": "select prewritten strategy using pilot measurements; not neural training",
+    "causal_lesson_graph": "designed synthetic dependency graph returned by checks",
+    "i0_physical_metrology": "actual local CPU wall RSS, no claim of native I0 invocation",
+    "memory_cortex_autodidact_snap": "HOLD independent admission"
+  },
+  "local_checks": 17,
+  "performance": "HOLD",
+  "native": "HOLD",
+  "constraints": [
+    "caller-supplied head/age and policy are not authenticated",
+    "same workload structures in pilot and evaluation; no independent generalization",
+    "RSS highwater identical; cannot establish memory gain",
+    "no live writes or permission changes",
+    "no automatic promotion"
+  ]
+}
