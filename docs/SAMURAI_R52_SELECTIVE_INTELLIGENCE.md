@@ -1,0 +1,10 @@
+# SAMURAI R5.2 — Selective Intelligence
+Stacked on #128 (R5.1 CI PASS). Run python tools/samurai_r52_selective_intelligence.py. Actual local source SHA-256 and Git blob are recorded in the measurement receipt. The authored holdout uses seed 52002, while functional comparisons use seed 52. They share the same generator, not independent holdouts.
+## Design
+Compare full scan, always-build index per immutable snapshot, analytical per-batch selection with retained index, and cumulative-work adaptive selection with retained index. Each worker processes 600 snapshots in one process, 3400 batches and 41200 answers. No index crosses snapshot boundaries. Policies are prewritten, not learned. No calibration, persistent memory or inference overhead is claimed to be avoided in real JANUS.
+## ARMOR
+Reference the Meta Registry authority v1.18 pinned blob 37da812307efc8c9ffeb1ec866b9cb102facf352. Apply selected principles as bounded test requirements only: no upgrade from missing or contradictory facts, external assertions do not affect synthetic truth, no authority or external effects. This does not load or enforce the full ARMOR runtime.
+## Results
+374 authored functional checks passed. All twelve workers produced identical answer digests. Median resident CPU ms: scan 165.224913; index 49.940508; shape 52.744537; adaptive 49.090936. Adaptive builds 400 indices vs always-index 600; 650 scan batches, 2750 indexed batches. Adaptive improvement versus index is about 1.7%, too small to declare reliable with three repetitions. Median peak RSS 96280 KiB in each mode; no memory advantage established. CPU includes fixture generation and result hashing, excludes startup; parent wall includes startup. No inference or CPU gain on native JANUS established.
+## Admission
+HOLD for incremental performance and native integration. Independent SNAP! must have separately authored blind tasks, sealed predictions and scoring, matched baseline, and actual pinned native checkpoint. Do not merge or promote on the basis of this experiment. Next: vary snapshot lifetime and query distributions independently, measure paired uncertainty and incremental allocation.
