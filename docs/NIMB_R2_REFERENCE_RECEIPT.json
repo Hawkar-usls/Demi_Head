@@ -1,0 +1,71 @@
+{
+  "status": "LOCAL_REFERENCE_PASS__ARCHIVE_HOLD__NATIVE_HOLD",
+  "source": {
+    "path": "tools/nimb_r2.py",
+    "blob": "b82ce52d9f38ec6c94a54f93c7a1d9e833627372",
+    "sha256": "80e714ca7355588249d2de3a79abaefcfb8d2d903f1490fa67897e488dd55d43",
+    "commit": "89a3140ecdcb2f91a1eed67514dda9388a0512e9"
+  },
+  "registry": {
+    "nimb_blob": "46877a6a151736cb510e692a552ec3984bc12a49",
+    "glow_roadmap_blob": "9c9bcd5463f599ff71eb08c28f7e6e8998c37540",
+    "raw_archive": "HOLD",
+    "image_sha256_rechecked": "7807644ddd537cf91768b61bdc1556cf40854d5eb399014abd8cdaae296b34e1"
+  },
+  "runtime": "Python 3.13.5, local isolated temporary SQLite database",
+  "checks": {
+    "content_addressed": true,
+    "branch_addressed": true,
+    "parallel_64_unique": true,
+    "replay_idempotent": true,
+    "negative_preserved": true,
+    "restore_keeps_memory": true,
+    "reopen_persistent": true,
+    "conflict_retained": true,
+    "uncommitted_rollback": true,
+    "bounds": true,
+    "missing_state": true,
+    "missing_parent": true,
+    "missing_event_branch": true,
+    "foreign_checkpoint": true,
+    "append_only_trigger": true,
+    "no_admission": true,
+    "forecast_vs_random_synthetic": true,
+    "oracle_bound": true
+  },
+  "passed": 18,
+  "total": 18,
+  "benchmark": {
+    "episodes": 128,
+    "candidates_per_episode": 32,
+    "evaluations_per_policy": 1024,
+    "training_rows": 512,
+    "forecast_mse": 0.005195176037476644,
+    "utility": {
+      "forecast": 796.016313364861,
+      "random": 512.9544469960924,
+      "oracle": 809.6704108334948
+    },
+    "regret": {
+      "forecast": 13.654097468633722,
+      "random": 296.71596383740234,
+      "oracle": 0
+    },
+    "cost_scope": "equal number of selected synthetic evaluations only; fitting and scoring overhead not equalized; oracle diagnostic only"
+  },
+  "limitations": [
+    "Archive original transcript not complete; no native admission.",
+    "SQLite local single database, not distributed replication or tamper-resistant against privileged DB owner; direct put and DB access are not security boundaries.",
+    "Threaded journal writes, not actual parallel JANUS inference. Connection close rollback, not process crash or power loss.",
+    "Synthetic forecast ranks monotonically by one feature; no advantage over greedy feature baseline established. No total CPU/wall/memory parity, no independent holdout, no native TACHYON integration.",
+    "R1 questionnaire addressability not bound to R2 runtime source pin in code; hardcoded rank limit only. R2 restore checks ancestry, does not load real JANUS weights or runtime state.",
+    "No active memory, automation, permissions, or weights changes."
+  ],
+  "next_gate": [
+    "Full raw archive or explicit decision to accept archival HOLD",
+    "Source pin enforcement and branch worker interface",
+    "Process-crash and adversarial journal tests; atomic fork+receipt or recovery protocol",
+    "Fair scheduling and same-cost greedy/random baseline; independent SNAP!",
+    "Native shadow integration only after review"
+  ]
+}
