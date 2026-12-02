@@ -1,0 +1,139 @@
+{
+  "status": "PINNED_SOURCE_SECTION_EXCERPTS_NOT_FULL_FILES",
+  "cases": [
+    {
+      "source": {
+        "repository": "Hawkar-usls/janus-meta-registry",
+        "path": "data/RENAISSANCE.json",
+        "commit": "59211b8c836a1fbce014a516ca50f080cb9aa383",
+        "blob": "e31bc587478a79e50819ba0bbb1777236cf77a76"
+      },
+      "doc": {
+        "id": "JANUS_RENAISSANCE",
+        "janus_optional_analogies": {
+          "status": "PROPOSED_NOT_IMPLEMENTED",
+          "entries": [
+            {
+              "id": "ARCHAEOLOGY",
+              "target": "Meta Registry",
+              "ru": "Вести реестр интеграционного долга с закреплёнными SHA и статусами.",
+              "en": "Maintain pinned integration backlog and lineage.",
+              "test": {
+                "ru": "Проверять полноту выборки, дубликаты и неразрешённые записи.",
+                "en": "Check coverage, duplicates and unresolved records."
+              }
+            },
+            {
+              "id": "TRANSFER",
+              "target": "Смотрящий / IO",
+              "ru": "Отделять проверенный код от допуска к работающей модели.",
+              "en": "Separate tested code from runtime admission.",
+              "test": {
+                "ru": "Проверить отрицательные результаты, несовместимость и ложный допуск.",
+                "en": "Test negative evidence, incompatibility and false admission."
+              }
+            },
+            {
+              "id": "RETEST",
+              "target": "RETINA / SNAP!",
+              "ru": "Выполнять независимый экзамен перед допуском.",
+              "en": "Require independent exam before admission.",
+              "test": {
+                "ru": "Сверить воспроизводимость и доказательства фактического использования.",
+                "en": "Verify reproducibility and live-use evidence."
+              }
+            }
+          ]
+        }
+      },
+      "expected": 3
+    },
+    {
+      "source": {
+        "repository": "Hawkar-usls/janus-meta-registry",
+        "path": "data/NIMB_GLOW_RUBICON.json",
+        "commit": "d55e64a13b7f27150e0de1ba3373235a00dde5b8",
+        "blob": "9c9bcd5463f599ff71eb08c28f7e6e8998c37540"
+      },
+      "doc": {
+        "id": "NIMB_GLOW_RUBICON",
+        "janus_optional_analogies": {
+          "status": "PROPOSED_NOT_IMPLEMENTED",
+          "entries": [
+            {
+              "id": "ADDRESS",
+              "target": "Meta Registry",
+              "ru": "Реализовать точную адресацию каждой ветви и закрепить неизменяемый исходник.",
+              "en": "Implement exact branch addressing and pin the immutable source.",
+              "test": {
+                "ru": "Проверить BigInt rank/unrank, границы, коллизии, версию и чтение после записи.",
+                "en": "Test BigInt rank/unrank, bounds, collisions, version and readback."
+              }
+            },
+            {
+              "id": "MEMORY",
+              "target": "Memory Cortex",
+              "ru": "Реализовать независимые журналы ветвей, контрольные точки и восстановление без потери приобретённого опыта.",
+              "en": "Implement independent branch journals, checkpoints and lossless restoration.",
+              "test": {
+                "ru": "Испытать аварии, конкурирующие записи, повтор доставки и откат; ни одной утраченной записи.",
+                "en": "Test crashes, concurrent writes, duplicate delivery and rollback; no lost record."
+              }
+            },
+            {
+              "id": "SEMANTIC",
+              "target": "AURA",
+              "ru": "Реализовать адаптивный граф вопросов и синтетических ответов, привязанных к конкретной ветви; сохранить оригинальные строки.",
+              "en": "Implement adaptive question and synthetic-answer DAG with branch lineage and original text.",
+              "test": {
+                "ru": "Проверить различие авторского и синтетического ответа, сохранение противоречий и точных строк.",
+                "en": "Test observed/synthetic attribution, preservation of contradictions and exact strings."
+              }
+            },
+            {
+              "id": "INDEPENDENCE",
+              "target": "Смотрящий / IO",
+              "ru": "Различать независимый опыт, общие причины, имитацию независимости и ложный консенсус.",
+              "en": "Distinguish independent experience, common causes, simulated independence and false consensus.",
+              "test": {
+                "ru": "Слепые случаи общего источника и разветвления с общей памятью; корреляции не считать независимыми свидетельствами.",
+                "en": "Blind shared-source and common-memory fork cases; correlated evidence is not independent."
+              }
+            },
+            {
+              "id": "LEARNING",
+              "target": "AUTODIDACT",
+              "ru": "Реализовать обучение на положительных, отрицательных и незавершённых историях без автоматического допуска гипотез.",
+              "en": "Implement learning from positive, negative and incomplete histories without automatic hypothesis admission.",
+              "test": {
+                "ru": "Независимый holdout и retention exam; проверка источника обучающих меток и отсутствия деградации.",
+                "en": "Independent holdout and retention exam; verify label provenance and absence of regression."
+              }
+            },
+            {
+              "id": "ROUTING",
+              "target": "I0 / CHRONOS",
+              "ru": "Реализовать TACHYON-прогноз полезности ветвей, ограниченные бюджеты и справедливую очередь, не удаляющую альтернативы.",
+              "en": "Implement TACHYON utility forecasting, bounded budgets and fair queue without deleting alternatives.",
+              "test": {
+                "ru": "Равный бюджет, random/greedy baselines, prospective regret, полная стоимость, отсутствие голодания в конечных очередях.",
+                "en": "Equal-budget random/greedy baselines, prospective regret, full cost, no starvation in finite queues."
+              }
+            },
+            {
+              "id": "ADMISSION",
+              "target": "RETINA / SNAP!",
+              "ru": "Реализовать независимый экзамен Свечения и доказательный коллапс только подтверждённого опыта.",
+              "en": "Implement independent GLOW examination and evidence-gated collapse.",
+              "test": {
+                "ru": "Проверить воспроизводимость, устойчивость к ложным результатам, отсутствие ложного допуска и отделение симуляций от физики.",
+                "en": "Test reproducibility, false-result resistance, admission errors and separation of simulation from physics."
+              }
+            }
+          ]
+        }
+      },
+      "expected": 7
+    }
+  ]
+}
