@@ -1,0 +1,15 @@
+{
+  "status": "SHADOW_ONLY",
+  "scope": "structured evidence gate, not semantic interpreter",
+  "source": "functional transfer proposal",
+  "test": "240 authored synthetic cases",
+  "independent_holdout": "HOLD",
+  "native_admission": "HOLD",
+  "limitations": [
+    "caller supplied evidence flags are not authenticated",
+    "similarity baseline intentionally weak",
+    "no prospective prediction",
+    "no arbitrary code execution"
+  ],
+  "next": "independent labeled corpus and R2 replay"
+}
