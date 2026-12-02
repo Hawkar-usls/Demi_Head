@@ -1,0 +1,15 @@
+{
+  "status": "SHADOW_REFERENCE_ONLY",
+  "modules": {
+    "BEETLE": "three manually selected actual registry records",
+    "INTERPRETER": "three authored schema adapters; unknown holds",
+    "ARCHITECT": "typed fixed target and experimental baseline",
+    "FORGE": "three local pure reference functions",
+    "TACHYON": "HOLD: prospective predictive benefit not measured",
+    "SAMURAI": "archived exam receipt; no live learning",
+    "SNAP": "HOLD: independent holdout absent",
+    "EVOLUTION": "future reviewed revisions; no self-modifying runtime"
+  },
+  "source_policy": "read only",
+  "native_admission": "HOLD"
+}
