@@ -1,0 +1,32 @@
+{
+  "schema": "janus.samurai.r51.contract.v1",
+  "parent": {
+    "pr": 127,
+    "head": "9859f4149802b28c4a641418007139bb91733952"
+  },
+  "source": {
+    "path": "tools/samurai_r51_metabolic_immunity.py",
+    "git_blob_sha1": "0d33145a1189d8dd4c6f7341ee86ebb951a5dabb"
+  },
+  "mechanisms": {
+    "calibration_memory": "single fsynced local policy with external expected SHA256, environment and code pin, supplied logical age",
+    "break_even": "calibration CPU divided by positive difference versus strongest measured no-memory median; no finite estimate in this run",
+    "selective_metabolism": "fallback to shape-only route on failed policy load; no adaptive training benefit established",
+    "hot_cold": "one temporary cold policy file loaded once per reuse worker, hot policy in RAM; no production memory or persistent cross-session ledger",
+    "tachyon_forecast": "simple median pilot cost by shape, not native TACHYON",
+    "i0_pareto": "measured CPU, wall, peak RSS; no unique Pareto winner declared; no native I0",
+    "fresh_holdout": "three authored query/fact variations with distinct seeds from pilot, same size grid, not independent"
+  },
+  "performance": "HOLD_NO_POSITIVE_INCREMENTAL_GAIN",
+  "native": "HOLD",
+  "independent": false,
+  "limitations": [
+    "Python prototype not directly comparable to R5 JS timings",
+    "policy selects exactly the same routes as the analytical shape baseline on tested sizes",
+    "three repeats only, shared environment noise and startup CPU much larger than timed workload",
+    "peak RSS identical, no demonstrated memory savings",
+    "pilot stores medians, not all individual pilot timing samples",
+    "policy is temporary, age and expected hash supplied by caller; no authenticated time or antirollback",
+    "does not modify live weights, Memory Cortex or permissions"
+  ]
+}
