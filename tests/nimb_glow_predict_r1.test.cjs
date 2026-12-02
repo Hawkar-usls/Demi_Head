@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),{test}=require('node:test');
+const {fit,evaluate}=require('../tools/nimb_glow_predict_r1.cjs');
+const space={id:'NIMB_GLOW',version:'1.0',space:{finite_total:'1048576',actual_rank:'0'},
+ axes:Array.from({length:20},(_,i)=>({q:i+1,actual_id:'0',options:[{id:'0'},{id:'1'}]}))};
+const t=i=>new Date(Date.UTC(2026,0,1,0,i)).toISOString();
+const r=(i,rank,useful,start=i*3,end=start+1)=>({experiment_id:'e'+i,family:'branch_test',rank,useful,started_at:t(start),resolved_at:end===null?null:t(end)});
+const f=n=>Array.from({length:n},(_,i)=>r(i,i%2?'7':'1',i%2===0));
+const c={experiment_id:'new',family:'branch_test',rank:'1'};
+test('signal control improves on baseline',()=>{const a=evaluate(space,f(40).reverse());assert.equal(a.scored,40);assert.equal(a.advisory,32);assert.equal(a.scores[0].probability,.5);assert.ok(a.brier<a.baseline_brier);assert.equal(a.native_admission,false);});
+test('negative control does not beat baseline',()=>{const a=evaluate(space,f(40).map((x,i)=>({...x,useful:i%4<2})));assert.ok(a.brier>=a.baseline_brier);});
+test('pending, future, and equal-cutoff labels are excluded',()=>{const b=f(8),extra=[r(9,'1',true,25,30),r(10,'1',true,26,31),r(11,'1',null,27,null)];
+ assert.deepEqual(fit(space,b,[c],t(30)),fit(space,b.concat(extra),[c],t(30)));assert.equal(fit(space,b.concat(extra),[c],t(31)).training_count,9);});
+test('simultaneous decisions and delayed results do not leak',()=>{const a=evaluate(space,[r(0,'1',true,0,10),r(1,'7',false,0,1),r(2,'1',true,1,2),r(3,'1',false,3,4)]);
+ assert.deepEqual(a.scores.map(x=>x.training_count),[0,0,0,2]);});
+test('unfamiliar buckets do not outrank supported advice',()=>{const a=fit(space,f(8),[{...c,experiment_id:'unknown',family:'unknown'},c],t(30));assert.deepEqual(a.predictions.map(x=>x.status),['ADVISORY','INSUFFICIENT_EVIDENCE']);});
+test('duplicate IDs, invalid ranks, timestamps, and pending labels fail closed',()=>{assert.throws(()=>evaluate(space,[r(0,'1',true),r(0,'1',true)]),/DUPLICATE_EXPERIMENT/);assert.throws(()=>fit(space,[],[{...c,rank:'1048576'}],t(0)),/OUT_OF_RANGE/);
+ assert.throws(()=>evaluate(space,[r(0,'1',true,1,1)]),/INVALID_RESOLUTION/);assert.throws(()=>evaluate(space,[r(0,'1',true,1,null)]),/INVALID_UNRESOLVED/);assert.equal(evaluate(space,[]).brier,null);});
+test('unit-budget top-1 scores only complete sets',()=>{const a=evaluate(space,[...f(16),r(30,'7',false,100,101),r(31,'1',true,100,101),r(32,'7',null,102,null),r(33,'1',true,102,103)]);
+ assert.deepEqual(a.unit_budget_top1,{batches:1,predictor_yield:1,baseline_yield:0,predictor_regret:0,baseline_regret:1});});
