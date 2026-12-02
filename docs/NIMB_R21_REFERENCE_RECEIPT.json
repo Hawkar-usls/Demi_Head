@@ -1,0 +1,121 @@
+{
+  "status": "LOCAL_PROCESS_REFERENCE_PASS__DISTRIBUTED_HOST_HOLD__ARCHIVE_HOLD__NATIVE_HOLD",
+  "source": {
+    "commit": "28940be7a5f34de54b57c921bd1bbd4b5826bd3e",
+    "path": "tools/nimb_r21.py",
+    "blob": "5263fd1ede0ef6c716a38dc419c27fe477ad68bf",
+    "sha256": "bbe9a4d8d09175c804cc58b0cdc61c97e5a2c54fa97bf0c60fd29a9da2b89f00"
+  },
+  "checks": {
+    "process_exit_codes": true,
+    "before_commit_rollback": true,
+    "after_commit_survives": true,
+    "separate_cells": true,
+    "resume": true,
+    "replay": true,
+    "union_exact": true,
+    "order_independent": true,
+    "idempotent": true,
+    "conflict_retention": true,
+    "atomic_invalid_import": true,
+    "hash_rejection": true,
+    "reopen": true,
+    "delete_rejected": true,
+    "fair_complete": true,
+    "fair_oldest": true,
+    "fair_no_duplicate": true,
+    "forecast_matched": true,
+    "shift_negative_retained": true
+  },
+  "passed": 19,
+  "total": 19,
+  "benchmark": {
+    "train_rows": 512,
+    "fit_cpu_ns": 1405798,
+    "weight": 0.5,
+    "regimes": {
+      "matched": {
+        "utility": {
+          "forecast": 772.1117407515859,
+          "greedy": 695.044889892496,
+          "random": 507.8332667035109,
+          "oracle": 772.1117407515859
+        },
+        "regret": {
+          "forecast": 0,
+          "greedy": 77.06685085908987,
+          "random": 264.278474048075,
+          "oracle": 0
+        },
+        "selection_cpu_ns": {
+          "forecast": 869757,
+          "greedy": 741635,
+          "random": 525330
+        },
+        "evaluations_per_policy": 1024
+      },
+      "shifted": {
+        "utility": {
+          "forecast": 772.1135896907703,
+          "greedy": 885.5240266099378,
+          "random": 518.2717753160443,
+          "oracle": 885.5240266099378
+        },
+        "regret": {
+          "forecast": 113.41043691916752,
+          "greedy": 0,
+          "random": 367.25225129389344,
+          "oracle": 0
+        },
+        "selection_cpu_ns": {
+          "forecast": 862256,
+          "greedy": 656623,
+          "random": 521058
+        },
+        "evaluations_per_policy": 1024
+      },
+      "null": {
+        "utility": {
+          "forecast": 513.2656304215834,
+          "greedy": 505.6763168212873,
+          "random": 514.881434416926,
+          "oracle": 884.3051899691694
+        },
+        "regret": {
+          "forecast": 371.039559547586,
+          "greedy": 378.62887314788213,
+          "random": 369.4237555522434,
+          "oracle": 0
+        },
+        "selection_cpu_ns": {
+          "forecast": 730486,
+          "greedy": 709438,
+          "random": 457309
+        },
+        "evaluations_per_policy": 1024
+      }
+    },
+    "scope": "synthetic; equal evaluation count, measured selection CPU but not equal total resource budget"
+  },
+  "limitations": [
+    "Separate processes and databases on same local host, not distinct machines, network transport or actual JANUS inference.",
+    "Abrupt os._exit before/after SQLite commit, not power-loss or arbitrary process kill; uncommitted result is not preserved and unfinished START is retried.",
+    "Hash validation is not source authentication; privileged writers, missing records, complete database loss, conflicting identities and cross-host partition recovery not tested.",
+    "Fairness covers finite static queue only, not dynamic arrivals, durable scheduling or whole open-ended space.",
+    "Forecast succeeds on matching synthetic model, loses to greedy after distribution shift and to random in null regime; 19/19 includes detecting negative result, not universal predictive success.",
+    "No full budget parity, independent holdout, CI run, SNAP! or native RUBICON activation; archive completeness remains HOLD."
+  ],
+  "rubicon_handoff": {
+    "pr": 130,
+    "head_sha": "0c130680c91a18c8a223c4db8b81fd13aadefc07",
+    "mode": "proposal only under existing contract",
+    "next_tasks": [
+      "Pin actual GLOW source and bind rank decoding",
+      "Implement durable fair queue with leases and explicit recovery receipts",
+      "Authenticate cross-host exchanges and prove completeness via independent manifests",
+      "Adaptive routing under distribution shift and full cost control",
+      "Independent SNAP! and explicit admission"
+    ],
+    "native_admission": false
+  }
+}
