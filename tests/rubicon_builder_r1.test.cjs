@@ -1,0 +1,14 @@
+const assert = require("node:assert/strict");
+const {compileRubicon,nextRubiconCycle}=require("../tools/rubicon_builder_r1.cjs");
+const receipt=require("../docs/RUBICON_R1_REFERENCE_RECEIPT.json");
+const plan=receipt.plan, source=plan.source;
+const doc={id:"SAMURAI",janus_optional_analogies:{status:"PROPOSED_NOT_IMPLEMENTED",entries:plan.candidates.map(c=>({id:c.mechanism_id.split(".").at(-1),target:c.organ,...c.hypothesis,test:c.exam}))}};
+assert.deepEqual(compileRubicon(doc,source),plan);
+assert.deepEqual(nextRubiconCycle(plan,[]),receipt.first_queue);
+assert.equal(nextRubiconCycle(plan,[plan.candidates[0].key]).queue[0].key,plan.candidates[1].key);
+assert.equal(nextRubiconCycle(plan,[],4).status,"HOLD");
+assert.equal(compileRubicon(doc,{...source,path:"data/../x.json"}).status,"HOLD");
+assert.equal(compileRubicon(doc,{...source,blob:"bad"}).status,"HOLD");
+doc.janus_optional_analogies.entries[0].target="__proto__";
+assert.equal(compileRubicon(doc,source).status,"HOLD");
+console.log("RUBICON R1 receipt replay: 7 assertions passed");
