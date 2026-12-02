@@ -1,0 +1,268 @@
+{
+  "schema": "samurai_r52_v1",
+  "checks": 374,
+  "runs": [
+    {
+      "mode": "scan",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 3400,
+        "index": 0,
+        "build": 0
+      },
+      "resident_cpu_ms": 165.224913,
+      "resident_wall_ms": 165.240189,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 0,
+      "parent_wall_ms": 1114.568243
+    },
+    {
+      "mode": "index",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 0,
+        "index": 3400,
+        "build": 600
+      },
+      "resident_cpu_ms": 49.940508,
+      "resident_wall_ms": 49.952283,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 0,
+      "parent_wall_ms": 874.148348
+    },
+    {
+      "mode": "shape",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 1050,
+        "index": 2350,
+        "build": 200
+      },
+      "resident_cpu_ms": 52.744537,
+      "resident_wall_ms": 52.698059,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 0,
+      "parent_wall_ms": 700.88068
+    },
+    {
+      "mode": "adaptive",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 650,
+        "index": 2750,
+        "build": 400
+      },
+      "resident_cpu_ms": 49.090936,
+      "resident_wall_ms": 49.111566,
+      "max_rss_kib": 96284,
+      "native_admission": "HOLD",
+      "repeat": 0,
+      "parent_wall_ms": 721.172116
+    },
+    {
+      "mode": "index",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 0,
+        "index": 3400,
+        "build": 600
+      },
+      "resident_cpu_ms": 48.346122,
+      "resident_wall_ms": 48.415778,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 1,
+      "parent_wall_ms": 819.706522
+    },
+    {
+      "mode": "shape",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 1050,
+        "index": 2350,
+        "build": 200
+      },
+      "resident_cpu_ms": 58.004896,
+      "resident_wall_ms": 58.008739,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 1,
+      "parent_wall_ms": 782.56542
+    },
+    {
+      "mode": "adaptive",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 650,
+        "index": 2750,
+        "build": 400
+      },
+      "resident_cpu_ms": 48.963537,
+      "resident_wall_ms": 48.966698,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 1,
+      "parent_wall_ms": 797.252301
+    },
+    {
+      "mode": "scan",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 3400,
+        "index": 0,
+        "build": 0
+      },
+      "resident_cpu_ms": 167.225137,
+      "resident_wall_ms": 167.231322,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 1,
+      "parent_wall_ms": 846.190605
+    },
+    {
+      "mode": "shape",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 1050,
+        "index": 2350,
+        "build": 200
+      },
+      "resident_cpu_ms": 48.799622,
+      "resident_wall_ms": 48.802343,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 2,
+      "parent_wall_ms": 721.679713
+    },
+    {
+      "mode": "adaptive",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 650,
+        "index": 2750,
+        "build": 400
+      },
+      "resident_cpu_ms": 49.379525,
+      "resident_wall_ms": 49.381295,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 2,
+      "parent_wall_ms": 686.116258
+    },
+    {
+      "mode": "scan",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 3400,
+        "index": 0,
+        "build": 0
+      },
+      "resident_cpu_ms": 163.970539,
+      "resident_wall_ms": 163.9754,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 2,
+      "parent_wall_ms": 856.175585
+    },
+    {
+      "mode": "index",
+      "seed": 52002,
+      "snapshots": 600,
+      "cycles": 3400,
+      "answers": 41200,
+      "digest": "fdf04486f4b8a143bbc6eea34d92915a5a493bf5dfe099c12ce646f140058b4d",
+      "routes": {
+        "scan": 0,
+        "index": 3400,
+        "build": 600
+      },
+      "resident_cpu_ms": 50.895378,
+      "resident_wall_ms": 50.898692,
+      "max_rss_kib": 96280,
+      "native_admission": "HOLD",
+      "repeat": 2,
+      "parent_wall_ms": 802.540295
+    }
+  ],
+  "medians": {
+    "scan": {
+      "resident_cpu_ms": 165.224913,
+      "resident_wall_ms": 165.240189,
+      "parent_wall_ms": 856.175585,
+      "max_rss_kib": 96280
+    },
+    "index": {
+      "resident_cpu_ms": 49.940508,
+      "resident_wall_ms": 49.952283,
+      "parent_wall_ms": 819.706522,
+      "max_rss_kib": 96280
+    },
+    "shape": {
+      "resident_cpu_ms": 52.744537,
+      "resident_wall_ms": 52.698059,
+      "parent_wall_ms": 721.679713,
+      "max_rss_kib": 96280
+    },
+    "adaptive": {
+      "resident_cpu_ms": 49.090936,
+      "resident_wall_ms": 49.111566,
+      "parent_wall_ms": 721.172116,
+      "max_rss_kib": 96280
+    }
+  },
+  "source_sha256": "d58488932fd672a4338add19b85f524ed13ff4ecc1c5e4a2d48ad5b01d8cd6b1",
+  "source_git_blob_sha1": "081b031c57c649201277b8aea6012a7b58609e89",
+  "source_readback_match": true,
+  "armor_authority_blob": "37da812307efc8c9ffeb1ec866b9cb102facf352",
+  "independent": false,
+  "native_admission": "HOLD",
+  "scope": "Authored synthetic held-out seeds; fixed prewritten policies, no neural training. CPU includes fixture generation, routing, index builds, lookups and output hashing within one resident process; excludes interpreter startup; parent wall includes launch/exit. No external truth or effects.",
+  "receipt_note": "Local container execution output transcribed into JSON; three repeats of same evaluation workload, not independent trials."
+}
