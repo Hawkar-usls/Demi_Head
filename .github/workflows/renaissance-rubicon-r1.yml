@@ -1,0 +1,24 @@
+name: RENAISSANCE RUBICON source regression
+on:
+  pull_request:
+    paths:
+      - 'tools/rubicon_builder_r1.cjs'
+      - 'tests/rubicon_builder_r1.test.cjs'
+      - 'tests/renaissance_rubicon_sources.test.cjs'
+      - 'tests/fixtures/renaissance_rubicon_sources.json'
+      - 'docs/RUBICON_R1_REFERENCE_RECEIPT.json'
+      - '.github/workflows/renaissance-rubicon-r1.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Node receipt replay and real registry section regression
+        run: |
+          node tests/rubicon_builder_r1.test.cjs
+          node tests/renaissance_rubicon_sources.test.cjs
