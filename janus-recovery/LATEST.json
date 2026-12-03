@@ -1,18 +1,18 @@
 {
-  "artifact_id": 15527861678,
+  "artifact_id": 15669119884,
   "artifact_retention_days": 7,
-  "artifact_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46724317387/artifacts/15527861678",
-  "bundle_bytes": 187058353,
+  "artifact_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/47003594982/artifacts/15669119884",
+  "bundle_bytes": 187712400,
   "bundle_file": "janus-demiurge.bundle",
-  "bundle_sha256": "b2afdfcbe807ac0008bd1d2cb6217eb5d07a0d96b82fa6a296c0119858a886f4",
+  "bundle_sha256": "742bf238a71670fb57c334cb94a1b906842ddaad3364e6fdb50a4a1f82217771",
   "checks": {
     "all_refs_match": true,
     "bundle_sha256_matches": true,
     "bundle_verify": true,
     "git_fsck_full_strict": true,
-    "restored_ref_count": 1530
+    "restored_ref_count": 1538
   },
-  "created_at": "2026-12-01T19:16:36.900382+00:00",
+  "created_at": "2026-12-03T00:29:31.352420+00:00",
   "excludes": [
     "local Habitat private journal",
     "credentials and runtime secrets",
@@ -27,18 +27,18 @@
     "status": "PASSED",
     "suite": "test_beetle_runtime_consumer.py"
   },
-  "refs_sha256": "0b6f6ed5886e5d04b33ed65a555125b2ac27e325fcbe36d9f2805e6c4bd596bb",
+  "refs_sha256": "5b08226859c7573ddc4817a5e67063a3bdda8a9715033bba28f636cb70956328",
   "restored_code_executed_on_host": false,
-  "run_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46724317387",
+  "run_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/47003594982",
   "schema": "janus.repository_recovery.v1",
   "scope": "All fetched Git refs and reachable history, tracked code, configuration, state and model weights",
-  "source_main_sha": "dbf77595a985732c1625b2cc45e3ddaae71c99ec",
+  "source_main_sha": "a44ae847ce265964e6898975529c0b16cda91c84",
   "source_memory_sha": "47b5b32f3c9c1a7f727246bc837ffbba8ef57a93",
   "source_repository": "Hawkar-usls/Janus-Demiurge",
   "status": "REPOSITORY_RECOVERY_VERIFIED",
   "storage_repository": "Hawkar-usls/Demi_Head",
   "storage_status": "GITHUB_ACTIONS_ARTIFACT_STORED",
-  "tracked_main_file_count": 19125,
+  "tracked_main_file_count": 19220,
   "whole_organism_recovery_verified": false,
   "workflow_sha": "91ef855a6f7119a733990c8f3adeb478e79beb05"
 }
