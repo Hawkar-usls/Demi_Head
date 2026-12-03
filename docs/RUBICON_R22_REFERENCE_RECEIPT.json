@@ -1,0 +1,4271 @@
+{
+  "schema": "janus.rubicon.r22.reference_receipt.v1",
+  "source": {
+    "repo": "Hawkar-usls/janus-meta-registry",
+    "path": "data/TACHYON_LUCK.json",
+    "commit": "681d901ab5aadef0db30fe60931f461bfbd8f337",
+    "blob": "58db78b1ad658445578e08c7bd06d5b5c2a335a8",
+    "verification": "Connector pinned readback matched expected Git blob; no independent raw-byte verification in this run."
+  },
+  "base": "402f42826e01e7f56347cea2cac1b7afd2d53be5",
+  "author": "ChatGPT reference implementation; not autonomous Rubicon-generated source",
+  "cost_model": "abstract units: 17 evaluation steps, one lookup, one cache write reservation, one receipt; no actual wall/CPU cost measured; offline oracle and harness costs excluded from arm budgets",
+  "scope": "fixed template; no live NIMB invocation; no paid service or Actions triggered explicitly",
+  "known_gaps": [
+    "No autonomous semantic parsing of raw dialogue; structured engineering summaries consumed",
+    "catalog supplied by assistant from inspected repository files",
+    "No external independent holdout or native SNAP!",
+    "No stochastic regime, durable replay or causal revocation implemented; context isolation only",
+    "No live ROWAN balance check"
+  ],
+  "plan": {
+    "requirements": [
+      {
+        "id": "LUCK",
+        "source_pointer": "/engineering_summary_assistant_derived/0",
+        "question_refs": [
+          7,
+          8,
+          9,
+          13,
+          18
+        ],
+        "requirement": "Measure attainable favorable outcomes and resource-normalized improvement in bounded computational models; do not equate raw branch count with probability unless equally weighted.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [
+          {
+            "organ": "NIMB",
+            "path": "tools/nimb_r2.py",
+            "blob": "b82ce52d9f38ec6c94a54f93c7a1d9e833627372",
+            "status": "CANDIDATE_NOT_WIRED"
+          }
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "id": "NIMB",
+        "source_pointer": "/engineering_summary_assistant_derived/1",
+        "question_refs": [
+          6,
+          10,
+          11,
+          12,
+          16,
+          17
+        ],
+        "requirement": "Preserve positive and negative experience, lineage, resumable snapshots; do not discard suspended branches; share verified experience during execution.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [
+          {
+            "organ": "NIMB",
+            "path": "tools/nimb_r2.py",
+            "blob": "b82ce52d9f38ec6c94a54f93c7a1d9e833627372",
+            "status": "CANDIDATE_NOT_WIRED"
+          },
+          {
+            "organ": "NIMB_CONTINUITY",
+            "path": "tools/nimb_r21.py",
+            "blob": "5263fd1ede0ef6c716a38dc419c27fe477ad68bf",
+            "status": "CANDIDATE_NOT_WIRED"
+          }
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "id": "TACHYON",
+        "source_pointer": "/engineering_summary_assistant_derived/2",
+        "question_refs": [
+          11,
+          12,
+          15,
+          21,
+          22,
+          23
+        ],
+        "requirement": "Predict outcomes, causes, skill acquisition cost and accuracy. Early suspension only for provably equivalent deterministic outcomes under pinned assumptions; finite empirical accuracy cannot establish 100% future certainty. Preserve replay, invalidate dependent forecasts and resume on error.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [
+          {
+            "organ": "NIMB_CONTINUITY",
+            "path": "tools/nimb_r21.py",
+            "blob": "5263fd1ede0ef6c716a38dc419c27fe477ad68bf",
+            "status": "CANDIDATE_NOT_WIRED"
+          }
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "id": "INTELLECTUAL_TIMESTAMP",
+        "source_pointer": "/engineering_summary_assistant_derived/3",
+        "question_refs": [
+          14,
+          18,
+          19,
+          20
+        ],
+        "requirement": "Record physical time and measured capability/version at acquisition; retain original evidence and compare later interpretations; intellectual time measured by verified capability gains, not biological age.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [],
+        "status": "UNMAPPED_HOLD"
+      },
+      {
+        "id": "AUTODIDACT",
+        "source_pointer": "/engineering_summary_assistant_derived/4",
+        "question_refs": [
+          15,
+          16,
+          19,
+          20
+        ],
+        "requirement": "Acquire new skills, protect prior skills, preserve incompatible specialized capabilities separately, independently test fusion.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [],
+        "status": "UNMAPPED_HOLD"
+      },
+      {
+        "id": "META_PREDICTIVITY",
+        "source_pointer": "/engineering_summary_assistant_derived/5",
+        "question_refs": [
+          22,
+          23
+        ],
+        "requirement": "Study unknowns, distinguish model limitations from irreducible uncertainty, forecast sample and compute needs, transfer and test across domains.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [],
+        "status": "UNMAPPED_HOLD"
+      },
+      {
+        "id": "LUCK_METROLOGY",
+        "source_pointer": "/engineering_summary_assistant_derived/6",
+        "question_refs": [
+          24
+        ],
+        "requirement": "Retain a vector of seven distinct metrics: reachable new opportunities, avoided failures, success probability gain, computational economy, robustness, diversity of genuinely different success paths, adversity conversion. Define units and task distribution before measuring; assess dependence rather than assume statistical independence.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [],
+        "status": "UNMAPPED_HOLD"
+      },
+      {
+        "id": "CAUSAL_LUCK",
+        "source_pointer": "/engineering_summary_assistant_derived/7",
+        "question_refs": [
+          25
+        ],
+        "requirement": "Matched clones with and without knowledge, matched environments and budgets, factorial interaction experiments, prospective effect estimates, transfer to new settings and retention of null and adverse results.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [
+          {
+            "organ": "RUBICON",
+            "path": "tools/rubicon_builder_r1.cjs",
+            "blob": "f096e61975b41e3f777589bd884291a2a966870b",
+            "status": "CANDIDATE_NOT_WIRED"
+          }
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "id": "UNIVERSAL_PREDICTIVITY",
+        "source_pointer": "/engineering_summary_assistant_derived/8",
+        "question_refs": [
+          26
+        ],
+        "requirement": "Extract and transfer structural invariants between organs and disciplines, forecast transfer, distinguish structural equivalence from analogy, quantify gains and retain failed transfers.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [],
+        "status": "UNMAPPED_HOLD"
+      },
+      {
+        "id": "CONTRADICTION_INTELLIGENCE",
+        "source_pointer": "/engineering_summary_assistant_derived/9",
+        "question_refs": [
+          27
+        ],
+        "requirement": "Keep conflicting evidence and provenance, capability level and conditions; preserve competing hypotheses; forecast discriminating experiments; revoke dependent predictions without deleting history.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [
+          {
+            "organ": "RUBICON",
+            "path": "tools/rubicon_builder_r1.cjs",
+            "blob": "f096e61975b41e3f777589bd884291a2a966870b",
+            "status": "CANDIDATE_NOT_WIRED"
+          },
+          {
+            "organ": "NIMB",
+            "path": "tools/nimb_r2.py",
+            "blob": "b82ce52d9f38ec6c94a54f93c7a1d9e833627372",
+            "status": "CANDIDATE_NOT_WIRED"
+          },
+          {
+            "organ": "NIMB_CONTINUITY",
+            "path": "tools/nimb_r21.py",
+            "blob": "5263fd1ede0ef6c716a38dc419c27fe477ad68bf",
+            "status": "CANDIDATE_NOT_WIRED"
+          }
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "id": "ADAPTIVE_EVOLUTION",
+        "source_pointer": "/engineering_summary_assistant_derived/10",
+        "question_refs": [
+          28
+        ],
+        "requirement": "RUBICON translates requirements into staged engineering experiments; NIMB preserves histories, TACHYON predicts with proof where available, AUTODIDACT learns, MEMORY CORTEX retains experience, I0 measures full cost; organs exchange verified information and generate new tasks. Integrate only after measured benefit and authorized gates.",
+        "classification": "PROPOSED_REQUIREMENT",
+        "routes": [
+          {
+            "organ": "RUBICON",
+            "path": "tools/rubicon_builder_r1.cjs",
+            "blob": "f096e61975b41e3f777589bd884291a2a966870b",
+            "status": "CANDIDATE_NOT_WIRED"
+          },
+          {
+            "organ": "NIMB",
+            "path": "tools/nimb_r2.py",
+            "blob": "b82ce52d9f38ec6c94a54f93c7a1d9e833627372",
+            "status": "CANDIDATE_NOT_WIRED"
+          }
+        ],
+        "status": "REVIEW"
+      }
+    ],
+    "native_admission": false,
+    "execution_authority": false
+  },
+  "template": {
+    "template": "FINITE_EQUIVALENCE_LAB_V1",
+    "source_pointer": "/next/proposed_first_milestone",
+    "implementation_scope": "PREAUTHORED_TEMPLATE_ONLY",
+    "native_admission": false
+  },
+  "scenarios": [
+    {
+      "seed": 1103,
+      "context": 0,
+      "oracle_success": 35,
+      "errors": 0,
+      "arms": [
+        {
+          "mode": "A",
+          "budget": 480,
+          "spent": 468,
+          "full": 26,
+          "reused": 0,
+          "success": 14,
+          "fail": 12,
+          "deferred": 38,
+          "distinct_success_keys": 7,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 2,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:0:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 4,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 6,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 7,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 8,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 9,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 11,
+              "key": "1:0:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 14,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 15,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 16,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 17,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:0:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 19,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:0:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 22,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 23,
+              "key": "1:0:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:0:3",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 27,
+              "key": "1:0:7",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 28,
+              "key": "1:0:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 29,
+              "key": "1:0:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 30,
+              "key": "1:0:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 31,
+              "key": "1:0:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 32,
+              "key": "1:0:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 33,
+              "key": "1:0:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 34,
+              "key": "1:0:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 35,
+              "key": "1:0:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 36,
+              "key": "1:0:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 37,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 38,
+              "key": "1:0:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 39,
+              "key": "1:0:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 40,
+              "key": "1:0:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 41,
+              "key": "1:0:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 42,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 43,
+              "key": "1:0:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 44,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 45,
+              "key": "1:0:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 46,
+              "key": "1:0:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 47,
+              "key": "1:0:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 48,
+              "key": "1:0:0",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 49,
+              "key": "1:0:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 50,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 51,
+              "key": "1:0:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 52,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 53,
+              "key": "1:0:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 54,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 55,
+              "key": "1:0:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 56,
+              "key": "1:0:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 57,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 58,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 59,
+              "key": "1:0:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 60,
+              "key": "1:0:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 61,
+              "key": "1:0:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 62,
+              "key": "1:0:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 63,
+              "key": "1:0:7",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            }
+          ],
+          "native_admission": false
+        },
+        {
+          "mode": "B",
+          "budget": 480,
+          "spent": 480,
+          "full": 22,
+          "reused": 20,
+          "success": 16,
+          "fail": 26,
+          "deferred": 22,
+          "distinct_success_keys": 7,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 2,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:0:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 4,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 6,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 7,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 8,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 9,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 11,
+              "key": "1:0:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 14,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 15,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 16,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 17,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:0:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 19,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:0:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 22,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 23,
+              "key": "1:0:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:0:3",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 27,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 28,
+              "key": "1:0:2",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 29,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 30,
+              "key": "1:0:5",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 31,
+              "key": "1:0:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 32,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 33,
+              "key": "1:0:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 34,
+              "key": "1:0:2",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 35,
+              "key": "1:0:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 36,
+              "key": "1:0:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 37,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 38,
+              "key": "1:0:2",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 39,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 40,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 41,
+              "key": "1:0:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 42,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 43,
+              "key": "1:0:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 44,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 45,
+              "key": "1:0:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 46,
+              "key": "1:0:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 47,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 48,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 49,
+              "key": "1:0:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 50,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 51,
+              "key": "1:0:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 52,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 53,
+              "key": "1:0:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 54,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 55,
+              "key": "1:0:5",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 56,
+              "key": "1:0:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 57,
+              "key": "1:0:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 58,
+              "key": "1:0:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 59,
+              "key": "1:0:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 60,
+              "key": "1:0:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 61,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 62,
+              "key": "1:0:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 63,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            }
+          ],
+          "native_admission": false
+        },
+        {
+          "mode": "C",
+          "budget": 480,
+          "spent": 416,
+          "full": 16,
+          "reused": 48,
+          "success": 35,
+          "fail": 29,
+          "deferred": 0,
+          "distinct_success_keys": 9,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 2,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:0:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 4,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 6,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 7,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 8,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 9,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 11,
+              "key": "1:0:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 14,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 15,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 16,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 17,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:0:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 19,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:0:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 22,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 23,
+              "key": "1:0:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:0:3",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 27,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 28,
+              "key": "1:0:2",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 29,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 30,
+              "key": "1:0:5",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 31,
+              "key": "1:0:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 32,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 33,
+              "key": "1:0:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 34,
+              "key": "1:0:2",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 35,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 36,
+              "key": "1:0:1",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 37,
+              "key": "1:0:3",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 38,
+              "key": "1:0:2",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 39,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 40,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 41,
+              "key": "1:0:11",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 42,
+              "key": "1:0:3",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 43,
+              "key": "1:0:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 44,
+              "key": "1:0:3",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 45,
+              "key": "1:0:11",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 46,
+              "key": "1:0:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 47,
+              "key": "1:0:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 48,
+              "key": "1:0:0",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 49,
+              "key": "1:0:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 50,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 51,
+              "key": "1:0:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 52,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 53,
+              "key": "1:0:10",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 54,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 55,
+              "key": "1:0:5",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 56,
+              "key": "1:0:4",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 57,
+              "key": "1:0:14",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 58,
+              "key": "1:0:3",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 59,
+              "key": "1:0:11",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 60,
+              "key": "1:0:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 61,
+              "key": "1:0:13",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 62,
+              "key": "1:0:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 63,
+              "key": "1:0:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            }
+          ],
+          "native_admission": false
+        }
+      ]
+    },
+    {
+      "seed": 4027,
+      "context": 1,
+      "oracle_success": 41,
+      "errors": 0,
+      "arms": [
+        {
+          "mode": "A",
+          "budget": 480,
+          "spent": 468,
+          "full": 26,
+          "reused": 0,
+          "success": 17,
+          "fail": 9,
+          "deferred": 38,
+          "distinct_success_keys": 8,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:1:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 2,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 4,
+              "key": "1:1:2",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 6,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 7,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 8,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 9,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 11,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 14,
+              "key": "1:1:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 15,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 16,
+              "key": "1:1:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 17,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:1:11",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 19,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 22,
+              "key": "1:1:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 23,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:1:5",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:1:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 27,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 28,
+              "key": "1:1:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 29,
+              "key": "1:1:0",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 30,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 31,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 32,
+              "key": "1:1:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 33,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 34,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 35,
+              "key": "1:1:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 36,
+              "key": "1:1:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 37,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 38,
+              "key": "1:1:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 39,
+              "key": "1:1:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 40,
+              "key": "1:1:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 41,
+              "key": "1:1:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 42,
+              "key": "1:1:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 43,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 44,
+              "key": "1:1:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 45,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 46,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 47,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 48,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 49,
+              "key": "1:1:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 50,
+              "key": "1:1:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 51,
+              "key": "1:1:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 52,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 53,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 54,
+              "key": "1:1:0",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 55,
+              "key": "1:1:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 56,
+              "key": "1:1:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 57,
+              "key": "1:1:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 58,
+              "key": "1:1:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 59,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 60,
+              "key": "1:1:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 61,
+              "key": "1:1:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 62,
+              "key": "1:1:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 63,
+              "key": "1:1:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            }
+          ],
+          "native_admission": false
+        },
+        {
+          "mode": "B",
+          "budget": 480,
+          "spent": 480,
+          "full": 23,
+          "reused": 10,
+          "success": 18,
+          "fail": 15,
+          "deferred": 31,
+          "distinct_success_keys": 8,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:1:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 2,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 4,
+              "key": "1:1:2",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 6,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 7,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 8,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 9,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 11,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 14,
+              "key": "1:1:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 15,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 16,
+              "key": "1:1:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 17,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:1:11",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 19,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 22,
+              "key": "1:1:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 23,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:1:5",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 27,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 28,
+              "key": "1:1:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 29,
+              "key": "1:1:0",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 30,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 31,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 32,
+              "key": "1:1:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 33,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 34,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 35,
+              "key": "1:1:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 36,
+              "key": "1:1:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 37,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 38,
+              "key": "1:1:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 39,
+              "key": "1:1:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 40,
+              "key": "1:1:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 41,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 42,
+              "key": "1:1:5",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 43,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 44,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 45,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 46,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 47,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 48,
+              "key": "1:1:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 49,
+              "key": "1:1:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 50,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 51,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 52,
+              "key": "1:1:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 53,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 54,
+              "key": "1:1:0",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 55,
+              "key": "1:1:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 56,
+              "key": "1:1:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 57,
+              "key": "1:1:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 58,
+              "key": "1:1:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 59,
+              "key": "1:1:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 60,
+              "key": "1:1:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 61,
+              "key": "1:1:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 62,
+              "key": "1:1:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 63,
+              "key": "1:1:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            }
+          ],
+          "native_admission": false
+        },
+        {
+          "mode": "C",
+          "budget": 480,
+          "spent": 416,
+          "full": 16,
+          "reused": 48,
+          "success": 41,
+          "fail": 23,
+          "deferred": 0,
+          "distinct_success_keys": 9,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:1:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 2,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 4,
+              "key": "1:1:2",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 6,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 7,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 8,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 9,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 11,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 14,
+              "key": "1:1:1",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 15,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 16,
+              "key": "1:1:1",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 17,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:1:11",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 19,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 22,
+              "key": "1:1:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 23,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:1:5",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:1:14",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 27,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 28,
+              "key": "1:1:3",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 29,
+              "key": "1:1:0",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 30,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 31,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 32,
+              "key": "1:1:4",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 33,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 34,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 35,
+              "key": "1:1:4",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 36,
+              "key": "1:1:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 37,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 38,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 39,
+              "key": "1:1:1",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 40,
+              "key": "1:1:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 41,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 42,
+              "key": "1:1:5",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 43,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 44,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 45,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 46,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 47,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 48,
+              "key": "1:1:12",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 49,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 50,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 51,
+              "key": "1:1:9",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 52,
+              "key": "1:1:10",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 53,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 54,
+              "key": "1:1:0",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 55,
+              "key": "1:1:5",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 56,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 57,
+              "key": "1:1:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 58,
+              "key": "1:1:5",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 59,
+              "key": "1:1:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 60,
+              "key": "1:1:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 61,
+              "key": "1:1:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 62,
+              "key": "1:1:11",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 63,
+              "key": "1:1:2",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            }
+          ],
+          "native_admission": false
+        }
+      ]
+    },
+    {
+      "seed": 9091,
+      "context": 3,
+      "oracle_success": 37,
+      "errors": 0,
+      "arms": [
+        {
+          "mode": "A",
+          "budget": 480,
+          "spent": 468,
+          "full": 26,
+          "reused": 0,
+          "success": 15,
+          "fail": 11,
+          "deferred": 38,
+          "distinct_success_keys": 8,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:3:2",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 2,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 4,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 6,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 7,
+              "key": "1:3:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 8,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 9,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 11,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 14,
+              "key": "1:3:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 15,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 16,
+              "key": "1:3:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 17,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 19,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:3:10",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 22,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 23,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:3:12",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:3:12",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 27,
+              "key": "1:3:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 28,
+              "key": "1:3:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 29,
+              "key": "1:3:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 30,
+              "key": "1:3:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 31,
+              "key": "1:3:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 32,
+              "key": "1:3:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 33,
+              "key": "1:3:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 34,
+              "key": "1:3:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 35,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 36,
+              "key": "1:3:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 37,
+              "key": "1:3:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 38,
+              "key": "1:3:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 39,
+              "key": "1:3:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 40,
+              "key": "1:3:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 41,
+              "key": "1:3:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 42,
+              "key": "1:3:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 43,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 44,
+              "key": "1:3:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 45,
+              "key": "1:3:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 46,
+              "key": "1:3:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 47,
+              "key": "1:3:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 48,
+              "key": "1:3:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 49,
+              "key": "1:3:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 50,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 51,
+              "key": "1:3:7",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 52,
+              "key": "1:3:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 53,
+              "key": "1:3:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 54,
+              "key": "1:3:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 55,
+              "key": "1:3:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 56,
+              "key": "1:3:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 57,
+              "key": "1:3:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 58,
+              "key": "1:3:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 59,
+              "key": "1:3:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 60,
+              "key": "1:3:7",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 61,
+              "key": "1:3:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 62,
+              "key": "1:3:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 63,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            }
+          ],
+          "native_admission": false
+        },
+        {
+          "mode": "B",
+          "budget": 480,
+          "spent": 480,
+          "full": 23,
+          "reused": 10,
+          "success": 17,
+          "fail": 16,
+          "deferred": 31,
+          "distinct_success_keys": 8,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:3:2",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 2,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 4,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 6,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 7,
+              "key": "1:3:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 8,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 9,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 11,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 14,
+              "key": "1:3:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 15,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 16,
+              "key": "1:3:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 17,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 19,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:3:10",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 22,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 23,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:3:12",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:3:12",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 27,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 28,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 29,
+              "key": "1:3:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 30,
+              "key": "1:3:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 31,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 32,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 33,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 34,
+              "key": "1:3:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 35,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 36,
+              "key": "1:3:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 37,
+              "key": "1:3:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 38,
+              "key": "1:3:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 39,
+              "key": "1:3:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 40,
+              "key": "1:3:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 41,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 42,
+              "key": "1:3:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 43,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 44,
+              "key": "1:3:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 45,
+              "key": "1:3:2",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 46,
+              "key": "1:3:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 47,
+              "key": "1:3:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 48,
+              "key": "1:3:1",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 49,
+              "key": "1:3:10",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 50,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 51,
+              "key": "1:3:7",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 52,
+              "key": "1:3:11",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 53,
+              "key": "1:3:15",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 54,
+              "key": "1:3:6",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 55,
+              "key": "1:3:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 56,
+              "key": "1:3:8",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 57,
+              "key": "1:3:3",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 58,
+              "key": "1:3:9",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 59,
+              "key": "1:3:14",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 60,
+              "key": "1:3:7",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 61,
+              "key": "1:3:4",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 62,
+              "key": "1:3:5",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            },
+            {
+              "id": 63,
+              "key": "1:3:13",
+              "status": "DEFERRED",
+              "evidence": "UNEXPLORED"
+            }
+          ],
+          "native_admission": false
+        },
+        {
+          "mode": "C",
+          "budget": 480,
+          "spent": 416,
+          "full": 16,
+          "reused": 48,
+          "success": 37,
+          "fail": 27,
+          "deferred": 0,
+          "distinct_success_keys": 9,
+          "records": [
+            {
+              "id": 0,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 1,
+              "key": "1:3:2",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 2,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 3,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 4,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 5,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 6,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 7,
+              "key": "1:3:8",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 8,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 9,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 10,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 11,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 12,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 13,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 14,
+              "key": "1:3:14",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 15,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 16,
+              "key": "1:3:13",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 17,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 18,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 19,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 20,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 21,
+              "key": "1:3:10",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 22,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 23,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 24,
+              "key": "1:3:12",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 25,
+              "key": "1:3:0",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 26,
+              "key": "1:3:12",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 27,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 28,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 29,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 30,
+              "key": "1:3:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 31,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 32,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 33,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 34,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 35,
+              "key": "1:3:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 36,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 37,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 38,
+              "key": "1:3:2",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 39,
+              "key": "1:3:5",
+              "status": "FAILURE",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": false
+            },
+            {
+              "id": 40,
+              "key": "1:3:11",
+              "status": "SUCCESS",
+              "evidence": "SIMULATED_EVALUATION",
+              "value": true
+            },
+            {
+              "id": 41,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 42,
+              "key": "1:3:10",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 43,
+              "key": "1:3:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 44,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 45,
+              "key": "1:3:2",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 46,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 47,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 48,
+              "key": "1:3:1",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 49,
+              "key": "1:3:10",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 50,
+              "key": "1:3:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 51,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 52,
+              "key": "1:3:11",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 53,
+              "key": "1:3:15",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 54,
+              "key": "1:3:6",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 55,
+              "key": "1:3:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 56,
+              "key": "1:3:8",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 57,
+              "key": "1:3:3",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 58,
+              "key": "1:3:9",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 59,
+              "key": "1:3:14",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 60,
+              "key": "1:3:7",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 61,
+              "key": "1:3:4",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            },
+            {
+              "id": 62,
+              "key": "1:3:5",
+              "status": "FAILURE",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": false
+            },
+            {
+              "id": 63,
+              "key": "1:3:13",
+              "status": "SUCCESS",
+              "evidence": "EXACT_EQUIVALENCE_TO_EVALUATED_INPUT",
+              "value": true
+            }
+          ],
+          "native_admission": false
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_requirements_retained",
+      "pass": true
+    },
+    {
+      "name": "different_section_and_id",
+      "pass": true
+    },
+    {
+      "name": "invalid_question_rejected",
+      "pass": true
+    },
+    {
+      "name": "oracle_equivalence_exhaustive",
+      "pass": true
+    },
+    {
+      "name": "context_isolation",
+      "pass": true
+    },
+    {
+      "name": "equal_budget",
+      "pass": true
+    },
+    {
+      "name": "zero_wrong_resolved_results",
+      "pass": true
+    },
+    {
+      "name": "negative_and_deferred_preserved",
+      "pass": true
+    },
+    {
+      "name": "authority_unchanged",
+      "pass": true
+    },
+    {
+      "name": "budget_zero_defers_all",
+      "pass": true
+    }
+  ],
+  "native_admission": false,
+  "claim": "Synthetic finite equivalence only; not statistical generalization, native model learning or independent exam."
+}
