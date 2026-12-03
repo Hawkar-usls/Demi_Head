@@ -1,0 +1,42 @@
+name: RENAISSANCE RUBICON live shadow
+on:
+  pull_request:
+    paths:
+      - 'tools/renaissance_rubicon_shadow.cjs'
+      - 'contracts/RENAISSANCE_RUBICON_SHADOW_R5.json'
+      - '.github/workflows/renaissance-rubicon-shadow.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/renaissance_rubicon_shadow.cjs'
+      - 'contracts/RENAISSANCE_RUBICON_SHADOW_R5.json'
+      - '.github/workflows/renaissance-rubicon-shadow.yml'
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 59211b8c836a1fbce014a516ca50f080cb9aa383
+          path: registry-renaissance
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: d55e64a13b7f27150e0de1ba3373235a00dde5b8
+          path: registry-glow
+          persist-credentials: false
+      - name: Compile actual pinned registry records
+        run: node tools/renaissance_rubicon_shadow.cjs . "${RUNNER_TEMP}/rubicon-shadow.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubicon-shadow-receipt
+          path: ${{ runner.temp }}/rubicon-shadow.json
+          retention-days: 7
