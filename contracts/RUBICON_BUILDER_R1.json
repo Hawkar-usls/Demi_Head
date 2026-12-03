@@ -1,0 +1,39 @@
+{
+  "schema": "janus.rubicon.builder.v1",
+  "status": "REFERENCE_PROTOTYPE",
+  "source_registry": "Hawkar-usls/janus-meta-registry",
+  "source_pin": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "commit": "835c23f7952bbd68f1db98ad0b1a4602f71f4300",
+    "path": "data/Самурай.json",
+    "blob": "ce493919116cc1ffe2cba69d6859d9190c4a5790"
+  },
+  "stages": [
+    "discover",
+    "interpret",
+    "compile proposal",
+    "review",
+    "isolated experiment",
+    "independent exam",
+    "explicit integration approval",
+    "record lineage",
+    "reassess"
+  ],
+  "automatic_scope": [
+    "read registry",
+    "compile typed proposals",
+    "deduplicate review queue"
+  ],
+  "prohibited_automatic_scope": [
+    "execute archive text",
+    "change privileges",
+    "change weights",
+    "write active memory",
+    "self-modify gate",
+    "merge or deploy"
+  ],
+  "cycle_limit": 3,
+  "stop": "operator pause or failed prerequisite",
+  "native_admission": "HOLD",
+  "required": "independent SNAP! and runtime adapter exam"
+}
