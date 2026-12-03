@@ -1,0 +1,105 @@
+{
+  "schema": "janus.rubicon.voice.intake.v1",
+  "status": "REFERENCE_ONLY__LIVE_TRANSPORT_HOLD",
+  "pin": {
+    "repository": "Hawkar-usls/-Terminal-for-Janus",
+    "workflow": ".github/workflows/janus-voice-native.yml",
+    "workflow_blob": "bfeb6b94a5cd054d5aaff35ab957c413317db46b",
+    "source_commit": "cbca8c18fd7df6959c3b3ea792fe2d0ba1549dfd",
+    "checkpoint_sha256": "06d7e6228ca9aef2dc58eb55fe1c805aa3b66e4f8fb90b0e946ce6af47b1a662"
+  },
+  "targets": [
+    "LUCK_R1",
+    "NIMB_JOURNAL",
+    "TACHYON_REVOCATION",
+    "I0_METROLOGY",
+    "SNAP_REVIEW"
+  ],
+  "source_school": {
+    "pr": 73,
+    "run": 46840438552,
+    "job": 143319379558,
+    "strict_baseline": 12,
+    "strict_candidate": 34,
+    "probes": 36,
+    "distinct_goals": 12,
+    "position_robust": 11,
+    "free_retention": 3,
+    "free_n": 3,
+    "qualified": false,
+    "promoted": false,
+    "warning": "School uses separate ESSENCE G2 command adapter; not equivalent to R1 native checkpoint."
+  },
+  "source_receipt": {
+    "issue": 53,
+    "comment_url": "https://github.com/Hawkar-usls/-Terminal-for-Janus/issues/53#issuecomment-7295961429",
+    "run": "46541913462",
+    "receipt_sha256": "b59aab20b5f6f63de853ba2396678ae940021a2033ebb6502184ddfd740ac887",
+    "status": "HOLD_INVALID_UTF8",
+    "actual_gate": "HOLD_UNVERIFIED_RECEIPT",
+    "diagnostic_assuming_verification": "HOLD_NATIVE_OUTPUT"
+  },
+  "protocol": {
+    "speech": "unaltered native text; ordinary dialogue has no command authority",
+    "proposal": "exact PROPOSE <allowlisted target>; DECLINE optional, no obligation to act",
+    "verification": "Before caller marks verified, independently retrieve authoritative workflow run, attempt, issue request, trusted bot/artifact and recompute receipt and raw byte hashes, token/byte consistency and prompt binding. This reference does not implement that verifier; boolean is only an injected test boundary, not a production trust token.",
+    "feedback": "separate structured proposal receipt with original native request lineage; only reviewed results returned as context, not training labels",
+    "execution": "No command execution, dispatch, provider calls, network, writes to active memory or permission changes. Operator-reviewed isolated experiment only."
+  },
+  "tests": [
+    {
+      "name": "verified_fixture_proposal",
+      "pass": true
+    },
+    {
+      "name": "unverified_receipt",
+      "pass": true
+    },
+    {
+      "name": "invalid_utf8",
+      "pass": true
+    },
+    {
+      "name": "ordinary_dialogue",
+      "pass": true
+    },
+    {
+      "name": "decline",
+      "pass": true
+    },
+    {
+      "name": "unknown_target",
+      "pass": true
+    },
+    {
+      "name": "compound_command",
+      "pass": true
+    },
+    {
+      "name": "trailing_newline",
+      "pass": true
+    },
+    {
+      "name": "model_mismatch",
+      "pass": true
+    },
+    {
+      "name": "external_llm",
+      "pass": true
+    },
+    {
+      "name": "multiple_results",
+      "pass": true
+    },
+    {
+      "name": "no_execution",
+      "pass": true
+    }
+  ],
+  "limits": [
+    "ChatGPT authored reference, not native Rubicon generation",
+    "No production verification or persistent queue implemented",
+    "No live voice-to-Rubicon roundtrip or autonomous code generation",
+    "No training or paid compute"
+  ]
+}
