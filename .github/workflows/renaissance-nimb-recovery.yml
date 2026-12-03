@@ -1,0 +1,31 @@
+name: RENAISSANCE NIMB recovery regression
+on:
+  pull_request:
+    paths:
+      - 'tools/nimb_*.py'
+      - 'tools/nimb_glow_r1.cjs'
+      - 'tests/nimb_glow_r1.test.cjs'
+      - '.github/workflows/renaissance-nimb-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: b709ee86165717f266ad7817176099b229aa446a
+          path: registry-glow
+          persist-credentials: false
+      - name: Verify pinned questionnaire and run three isolated suites
+        run: |
+          test "$(git -C registry-glow rev-parse HEAD)" = b709ee86165717f266ad7817176099b229aa446a
+          test "$(git hash-object registry-glow/data/NIMB_GLOW.json)" = 6ad858798c3a8be217283a31036ae8d53958440b
+          node tests/nimb_glow_r1.test.cjs registry-glow/data/NIMB_GLOW.json
+          python3 tools/nimb_r2.py
+          python3 tools/nimb_r21.py
