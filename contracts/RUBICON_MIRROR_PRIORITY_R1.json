@@ -1,0 +1,35 @@
+{
+  "id": "RUBICON_MIRROR_PRIORITY_R1",
+  "status": "SHADOW_ONLY",
+  "timezone": "Europe/Kyiv",
+  "rule": "HH=MM or reverse(HH)=MM; classify first verified addition commit timestamp, not filename or observed anchor; separately retain author and committer times and original declared timestamps; no inference from clock symmetry",
+  "priority": [
+    "P0 NIMB GLOW",
+    "P1 verified mirror additions",
+    "P2 NIMB engineering dependencies",
+    "P3 other new JSON",
+    "P4 historical archive"
+  ],
+  "dedup": "repo/path/blob SHA/route ID; preserve previous versions; no destructive pruning",
+  "fairness": "Reserve at least one of three candidate slots for non-mirror when eligible and no blocking P0 dependency; no forced filling",
+  "limitations": [
+    "prior 8-file census not recovered or verified",
+    "timestamp provenance supplied by caller, not authenticated by helper",
+    "no native wiring or automation change",
+    "mirror label does not affect admission or scientific confidence"
+  ],
+  "control": {
+    "path": "data/JANUS-13-31-PALINDROMIC-CHECKPOINT-PYRAMID-SKY-KAMIL-2026-08-20-v1.0.json",
+    "commit": "fd15ed3158561357cb1883614f07a1e31f4c2073",
+    "blob": "0767f393a4e423e85fa7711c7f5710c50131affd",
+    "observedAnchor": "13:31",
+    "declaredCreation": "13:32",
+    "commitTimestamp": "2026-08-20T10:33:45Z",
+    "commitClock": {
+      "kind": "ORDINARY",
+      "clock": "13:33"
+    },
+    "firstAdditionVerified": false
+  },
+  "authoredChecks": 13
+}
