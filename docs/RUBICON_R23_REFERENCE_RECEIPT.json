@@ -1,0 +1,152 @@
+{
+  "schema": "janus.rubicon.r23.reference_receipt.v1",
+  "date": "2026-12-03",
+  "status": "LOCAL_REFERENCE_PASS__REAL_REPO_DISCOVERY_HOLD__NATIVE_HOLD",
+  "author": "ChatGPT-assisted reference; not Rubicon-authored implementation",
+  "parent": {
+    "commit": "e4919c3c8e719cb9aedf9372b343779b22b444d0",
+    "path": "docs/RUBICON_R22_REFERENCE_RECEIPT.json",
+    "blob": "afb1945c3f69d8dcff5bb20182998a115f97896c"
+  },
+  "source": {
+    "repo": "Hawkar-usls/janus-meta-registry",
+    "commit": "681d901ab5aadef0db30fe60931f461bfbd8f337",
+    "path": "data/TACHYON_LUCK.json",
+    "blob": "58db78b1ad658445578e08c7bd06d5b5c2a335a8"
+  },
+  "implementation": {
+    "commit": "9b895b9d437c59c9272f0fd07fdfec54fa6a1a99",
+    "path": "tools/rubicon_r23.py",
+    "blob": "a7394786ef2398eb3d3f2103331cd9121d66d024",
+    "local_sha256": "2bf4461b086887630db64004e9037b4d1a29449c30a5a38845ff47d8aaaa16b5",
+    "verification": "local git hash-object matched fetched repository blob; exact upload readback"
+  },
+  "raw_dialogue": {
+    "method": "Equivalent lexical analysis in connector JavaScript, not Python runner on actual checkout. No derived summary consumed.",
+    "questions": 28,
+    "fragments": 37,
+    "tagged": 31,
+    "untagged": [
+      {
+        "n": 1,
+        "field": "user_text"
+      },
+      {
+        "n": 4,
+        "field": "selected_text"
+      },
+      {
+        "n": 7,
+        "field": "addition"
+      },
+      {
+        "n": 13,
+        "field": "addition"
+      },
+      {
+        "n": 13,
+        "field": "correction/0"
+      },
+      {
+        "n": 23,
+        "field": "addition"
+      }
+    ],
+    "counts": {
+      "checkpoint": 4,
+      "provenance": 3,
+      "prediction": 18,
+      "learning": 3,
+      "cost": 6,
+      "failure": 10,
+      "conflict": 1,
+      "history": 18
+    }
+  },
+  "discovery": {
+    "fixture": "temporary Git repository, unknown filename and irrelevant file",
+    "real_repository_search": "5 connector searches returned no results, although exact known paths readable. No full checkout scan performed."
+  },
+  "checks": {
+    "raw_without_summary": true,
+    "discover_unknown_filename": true,
+    "irrelevant_excluded": true,
+    "reopen": true,
+    "idempotence": true,
+    "transitive_revoke": true,
+    "unrelated_retained": true,
+    "negative_retained": true,
+    "deferred_retained": true,
+    "replay_not_rewrite": true,
+    "delete_blocked": true,
+    "oracle_256": true,
+    "matched_complete_results": true
+  },
+  "benchmark": {
+    "repetitions": 7,
+    "tasks_per_arm": 256,
+    "scope": "local process timing, evaluation, lookup, output; excludes persistent journal, discovery and oracle",
+    "repeated": {
+      "wall_ns": {
+        "full": 13074930,
+        "cache": 847459
+      },
+      "cpu_ns": {
+        "full": 13071226,
+        "cache": 846638
+      }
+    },
+    "unique": {
+      "wall_ns": {
+        "full": 13434264,
+        "cache": 13322108
+      },
+      "cpu_ns": {
+        "full": 13430890,
+        "cache": 13319094
+      }
+    }
+  },
+  "journal_inclusive": {
+    "repetitions": 5,
+    "tasks_per_arm": 256,
+    "harness": {
+      "path": "tools/rubicon_r23_journal_metrology.py",
+      "commit": "871b081819470404f72e93ee6508bfa1443480f9",
+      "blob": "b4f3b8b1697e37360ad2f26e53ad6e3c27e6124d",
+      "scope": "Repackaged equivalent of local inline timing harness; checked readback, not separately executed from Git."
+    },
+    "scope": "SQLite create, transaction per event, cache lookup, computation, close/reopen, read and digest validation; excludes independent oracle and setup/cleanup of temp directory",
+    "repeated": {
+      "full": {
+        "cpu_ns": 52208420,
+        "wall_ns": 130402349
+      },
+      "cache": {
+        "cpu_ns": 35534490,
+        "wall_ns": 109805394
+      }
+    },
+    "unique": {
+      "full": {
+        "cpu_ns": 46422077,
+        "wall_ns": 115736428
+      },
+      "cache": {
+        "cpu_ns": 43153862,
+        "wall_ns": 105955507
+      }
+    }
+  },
+  "limits": [
+    "Finite deterministic arithmetic, not general prediction or new native skills",
+    "Lexical tagging not semantic understanding; untagged retained",
+    "SQLite journal reopen in one process, no crash/power-failure or independent host test",
+    "Manual replay and revocation fixture only; no autonomous replay scheduler or integration with existing NIMB",
+    "Python assert checks require non-optimized mode; not production security gates. Discovery output limit checked after subprocess read.",
+    "No independent examiner, no autonomous source generation/repair, no paid compute service called; ROWAN balance not checked"
+  ],
+  "native_admission": false,
+  "independent_exam": false,
+  "authority_delta": 0
+}
