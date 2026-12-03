@@ -1,0 +1,19 @@
+{
+  "schema": "janus.rubicon.shadow.sources.v1",
+  "sources": [
+    {
+      "repository": "Hawkar-usls/janus-meta-registry",
+      "commit": "59211b8c836a1fbce014a516ca50f080cb9aa383",
+      "path": "data/RENAISSANCE.json",
+      "blob": "e31bc587478a79e50819ba0bbb1777236cf77a76",
+      "directory": "registry-renaissance"
+    },
+    {
+      "repository": "Hawkar-usls/janus-meta-registry",
+      "commit": "d55e64a13b7f27150e0de1ba3373235a00dde5b8",
+      "path": "data/NIMB_GLOW_RUBICON.json",
+      "blob": "9c9bcd5463f599ff71eb08c28f7e6e8998c37540",
+      "directory": "registry-glow"
+    }
+  ]
+}
