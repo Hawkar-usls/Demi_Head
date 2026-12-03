@@ -1,0 +1,80 @@
+{
+  "status": "REFERENCE_V8_PASS__NODE_CI_HOLD__NATIVE_HOLD",
+  "source": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "path": "data/NIMB_GLOW.json",
+    "commit": "b709ee86165717f266ad7817176099b229aa446a",
+    "blob": "6ad858798c3a8be217283a31036ae8d53958440b"
+  },
+  "tests": [
+    {
+      "name": "exact_count",
+      "pass": true
+    },
+    {
+      "name": "observed_rank",
+      "pass": true
+    },
+    {
+      "name": "first_rank",
+      "pass": true
+    },
+    {
+      "name": "last_rank",
+      "pass": true
+    },
+    {
+      "name": "all_seed_roundtrips",
+      "pass": true
+    },
+    {
+      "name": "bounds",
+      "pass": true
+    },
+    {
+      "name": "invalid_choice",
+      "pass": true
+    },
+    {
+      "name": "page_resume",
+      "pass": true
+    },
+    {
+      "name": "final_page",
+      "pass": true
+    },
+    {
+      "name": "page_bounds",
+      "pass": true
+    },
+    {
+      "name": "preserve_negative",
+      "pass": true
+    },
+    {
+      "name": "idempotent_merge",
+      "pass": true
+    },
+    {
+      "name": "conflict_retention",
+      "pass": true
+    },
+    {
+      "name": "commutative_merge",
+      "pass": true
+    },
+    {
+      "name": "rollback_retention",
+      "pass": true
+    },
+    {
+      "name": "reject_empirical_promotion",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Pure in-memory core; durable journal, worker isolation and concurrency not implemented.",
+    "No counterfactual answers generated or physically verified.",
+    "No Node CI execution or independent SNAP! in this cycle."
+  ]
+}
