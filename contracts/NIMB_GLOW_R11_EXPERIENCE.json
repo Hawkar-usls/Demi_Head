@@ -1,0 +1,48 @@
+{
+  "id": "NIMB_GLOW_R11_IMMORTAL_EXPERIENCE",
+  "priority": "P0",
+  "base": "f9b659f006b4b44298a2b8d6722bc386a91bf7c3",
+  "status": "SHADOW_ONLY",
+  "invariants": [
+    "checkpoint restores only serialized computation state",
+    "experience is append-only by API; exact duplicates idempotent, conflicts retained",
+    "trusted fresh external anchor must match full journal before restore",
+    "every receipt is HOLD_UNVERIFIED; no knowledge admission"
+  ],
+  "report": {
+    "cases": 800,
+    "checks": 1000,
+    "counts": {
+      "restore_old": 100,
+      "journal_rollback": 100,
+      "tamper": 100,
+      "duplicate_conflict": 100,
+      "missing_witness": 100,
+      "unwitnessed_tail": 100,
+      "fork": 100,
+      "checkpoint_damage": 100
+    },
+    "baseline": {
+      "restore_old": 0,
+      "journal_rollback": 0,
+      "tamper": 100,
+      "duplicate_conflict": 0,
+      "missing_witness": 0,
+      "unwitnessed_tail": 0,
+      "fork": 0,
+      "checkpoint_damage": 0
+    },
+    "baselineCorrect": 100,
+    "candidateCorrect": 800,
+    "environment": "V8, noncryptographic FNV-like test digest; Node SHA256 adapter not run"
+  },
+  "limitations": [
+    "journal in memory only; persistence and atomicity not implemented",
+    "external witness is supplied by caller; authenticity and freshness not verified",
+    "full rollback of journal and anchor is not detectable",
+    "checkpoint digest not signature",
+    "no native memory/weights or production integration",
+    "author-designed synthetic cases, no independent SNAP"
+  ],
+  "next": "single-writer durable journal with crash tests, authenticated independent witness, explicit revocation and persistent snapshot storage"
+}
