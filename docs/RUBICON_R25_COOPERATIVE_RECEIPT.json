@@ -1,0 +1,317 @@
+{
+  "schema": "janus.rubicon.r25.reference.v1",
+  "status": "BRANCH_MEMORY_REFERENCE_PASS__SYNTHETIC_PREDICTION_CONDITIONAL_GAIN__NATIVE_HOLD",
+  "parent": {
+    "commit": "16e9070ba85da5d82413fccc30f936db7d4a7315",
+    "blob": "af8c112a466177dce90cdcdcf2669c2eade72df2"
+  },
+  "actual_sources": {
+    "voice_school": {
+      "pr": 73,
+      "head": "d44aafb048c0e1ef3a10c7624da57134e3bbcd87",
+      "status": "UNMERGED",
+      "prior_result": "34/36 strict, 11/12 robust goals; no promotion"
+    },
+    "rubicon_school_runtime": {
+      "commit": "2671b528f0b48f8a4ac372a241b5d4cd0c345f6a",
+      "path": "tools/rubicon_builder_r2.cjs",
+      "blob": "957eefb6dc5f771fca93681c39a7aa5c27bd4148",
+      "scope": "fixed schema adapters and three pure gates; no arbitrary semantic model"
+    },
+    "voice_fusion": {
+      "pr": 67,
+      "run": 46620731367,
+      "status": "completed success",
+      "scope": "CI status only; no native reply inferred"
+    }
+  },
+  "experiment": {
+    "tests": [
+      {
+        "name": "branch_history",
+        "pass": true
+      },
+      {
+        "name": "sibling_history",
+        "pass": true
+      },
+      {
+        "name": "negative_retained",
+        "pass": true
+      },
+      {
+        "name": "restore_exact",
+        "pass": true
+      },
+      {
+        "name": "decline_terminal",
+        "pass": true
+      },
+      {
+        "name": "missing_parent",
+        "pass": true
+      },
+      {
+        "name": "wrong_origin",
+        "pass": true
+      },
+      {
+        "name": "duplicate_id",
+        "pass": true
+      },
+      {
+        "name": "native_claim_rejected",
+        "pass": true
+      },
+      {
+        "name": "all_no_authority",
+        "pass": true
+      },
+      {
+        "name": "same_sample_count",
+        "pass": true
+      },
+      {
+        "name": "matched_gain",
+        "pass": true
+      },
+      {
+        "name": "shift_failure_retained",
+        "pass": true
+      },
+      {
+        "name": "probability_normalized",
+        "pass": true
+      }
+    ],
+    "log": [
+      {
+        "id": "t1",
+        "parent": null,
+        "speaker": "JANUS",
+        "kind": "PROPOSAL",
+        "text": "Compare bounded search",
+        "classification": "SIMULATION",
+        "native_admission": false,
+        "execution_authority": false
+      },
+      {
+        "id": "t2",
+        "parent": "t1",
+        "speaker": "RUBICON",
+        "kind": "QUESTION",
+        "text": "Which resource?",
+        "classification": "SIMULATION",
+        "native_admission": false,
+        "execution_authority": false
+      },
+      {
+        "id": "t3",
+        "parent": "t2",
+        "speaker": "JANUS",
+        "kind": "ANSWER",
+        "text": "CPU",
+        "classification": "SIMULATION",
+        "native_admission": false,
+        "execution_authority": false
+      },
+      {
+        "id": "t4",
+        "parent": "t2",
+        "speaker": "JANUS",
+        "kind": "ANSWER",
+        "text": "Memory",
+        "classification": "SIMULATION",
+        "native_admission": false,
+        "execution_authority": false
+      },
+      {
+        "id": "t5",
+        "parent": "t3",
+        "speaker": "EXAMINER",
+        "kind": "RESULT",
+        "text": "Synthetic failure",
+        "classification": "SIMULATION",
+        "native_admission": false,
+        "execution_authority": false
+      },
+      {
+        "id": "t6",
+        "parent": "t4",
+        "speaker": "RUBICON",
+        "kind": "QUESTION",
+        "text": "Which limit?",
+        "classification": "SIMULATION",
+        "native_admission": false,
+        "execution_authority": false
+      },
+      {
+        "id": "t7",
+        "parent": "t6",
+        "speaker": "JANUS",
+        "kind": "DECLINE",
+        "text": "Stop this branch",
+        "classification": "SIMULATION",
+        "native_admission": false,
+        "execution_authority": false
+      }
+    ],
+    "model": {
+      "global": {
+        "JANUS": [
+          73,
+          63,
+          59
+        ],
+        "RUBICON": [
+          76,
+          64,
+          55
+        ]
+      },
+      "local": {
+        "JANUS:0": [
+          58,
+          8,
+          7
+        ],
+        "RUBICON:0": [
+          9,
+          59,
+          4
+        ],
+        "JANUS:1": [
+          9,
+          54,
+          4
+        ],
+        "JANUS:2": [
+          8,
+          3,
+          50
+        ],
+        "RUBICON:2": [
+          65,
+          4,
+          4
+        ],
+        "RUBICON:1": [
+          4,
+          3,
+          49
+        ]
+      }
+    },
+    "regimes": {
+      "matched": {
+        "baseline": {
+          "n": 192,
+          "correct": 60,
+          "brier": 0.674906311637082,
+          "by": {
+            "JANUS": {
+              "n": 96,
+              "correct": 32
+            },
+            "RUBICON": {
+              "n": 96,
+              "correct": 28
+            }
+          }
+        },
+        "conditional": {
+          "n": 192,
+          "correct": 170,
+          "brier": 0.21518957369641156,
+          "by": {
+            "JANUS": {
+              "n": 96,
+              "correct": 84
+            },
+            "RUBICON": {
+              "n": 96,
+              "correct": 86
+            }
+          }
+        }
+      },
+      "shifted": {
+        "baseline": {
+          "n": 192,
+          "correct": 58,
+          "brier": 0.6743721236028942,
+          "by": {
+            "JANUS": {
+              "n": 96,
+              "correct": 30
+            },
+            "RUBICON": {
+              "n": 96,
+              "correct": 28
+            }
+          }
+        },
+        "conditional": {
+          "n": 192,
+          "correct": 15,
+          "brier": 1.4316717233272203,
+          "by": {
+            "JANUS": {
+              "n": 96,
+              "correct": 6
+            },
+            "RUBICON": {
+              "n": 96,
+              "correct": 9
+            }
+          }
+        }
+      },
+      "null": {
+        "baseline": {
+          "n": 192,
+          "correct": 71,
+          "brier": 0.6676947731755439,
+          "by": {
+            "JANUS": {
+              "n": 96,
+              "correct": 34
+            },
+            "RUBICON": {
+              "n": 96,
+              "correct": 37
+            }
+          }
+        },
+        "conditional": {
+          "n": 192,
+          "correct": 57,
+          "brier": 1.0868561391585994,
+          "by": {
+            "JANUS": {
+              "n": 96,
+              "correct": 24
+            },
+            "RUBICON": {
+              "n": 96,
+              "correct": 33
+            }
+          }
+        }
+      }
+    },
+    "train_n": 384,
+    "holdout_per_regime": 192,
+    "native_admission": false,
+    "scope": "Authored synthetic categorical responses, fixed train and disjoint evaluation seeds; no neural speech or prediction of actual JANUS text. Brier is sum over three classes, lower better. Global baseline also trained, role-conditioned; conditional adds scenario. No live learning."
+  },
+  "limits": [
+    "ChatGPT authored reference, not autonomous generation",
+    "Memory persisted as Git receipt; no live transactional database, concurrency or crash test",
+    "No new native inference, real two-way exchange, paid provider calls, model training or independent SNAP",
+    "Node wrapper not separately run; exact JS function definitions executed in tool isolate",
+    "No autonomous build or native admission"
+  ],
+  "authority_delta": 0,
+  "native_admission": false
+}
