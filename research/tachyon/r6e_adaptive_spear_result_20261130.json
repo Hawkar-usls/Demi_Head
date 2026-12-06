@@ -1,0 +1,1011 @@
+{
+  "id": "TACHYON_R6E_ADAPTIVE_SPEAR_RESULT",
+  "date": "2026-11-30",
+  "status": "CI_PASS__COMPUTE_AND_COVERAGE_PASS__ACCURACY_AND_NOVEL_HOLD__PRODUCTION_HOLD",
+  "repo": "Hawkar-usls/Demi_Head",
+  "branch": "research/tachyon-r6-axle-chronos-20261129",
+  "source_commit": "2eaef71fe425db9ee933d422702216d4f85d4c4e",
+  "run": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46315758009",
+  "job": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46315758009/job/141512143150",
+  "artifact": [
+    {
+      "id": 15331454209,
+      "digest": "sha256:ff4ed47ff911a797768125692eed146cdc167394db5d3c0c379e90f2a9d2a1ad",
+      "name": "tachyon-r6e-adaptive-spear",
+      "expires_at": "2027-01-28T22:07:16Z"
+    }
+  ],
+  "protocol": "research/tachyon/r6e_adaptive_spear_protocol_20261130.json",
+  "implementation": "tools/tachyon_r6e_adaptive_spear.py",
+  "counts": [
+    720,
+    288,
+    288,
+    600,
+    600
+  ],
+  "checks": {
+    "bounded": true,
+    "clock": true,
+    "conflict": true,
+    "duplicate": true,
+    "future": true,
+    "hidden_fields": true,
+    "historical_cutoff": true,
+    "matched_routes": true,
+    "order": true,
+    "r6_r6b_regression": true,
+    "r6d_exact_replay": true
+  },
+  "gates": {
+    "cost": true,
+    "coverage": true,
+    "noninferiority": false,
+    "novel": false
+  },
+  "policies": {
+    "learned_no_return": [
+      0.85,
+      0.001
+    ],
+    "osiris_flat": [
+      0.85,
+      0.003
+    ],
+    "osiris_return": [
+      0.85,
+      0.003
+    ],
+    "standard_cascade": [
+      1.25,
+      0
+    ]
+  },
+  "selection": {
+    "learned_no_return": [
+      {
+        "grid_per_case": 76.125,
+        "mae": 0.5782657090767619,
+        "objective": 0.6543907090767619,
+        "penalty": 0,
+        "threshold": 0.25
+      },
+      {
+        "grid_per_case": 61.125,
+        "mae": 0.5860852103328851,
+        "objective": 0.6472102103328851,
+        "penalty": 0.001,
+        "threshold": 0.25
+      },
+      {
+        "grid_per_case": 50.625,
+        "mae": 0.6040088450134704,
+        "objective": 0.6546338450134704,
+        "penalty": 0.003,
+        "threshold": 0.25
+      },
+      {
+        "grid_per_case": 73.375,
+        "mae": 0.57812005563867,
+        "objective": 0.6514950556386699,
+        "penalty": 0,
+        "threshold": 0.5
+      },
+      {
+        "grid_per_case": 51.375,
+        "mae": 0.5868349579315768,
+        "objective": 0.6382099579315768,
+        "penalty": 0.001,
+        "threshold": 0.5
+      },
+      {
+        "grid_per_case": 25.625,
+        "mae": 0.6254794440629028,
+        "objective": 0.6511044440629028,
+        "penalty": 0.003,
+        "threshold": 0.5
+      },
+      {
+        "grid_per_case": 71.875,
+        "mae": 0.576719353193331,
+        "objective": 0.648594353193331,
+        "penalty": 0,
+        "threshold": 0.85
+      },
+      {
+        "grid_per_case": 47.875,
+        "mae": 0.584044817852685,
+        "objective": 0.631919817852685,
+        "penalty": 0.001,
+        "threshold": 0.85
+      },
+      {
+        "grid_per_case": 15.875,
+        "mae": 0.626858865164586,
+        "objective": 0.642733865164586,
+        "penalty": 0.003,
+        "threshold": 0.85
+      },
+      {
+        "grid_per_case": 71.875,
+        "mae": 0.576719353193331,
+        "objective": 0.648594353193331,
+        "penalty": 0,
+        "threshold": 1.25
+      },
+      {
+        "grid_per_case": 47.875,
+        "mae": 0.584044817852685,
+        "objective": 0.631919817852685,
+        "penalty": 0.001,
+        "threshold": 1.25
+      },
+      {
+        "grid_per_case": 15,
+        "mae": 0.6292138898339461,
+        "objective": 0.6442138898339461,
+        "penalty": 0.003,
+        "threshold": 1.25
+      }
+    ],
+    "osiris_return": [
+      {
+        "grid_per_case": 76.125,
+        "mae": 0.5803015833116778,
+        "objective": 0.6564265833116778,
+        "penalty": 0,
+        "threshold": 0.25
+      },
+      {
+        "grid_per_case": 61.125,
+        "mae": 0.5878801334842594,
+        "objective": 0.6490051334842594,
+        "penalty": 0.001,
+        "threshold": 0.25
+      },
+      {
+        "grid_per_case": 50.75,
+        "mae": 0.6017316791801472,
+        "objective": 0.6524816791801472,
+        "penalty": 0.003,
+        "threshold": 0.25
+      },
+      {
+        "grid_per_case": 73.25,
+        "mae": 0.5806068371070627,
+        "objective": 0.6538568371070628,
+        "penalty": 0,
+        "threshold": 0.5
+      },
+      {
+        "grid_per_case": 51.25,
+        "mae": 0.5915362210141426,
+        "objective": 0.6427862210141426,
+        "penalty": 0.001,
+        "threshold": 0.5
+      },
+      {
+        "grid_per_case": 25.625,
+        "mae": 0.6150887402019544,
+        "objective": 0.6407137402019544,
+        "penalty": 0.003,
+        "threshold": 0.5
+      },
+      {
+        "grid_per_case": 71.875,
+        "mae": 0.578205124305492,
+        "objective": 0.650080124305492,
+        "penalty": 0,
+        "threshold": 0.85
+      },
+      {
+        "grid_per_case": 47.875,
+        "mae": 0.5911782141339847,
+        "objective": 0.6390532141339847,
+        "penalty": 0.001,
+        "threshold": 0.85
+      },
+      {
+        "grid_per_case": 15.875,
+        "mae": 0.62143579007178,
+        "objective": 0.6373107900717799,
+        "penalty": 0.003,
+        "threshold": 0.85
+      },
+      {
+        "grid_per_case": 71.875,
+        "mae": 0.578205124305492,
+        "objective": 0.650080124305492,
+        "penalty": 0,
+        "threshold": 1.25
+      },
+      {
+        "grid_per_case": 47.875,
+        "mae": 0.5911782141339847,
+        "objective": 0.6390532141339847,
+        "penalty": 0.001,
+        "threshold": 1.25
+      },
+      {
+        "grid_per_case": 15.125,
+        "mae": 0.6241187125237972,
+        "objective": 0.6392437125237973,
+        "penalty": 0.003,
+        "threshold": 1.25
+      }
+    ],
+    "standard_cascade": [
+      {
+        "grid_per_case": 73.375,
+        "mae": 0.5812322423918164,
+        "objective": 0.6546072423918163,
+        "penalty": 0,
+        "threshold": 0.25
+      },
+      {
+        "grid_per_case": 50.25,
+        "mae": 0.6043217718656609,
+        "objective": 0.654571771865661,
+        "penalty": 0,
+        "threshold": 0.5
+      },
+      {
+        "grid_per_case": 29.5,
+        "mae": 0.6230411000259792,
+        "objective": 0.6525411000259792,
+        "penalty": 0,
+        "threshold": 0.85
+      },
+      {
+        "grid_per_case": 15.5,
+        "mae": 0.6252134221530717,
+        "objective": 0.6407134221530717,
+        "penalty": 0,
+        "threshold": 1.25
+      }
+    ]
+  },
+  "fresh": {
+    "paired": {
+      "osiris_flat": {
+        "delta_mae_axle_minus_asof": -0.0017376915566633118,
+        "families": 100,
+        "percentile95": [
+          -0.006110373826251928,
+          0.0022328986264863525
+        ]
+      },
+      "r6c_flat": {
+        "delta_mae_axle_minus_asof": 0.07493238281748364,
+        "families": 100,
+        "percentile95": [
+          0.04369692688893121,
+          0.10835096047592946
+        ]
+      },
+      "r6d_return": {
+        "delta_mae_axle_minus_asof": 0.015267461104345983,
+        "families": 100,
+        "percentile95": [
+          -0.04126492553047025,
+          0.07004239745367954
+        ]
+      },
+      "standard_cascade": {
+        "delta_mae_axle_minus_asof": -0.010909443756584156,
+        "families": 100,
+        "percentile95": [
+          -0.020445755483093193,
+          -0.0028394895050733522
+        ]
+      }
+    },
+    "scores": {
+      "cheap": {
+        "coverage90": 0.9266666666666666,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "familiar": 0.5250940517964389,
+          "novel": 0.42919456068947803,
+          "previous_difficult": 0.6145286151769102
+        },
+        "halfwidth": 1.2130881677358827,
+        "mae": 0.5135646243677959,
+        "n": 600,
+        "per_type": {
+          "am": 0.4019728097346872,
+          "aperiodic": 0.46663223470521603,
+          "chirp": 0.7267314188938758,
+          "damped": 0.3719259216734415,
+          "dual": 0.4612046898479261,
+          "mixture": 0.47983437902941356,
+          "sine": 0.5649502832179345,
+          "step": 0.48167482150185736,
+          "switch": 0.6502221919316387,
+          "triangle": 0.5304974931419685
+        },
+        "rmse": 0.6605653539594125,
+        "routes": {
+          "0,1,2,3": 600
+        },
+        "seconds": 0.6551724070000091,
+        "work": {
+          "accepted": 0,
+          "attempted": 0,
+          "fit_calls": 4800,
+          "grid_fits": 4784,
+          "leaves": 2400,
+          "rejected": 0
+        }
+      },
+      "full_six": {
+        "coverage90": 0.9133333333333333,
+        "depth": {
+          "2": 600
+        },
+        "groups": {
+          "familiar": 0.41047874829364034,
+          "novel": 0.3857417056345939,
+          "previous_difficult": 0.6177227711782303
+        },
+        "halfwidth": 1.0692976467247197,
+        "mae": 0.46275713809539876,
+        "n": 600,
+        "per_type": {
+          "am": 0.3098656956314747,
+          "aperiodic": 0.49964640871036636,
+          "chirp": 0.7364409127772276,
+          "damped": 0.26535726779727997,
+          "dual": 0.4485180028280564,
+          "mixture": 0.38463215818805485,
+          "sine": 0.4762989629628475,
+          "step": 0.5192258562815646,
+          "switch": 0.6170809920470968,
+          "triangle": 0.37050512373001865
+        },
+        "rmse": 0.6013250842475447,
+        "routes": {
+          "0,1,2,3,4,5": 600
+        },
+        "seconds": 4.304703358000012,
+        "work": {
+          "accepted": 1200,
+          "attempted": 1200,
+          "fit_calls": 7200,
+          "grid_fits": 47840,
+          "leaves": 3600,
+          "rejected": 0
+        }
+      },
+      "learned_no_return": {
+        "coverage90": 0.9316666666666666,
+        "depth": {
+          "0": 204,
+          "1": 214,
+          "2": 182
+        },
+        "groups": {
+          "familiar": 0.44133412594026705,
+          "novel": 0.3949726288582191,
+          "previous_difficult": 0.6051203018881854
+        },
+        "halfwidth": 1.1202460121882272,
+        "mae": 0.47192537989182337,
+        "n": 600,
+        "per_type": {
+          "am": 0.34300940440092204,
+          "aperiodic": 0.47493328935841594,
+          "chirp": 0.7268929751936889,
+          "damped": 0.2800544706480665,
+          "dual": 0.4663169713680528,
+          "mixture": 0.4247920696026698,
+          "sine": 0.49048167972954393,
+          "step": 0.49050966901583504,
+          "switch": 0.6135346411124516,
+          "triangle": 0.40872862848858743
+        },
+        "rmse": 0.6087019698234133,
+        "routes": {
+          "0,1,2,3": 204,
+          "0,1,2,3,4": 213,
+          "0,1,2,3,4,5": 182,
+          "0,1,2,3,5": 1
+        },
+        "seconds": 2.6394320120000145,
+        "work": {
+          "accepted": 578,
+          "attempted": 578,
+          "fit_calls": 5956,
+          "grid_fits": 25556,
+          "leaves": 2978,
+          "rejected": 0
+        }
+      },
+      "osiris_flat": {
+        "coverage90": 0.925,
+        "depth": {
+          "0": 530,
+          "1": 56,
+          "2": 14
+        },
+        "groups": {
+          "familiar": 0.5062654976726242,
+          "novel": 0.42788752455853624,
+          "previous_difficult": 0.6140515813000761
+        },
+        "halfwidth": 1.1756623734435976,
+        "mae": 0.5072501335152246,
+        "n": 600,
+        "per_type": {
+          "am": 0.39917052855123936,
+          "aperiodic": 0.46663223470521603,
+          "chirp": 0.745712252084451,
+          "damped": 0.3611210434498926,
+          "dual": 0.45616748562232434,
+          "mixture": 0.4730949549892864,
+          "sine": 0.5394924241501466,
+          "step": 0.49509104061068865,
+          "switch": 0.6298102571105614,
+          "triangle": 0.5062091138784395
+        },
+        "rmse": 0.6510976983606637,
+        "routes": {
+          "0,1,2,3": 547,
+          "0,1,2,3,4": 42,
+          "0,1,2,3,4,5": 6,
+          "0,1,2,3,5": 5
+        },
+        "seconds": 1.0048846459999936,
+        "work": {
+          "accepted": 59,
+          "attempted": 84,
+          "fit_calls": 4968,
+          "grid_fits": 7808,
+          "leaves": 2484,
+          "rejected": 25
+        }
+      },
+      "osiris_return": {
+        "coverage90": 0.9233333333333333,
+        "depth": {
+          "0": 530,
+          "1": 56,
+          "2": 14
+        },
+        "groups": {
+          "familiar": 0.5087300961756838,
+          "novel": 0.4260099509467835,
+          "previous_difficult": 0.6082981090904758
+        },
+        "halfwidth": 1.1726048360736383,
+        "mae": 0.5055124419585613,
+        "n": 600,
+        "per_type": {
+          "am": 0.40018868491470205,
+          "aperiodic": 0.4586123294118459,
+          "chirp": 0.7375481866418111,
+          "damped": 0.34616835813275587,
+          "dual": 0.4587403702202158,
+          "mixture": 0.4676543187863915,
+          "sine": 0.5438641573661199,
+          "step": 0.49894239051946043,
+          "switch": 0.6287338112177705,
+          "triangle": 0.5146718123745397
+        },
+        "rmse": 0.6483152766620415,
+        "routes": {
+          "0,1,2,3": 547,
+          "0,1,2,3,4": 42,
+          "0,1,2,3,4,5": 6,
+          "0,1,2,3,5": 5
+        },
+        "seconds": 1.0519591380000008,
+        "work": {
+          "accepted": 59,
+          "attempted": 84,
+          "fit_calls": 4968,
+          "grid_fits": 7808,
+          "leaves": 2484,
+          "rejected": 25
+        }
+      },
+      "r6c_flat": {
+        "coverage90": 0.9216666666666666,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "familiar": 0.3399650275966942,
+          "novel": 0.3803415423574616,
+          "previous_difficult": 0.5881797797302825
+        },
+        "halfwidth": 1.0532076066126552,
+        "mae": 0.4305800591410776,
+        "n": 600,
+        "per_type": {
+          "am": 0.29972958576501746,
+          "aperiodic": 0.4318471201325202,
+          "chirp": 0.741872140318883,
+          "damped": 0.27148310180772645,
+          "dual": 0.4719418526256297,
+          "mixture": 0.31495843985179495,
+          "sine": 0.4056329613012595,
+          "step": 0.4782116292314727,
+          "switch": 0.5908200787394441,
+          "triangle": 0.2993036816370283
+        },
+        "rmse": 0.5751754225623029,
+        "routes": {
+          "0,1,2,3": 600
+        },
+        "seconds": 4.39790778599999,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 45600,
+          "leaves": 2400
+        }
+      },
+      "r6d_return": {
+        "coverage90": 0.8816666666666667,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "familiar": 0.31969167307390856,
+          "novel": 0.4488679025006162,
+          "previous_difficult": 0.7159677264393208
+        },
+        "halfwidth": 1.0703550575358332,
+        "mae": 0.4902449808542153,
+        "n": 600,
+        "per_type": {
+          "am": 0.3107110348466592,
+          "aperiodic": 0.7587685586963974,
+          "chirp": 0.776011503568361,
+          "damped": 0.2671617050388059,
+          "dual": 0.4868298664960949,
+          "mixture": 0.2674625354122789,
+          "sine": 0.4280437304453989,
+          "step": 0.7307690036209048,
+          "switch": 0.6131231170532041,
+          "triangle": 0.26356875336404795
+        },
+        "rmse": 0.6815029163441882,
+        "routes": {
+          "0,2": 3,
+          "0,3": 18,
+          "1,3": 489,
+          "3,1": 90
+        },
+        "seconds": 3.8697533210000046,
+        "work": {
+          "fit_calls": 2400,
+          "grid_fits": 42363,
+          "leaves": 1200
+        }
+      },
+      "standard_cascade": {
+        "coverage90": 0.9233333333333333,
+        "depth": {
+          "0": 545,
+          "1": 11,
+          "2": 44
+        },
+        "groups": {
+          "familiar": 0.5183961843264652,
+          "novel": 0.43090740005840705,
+          "previous_difficult": 0.6284669013128101
+        },
+        "halfwidth": 1.2288405943902443,
+        "mae": 0.5164218857151455,
+        "n": 600,
+        "per_type": {
+          "am": 0.39787720339119786,
+          "aperiodic": 0.49853008916491415,
+          "chirp": 0.7602306072738683,
+          "damped": 0.3719259216734415,
+          "dual": 0.45438615346191935,
+          "mixture": 0.47607534224862996,
+          "sine": 0.5567496674094006,
+          "step": 0.49944032170706953,
+          "switch": 0.626640007499648,
+          "triangle": 0.5223635433213649
+        },
+        "rmse": 0.6619373714169022,
+        "routes": {
+          "0,1,2,3": 545,
+          "0,1,2,3,4": 11,
+          "0,1,2,3,4,5": 44
+        },
+        "seconds": 1.0245617999999865,
+        "work": {
+          "accepted": 99,
+          "attempted": 99,
+          "fit_calls": 4998,
+          "grid_fits": 8348,
+          "leaves": 2499,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "replay": {
+    "paired": {
+      "osiris_flat": {
+        "delta_mae_axle_minus_asof": -0.006319691519657036,
+        "families": 100,
+        "percentile95": [
+          -0.012500612727018438,
+          0.00020427336000772728
+        ]
+      },
+      "r6c_flat": {
+        "delta_mae_axle_minus_asof": 0.09307335823020776,
+        "families": 100,
+        "percentile95": [
+          0.05485853207504901,
+          0.1326007338290538
+        ]
+      },
+      "r6d_return": {
+        "delta_mae_axle_minus_asof": 0.05985550658710384,
+        "families": 100,
+        "percentile95": [
+          -0.003602341631353838,
+          0.12315067817652303
+        ]
+      },
+      "standard_cascade": {
+        "delta_mae_axle_minus_asof": -0.0030776729326545574,
+        "families": 100,
+        "percentile95": [
+          -0.015719584127283567,
+          0.009542140670180096
+        ]
+      }
+    },
+    "scores": {
+      "cheap": {
+        "coverage90": 0.8533333333333334,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "familiar": 0.6062974409867993,
+          "previous_difficult": 0.6464107106908632
+        },
+        "halfwidth": 1.2130881677358827,
+        "mae": 0.6303654028092376,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.4565629807426923,
+          "chirp": 0.7731023084681193,
+          "mixture": 0.43708528021987525,
+          "sine": 0.8480255788222052,
+          "switch": 0.709566842861778,
+          "triangle": 0.5151869917771323
+        },
+        "rmse": 0.7965446357863497,
+        "routes": {
+          "0,1,2,3": 600
+        },
+        "seconds": 0.6637443799999971,
+        "work": {
+          "accepted": 0,
+          "attempted": 0,
+          "fit_calls": 4800,
+          "grid_fits": 4796,
+          "leaves": 2400,
+          "rejected": 0
+        }
+      },
+      "full_six": {
+        "coverage90": 0.8466666666666667,
+        "depth": {
+          "2": 600
+        },
+        "groups": {
+          "familiar": 0.46052150652551727,
+          "previous_difficult": 0.6345089686122306
+        },
+        "halfwidth": 1.0692976467247197,
+        "mae": 0.5649139837775453,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.4799868545140381,
+          "chirp": 0.7609130515238816,
+          "mixture": 0.33086481848234667,
+          "sine": 0.6158956316836633,
+          "switch": 0.6626269997987724,
+          "triangle": 0.422852213629146
+        },
+        "rmse": 0.7099954840534776,
+        "routes": {
+          "0,1,2,3,4,5": 600
+        },
+        "seconds": 4.317143404999996,
+        "work": {
+          "accepted": 1200,
+          "attempted": 1200,
+          "fit_calls": 7200,
+          "grid_fits": 47960,
+          "leaves": 3600,
+          "rejected": 0
+        }
+      },
+      "learned_no_return": {
+        "coverage90": 0.865,
+        "depth": {
+          "0": 191,
+          "1": 190,
+          "2": 219
+        },
+        "groups": {
+          "familiar": 0.48325002320202837,
+          "previous_difficult": 0.6291410712261235
+        },
+        "halfwidth": 1.1202460121882272,
+        "mae": 0.5707846520164854,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.4537657609534412,
+          "chirp": 0.7546311649155122,
+          "mixture": 0.35114071697329435,
+          "sine": 0.6473260853390133,
+          "switch": 0.6790262878094171,
+          "triangle": 0.43866203174477875
+        },
+        "rmse": 0.7152882917479823,
+        "routes": {
+          "0,1,2,3": 191,
+          "0,1,2,3,4": 188,
+          "0,1,2,3,4,5": 219,
+          "0,1,2,3,5": 2
+        },
+        "seconds": 2.794405549000004,
+        "work": {
+          "accepted": 628,
+          "attempted": 628,
+          "fit_calls": 6056,
+          "grid_fits": 27404,
+          "leaves": 3028,
+          "rejected": 0
+        }
+      },
+      "osiris_flat": {
+        "coverage90": 0.8416666666666667,
+        "depth": {
+          "0": 507,
+          "1": 80,
+          "2": 13
+        },
+        "groups": {
+          "familiar": 0.5873236192604676,
+          "previous_difficult": 0.6516966711096617
+        },
+        "halfwidth": 1.1756623734435976,
+        "mae": 0.6259474503699841,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.4564494179404645,
+          "chirp": 0.7630085835953643,
+          "mixture": 0.43059519652521855,
+          "sine": 0.814639639381777,
+          "switch": 0.7356320117931564,
+          "triangle": 0.49925017417276807
+        },
+        "rmse": 0.787850475541768,
+        "routes": {
+          "0,1,2,3": 537,
+          "0,1,2,3,4": 53,
+          "0,1,2,3,4,5": 5,
+          "0,1,2,3,5": 5
+        },
+        "seconds": 1.0963284670000064,
+        "work": {
+          "accepted": 68,
+          "attempted": 106,
+          "fit_calls": 5012,
+          "grid_fits": 8612,
+          "leaves": 2506,
+          "rejected": 38
+        }
+      },
+      "osiris_return": {
+        "coverage90": 0.8416666666666667,
+        "depth": {
+          "0": 507,
+          "1": 80,
+          "2": 13
+        },
+        "groups": {
+          "familiar": 0.5792534359812891,
+          "previous_difficult": 0.6465439740963523
+        },
+        "halfwidth": 1.1726048360736383,
+        "mae": 0.6196277588503271,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.45128792422002606,
+          "chirp": 0.77382852480602,
+          "mixture": 0.41725491811801396,
+          "sine": 0.7987962649821406,
+          "switch": 0.7145154732630109,
+          "triangle": 0.5048212149205702
+        },
+        "rmse": 0.7842726795267595,
+        "routes": {
+          "0,1,2,3": 537,
+          "0,1,2,3,4": 53,
+          "0,1,2,3,4,5": 5,
+          "0,1,2,3,5": 5
+        },
+        "seconds": 1.1417772079999935,
+        "work": {
+          "accepted": 68,
+          "attempted": 106,
+          "fit_calls": 5012,
+          "grid_fits": 8612,
+          "leaves": 2506,
+          "rejected": 38
+        }
+      },
+      "r6c_flat": {
+        "coverage90": 0.865,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "familiar": 0.39736692734732854,
+          "previous_difficult": 0.6126793828019798
+        },
+        "halfwidth": 1.0532076066126552,
+        "mae": 0.5265544006201193,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.4170001380468642,
+          "chirp": 0.7542562116587579,
+          "mixture": 0.31839764186277947,
+          "sine": 0.4819136513508248,
+          "switch": 0.6667817987003172,
+          "triangle": 0.3852858946742662
+        },
+        "rmse": 0.681886425301311,
+        "routes": {
+          "0,1,2,3": 600
+        },
+        "seconds": 4.432547847999999,
+        "work": {
+          "fit_calls": 4800,
+          "grid_fits": 45600,
+          "leaves": 2400
+        }
+      },
+      "r6d_return": {
+        "coverage90": 0.83,
+        "depth": {
+          "0": 600
+        },
+        "groups": {
+          "familiar": 0.3381936487082257,
+          "previous_difficult": 0.7074913212998882
+        },
+        "halfwidth": 1.0703550575358332,
+        "mae": 0.5597722522632232,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.6207075389387673,
+          "chirp": 0.8530122336776806,
+          "mixture": 0.2656396533642858,
+          "sine": 0.3837726245952569,
+          "switch": 0.6487541912832165,
+          "triangle": 0.3616625930969013
+        },
+        "rmse": 0.7579210551718737,
+        "routes": {
+          "0,2": 2,
+          "0,3": 11,
+          "1,3": 512,
+          "3,0": 1,
+          "3,1": 74
+        },
+        "seconds": 3.9171995429999953,
+        "work": {
+          "fit_calls": 2400,
+          "grid_fits": 42656,
+          "leaves": 1200
+        }
+      },
+      "standard_cascade": {
+        "coverage90": 0.865,
+        "depth": {
+          "0": 526,
+          "1": 30,
+          "2": 44
+        },
+        "groups": {
+          "familiar": 0.5757120161636587,
+          "previous_difficult": 0.6540343755291969
+        },
+        "halfwidth": 1.2288405943902443,
+        "mae": 0.6227054317829815,
+        "n": 600,
+        "per_type": {
+          "aperiodic": 0.46391981336582544,
+          "chirp": 0.7774123227069032,
+          "mixture": 0.43207058962991424,
+          "sine": 0.7654607560611998,
+          "switch": 0.7207709905148618,
+          "triangle": 0.5150086458846668
+        },
+        "rmse": 0.784333955223037,
+        "routes": {
+          "0,1,2,3": 526,
+          "0,1,2,3,4": 30,
+          "0,1,2,3,4,5": 44
+        },
+        "seconds": 1.0911658899999992,
+        "work": {
+          "accepted": 118,
+          "attempted": 118,
+          "fit_calls": 5036,
+          "grid_fits": 9044,
+          "leaves": 2518,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "derived": {
+    "replay": {
+      "mae_vs_r6c_pct": 17.675924485788364,
+      "mae_vs_r6d_pct": 10.692832012501729,
+      "grid_vs_r6c_pct": -81.1140350877193,
+      "speedup_vs_r6c": 3.882147775365318,
+      "mae_vs_standard_pct": -0.4942421850797518,
+      "grid_vs_standard_pct": -4.7766475011057015,
+      "mae_no_return_vs_r6c_pct": 8.39993955881415,
+      "grid_no_return_vs_r6c_pct": -39.90350877192983,
+      "no_return_speedup_vs_r6c": 1.5862221035118595,
+      "novel_vs_r6c_pct": null,
+      "novel_vs_r6d_pct": null,
+      "attempted": 106,
+      "rejected": 38,
+      "accepted": 68,
+      "depth": {
+        "0": 507,
+        "1": 80,
+        "2": 13
+      }
+    },
+    "fresh": {
+      "mae_vs_r6c_pct": 17.402659790367213,
+      "mae_vs_r6d_pct": 3.114251384632949,
+      "grid_vs_r6c_pct": -82.87719298245614,
+      "speedup_vs_r6c": 4.180683096076672,
+      "mae_vs_standard_pct": -2.112506084337751,
+      "grid_vs_standard_pct": -6.468615237182562,
+      "mae_no_return_vs_r6c_pct": 9.602237696102689,
+      "grid_no_return_vs_r6c_pct": -43.95614035087719,
+      "no_return_speedup_vs_r6c": 1.6662326462682784,
+      "novel_vs_r6c_pct": 12.007210231692422,
+      "novel_vs_r6d_pct": -5.092355997497799,
+      "attempted": 84,
+      "rejected": 25,
+      "accepted": 59,
+      "depth": {
+        "0": 530,
+        "1": 56,
+        "2": 14
+      }
+    }
+  },
+  "interpretation": "11 engineering checks pass, 2 of 4 frozen scientific gates pass. Actual cheap-first escalation works and reduces grid fits; 530/600 fresh cases no adaptive escalation; 56 one and 14 two; 25 of 84 attempted branches rejected. R6E beats conventional cascade on fresh paired MAE (CI excludes zero), but not on replay (CI includes zero); same-route pyramid versus flat CI includes zero in both. Accuracy versus R6C flat worse on both banks, novel group gate fails. Learned-no-return is more accurate but uses more work and different selected policy; cannot attribute difference solely to return gate. Coverage empirical and interval wider than R6C on both banks. No causal or physical reversal, full canonical 5D, external independence or production update. All selected metrics inference only single runner.",
+  "next_proposal": {
+    "id": "R6F_PARETO_SPEAR",
+    "status": "PROPOSED_NOT_RUN",
+    "design": "Pre-register fixed cost budgets and matched return/no-return policies. Estimate full risk-cost frontier and separate escalation failure from erroneous rejection. Train utility for conditional gain and calibrate abstention; no use of disclosed holdouts to select final policies; test fresh independent families and preserve prior baselines."
+  }
+}

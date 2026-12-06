@@ -1,0 +1,26 @@
+{
+  "id": "TACHYON_R6I_AIFC_MAXIMUM_CHALLENGE",
+  "date": "2026-11-30",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parents": {
+    "r6h": "ee3b38d26ab900ebd83e6eecb59095c6e7b6128c",
+    "receipt": "4df6faa7cfcc884dc384b658b611fd4281e9c92f",
+    "aifc": "e349642eba1c5d2b39b841d85ce4be0e2836761e",
+    "frontier": "88a70f80ad37976b70b7116d6c2af3b0f5c2ceea"
+  },
+  "lanes": {
+    "oracle": {
+      "replay": "R6H fresh 600",
+      "fresh": "100 new families, 600 cases, 16 known generator types; preregistered stress: longer horizons via target shift prohibited because gold would change; instead censor late receipts, remove observations, perturb nominal period, retain original gold",
+      "factorial": "2x2x2x2 full-flat: original four vs six experts, hold 4 vs 9, legacy vs historical receipt cutoff, all hold vs first third weights. Cache leaves per history cell. R6H frozen dynamic80; exact finite retrospective subset oracle under 8/44/80 caps, never selects live output; report regret and shadow cost."
+    },
+    "aifc": {
+      "trials": 128,
+      "bits": 256,
+      "candidates_per_trial": 1,
+      "method": "Each candidate is 256 sign bits from R6H dynamic80 predictions on distinct synthetic histories. Fixed training and policy from R6H, no model updates during trials. Positive control sign accuracy against structured synthetic targets only. 128 local CREATED slots before generation, one candidate per slot. Freeze manifest and upload immutable artifact in candidate job; separate dependent job verifies artifact SHA-256 before generating 128 OS CSPRNG 32-byte targets, one per slot, no retries within run. Target bytes identity; bit agreement diagnostic, exact bytes primary. All targets and all candidates retained. Actual AIFC frontier rational/cap and unresolved provenance tests; run native AIFC conformance suite at pinned source. No external quorum, no certified entropy, no independently certified pretrial slot or freshness, no full AIFC evidence bundle; grade NOT_ADMITTED irrespective of hits. Hypothetical iid uniform null only, exact cap 1/2^256 per slot; report observed matches, conditional scale, no physical interpretation. Job reruns separate opportunities, not selective omission; no claim of global ledger completeness."
+    }
+  },
+  "gates": "Engineering tests and exact R6H replay; report all results. R6I is diagnostic, no promotion, no main or production changes. AIFC source read-only.",
+  "limits": "128 fixed 256-bit targets is chosen bounded stress size, not an absolute maximal possible test. OS random source separate runner but common GitHub controller; strong causal/entropy admission impossible without external witness and independently certified source."
+}

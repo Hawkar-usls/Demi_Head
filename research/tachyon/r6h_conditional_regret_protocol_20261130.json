@@ -1,0 +1,32 @@
+{
+  "id": "TACHYON_R6H_JUXTAPOSE_CONDITIONAL_REGRET",
+  "date": "2026-11-30",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parents": {
+    "r6g": "5a9a13701dbee32874001111b8b2dfb58db47724",
+    "receipt": "e2845a5e26b9ca231a33f3ccf8b8281ab16b328e"
+  },
+  "data": {
+    "train": "140 families, 840 cases; all 14 previously developed mechanisms, ids 5000..5139",
+    "validation": "56 families, 336 cases, ids 5200..5255",
+    "calibration": "56 families, 336 cases, ids 5300..5355",
+    "replay": "R6G disclosed fresh 600",
+    "fresh": "100 new families, 600 cases, 60 existing and 40 novel (frequency wobble, asymmetric relaxation), ids 5500..5599; same author, not independent"
+  },
+  "design": {
+    "pairwise": "Predict signed absolute loss difference between single global and single local branches directly; richer cheap features (history sampling, phase and trend disagreement, separate historical errors). Ridge with fixed nonlinear expansion; train only on development gold.",
+    "dynamic": "Initial uncertainty quantiles define HOT/WARM/COLD experimental states. After first expensive branch, recompute historical residual/disagreement, predict conditional gain of remaining branch and escalate if justified; mode may transition based on increased uncertainty or historical contradiction. COLD can demand second branch; cap44 blocks it and marks resource limitation. Cap80 permits actual dynamic escalation; cap8 cheap-only diagnostic.",
+    "selection": "Fixed grid of gain-cost thresholds and mode transition rule, select on validation MAE + .0005 grid fits/case. Primary cap80 flat no gate, because dynamic second step requires capacity; cap44 supplementary. No test-driven selection.",
+    "controls": "R6C exact full, frozen R6G cap44, same-depth fixed global-first/local-first and deterministic randomized route, pairwise static order with same depth; all use same R6E expert family. Compare flat, historical hard gate, optional pyramid blend whose alpha separately selected on validation; same live route and cost. Shadow evaluation after outputs frozen: wrong singleton, missed available vs budget blocked, conditional regret; separately charge audit.",
+    "calibration": "Family-disjoint calibration interval and uncertainty threshold; report empirical 90% coverage and selective risk; uncertainty not proof."
+  },
+  "gates": {
+    "noninferiority": "upper 95% family bootstrap endpoint <= .02 absolute MAE vs R6C on fresh primary cap80",
+    "cost": "<=80% R6C grid fits",
+    "novel": "new mechanism MAE <= R6C + .02",
+    "coverage": ">=.85",
+    "routing": "report paired comparisons with matched depth; superiority not assumed",
+    "production": "HOLD regardless"
+  },
+  "limits": "No independent data, no full 5D, no proof of future; no production weights or main changes."
+}

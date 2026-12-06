@@ -1,0 +1,44 @@
+name: TACHYON R6B temporal generalization
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6b_temporal_generalization.py'
+      - '.github/workflows/tachyon-r6b-temporal-generalization.yml'
+      - 'research/tachyon/r6b_temporal_generalization_protocol_20261129.json'
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen parents
+        run: |
+          test "$(git hash-object tools/tachyon_r6_axle_chronos_train.py)" = cbd687950f61b0e633ce5801f615fc11b8d9ae59
+          test "$(git hash-object tools/tachyon_r5f_causal_memory_audit.py)" = ea3ebbbd14594291adcde4f403a7e040d65f76a3
+      - name: Paired training and exam
+        run: |
+          mkdir -p out/tachyon
+          python -m tools.tachyon_r6b_temporal_generalization > out/tachyon/r6b.json
+          python - <<'PY'
+          import json
+          r=json.load(open('out/tachyon/r6b.json'))
+          assert r['train']==960 and r['validation']==320 and r['test']==640
+          assert all(r['checks'].values()) and r['no_production_changes']
+          for key in ('scores','training','paired_ci','reverse','checks'):
+              print('R6B_'+key.upper()+'='+json.dumps(r[key],sort_keys=True))
+          print('R6B_EXAM_COMPLETE__PRODUCTION_HOLD')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tachyon-r6b-temporal-generalization
+          path: out/tachyon/r6b.json
+          if-no-files-found: error
+          retention-days: 60

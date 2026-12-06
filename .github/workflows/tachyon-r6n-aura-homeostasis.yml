@@ -1,0 +1,71 @@
+name: TACHYON R6N AURA R6A architectural homeostasis
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6n_aura_homeostasis.py'
+      - '.github/workflows/tachyon-r6n-aura-homeostasis.yml'
+      - 'research/tachyon/r6n_aura_homeostasis_protocol_20261130.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  structured-homeostasis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/aura-oracle-tg
+          ref: 78ca660aea543f32110381aa167f740ecc87b5f1
+          path: aura
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify immutable sources and scientific hold
+        run: |
+          test "$(git -C aura rev-parse HEAD)" = 78ca660aea543f32110381aa167f740ecc87b5f1
+          test "$(git -C aura hash-object tools/aura_architectural_homeostasis_r6a.py)" = 7f81abee1ec6c4d837e7018c29e53482e18cebf2
+          test "$(git hash-object tools/tachyon_r6m_aura_staged.py)" = 7b3b302146e29f4025e5a1f8adb412a3053fc86b
+          test "$(git hash-object research/tachyon/r6m_aura_staged_result_20261130.json)" = 0685efd5194c6bbbd0292140c4fdf8db5296fa78
+          test "$(git hash-object research/tachyon/aura_snap_federation_policy_20261130.json)" = b7086d8ce339084cd4b4c13c997cac3fba24239b
+      - uses: actions/download-artifact@v4
+        with:
+          name: tachyon-r6k-aura-r4
+          run-id: 46325767145
+          github-token: ${{ github.token }}
+          path: parent-r6k
+      - uses: actions/download-artifact@v4
+        with:
+          name: tachyon-r6l-aura-r5
+          run-id: 46326596240
+          github-token: ${{ github.token }}
+          path: parent-r6l
+      - uses: actions/download-artifact@v4
+        with:
+          name: tachyon-r6m-structured
+          run-id: 46370556095
+          github-token: ${{ github.token }}
+          path: parent-r6m
+      - name: Verify all three frozen models
+        run: |
+          echo 'e9a60ee0dfd028fb929cc745df2570311b9e6fd8c452313c0b16ce0243e06fe1  parent-r6k/model.json' | sha256sum -c -
+          echo '3feccef7acc818aeaa8ed17d73d3b322b360ee6c53caf508b85e7bd3c0760642  parent-r6l/model.json' | sha256sum -c -
+          echo '04d2042893eb146aeed6cd0427b08d0a12b59623a5beb2b6c6d923ca6b63a4ae  parent-r6m/model.json' | sha256sum -c -
+      - run: python -m pip install --disable-pip-version-check numpy==2.2.6
+      - name: Learn switch utility and evaluate structured signals
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -m tools.tachyon_r6n_aura_homeostasis
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tachyon-r6n-aura-homeostasis
+          path: out/tachyon/r6n/
+          if-no-files-found: warn
+          retention-days: 90

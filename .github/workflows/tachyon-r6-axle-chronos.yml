@@ -1,0 +1,55 @@
+name: TACHYON R6 AXLE CHRONOS paired training
+on:
+  push:
+    branches:
+      - research/tachyon-r6-axle-chronos-20261129
+    paths:
+      - 'tools/tachyon_r6_axle_chronos_train.py'
+      - '.github/workflows/tachyon-r6-axle-chronos.yml'
+      - 'research/tachyon/r6_axle_chronos_protocol_20261129.json'
+permissions:
+  contents: read
+jobs:
+  paired-training:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source pins
+        run: |
+          test "$(git hash-object tools/tachyon_r5c_observation_native_train.py)" = f535f2337facedcb327d8766658399f8af9a2ec0
+          test "$(git hash-object tools/tachyon_r5b_witness_audit.py)" = 5f462b79177ca5fcb86f4e8c14266e0ead3078a8
+      - name: Prior regression controls
+        run: |
+          python -m unittest discover -s tests -p 'test_keto_reference.py' -v
+          python -m unittest discover -s tests -p 'test_tachyon_r5b_witness_audit.py' -v
+          python -m unittest discover -s tests -p 'test_tachyon_r5c_observation_native_train.py' -v
+      - name: Train and compare
+        run: |
+          mkdir -p out/tachyon
+          python -m tools.tachyon_r6_axle_chronos_train > out/tachyon/r6_axle_chronos.json
+          python - <<'PY'
+          import json
+          r=json.load(open('out/tachyon/r6_axle_chronos.json'))
+          assert r['train']==3200 and r['validation']==800 and r['test']==1280
+          assert r['source_family_disjoint'] and not r['production_weights_changed']
+          for name,m in r['scores'].items():
+              print('R6_ARM='+name+' '+json.dumps(m,sort_keys=True))
+          for name,m in r['complete_snapshot_scores'].items():
+              print('R6_COMPLETE='+name+' '+json.dumps(m,sort_keys=True))
+          print('R6_PAIRED='+json.dumps(r['paired'],sort_keys=True))
+          print('R6_ORIGINAL='+json.dumps(r['original_r5c_retrained'],sort_keys=True))
+          print('R6_THRESHOLDS='+json.dumps(r['thresholds'],sort_keys=True))
+          print('R6_TRAINING_FINISHED__PRODUCTION_HOLD')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tachyon-r6-axle-chronos
+          path: out/tachyon/r6_axle_chronos.json
+          if-no-files-found: error
+          retention-days: 60
