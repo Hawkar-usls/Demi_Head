@@ -1,0 +1,17 @@
+name: ANARCHY read-only exam
+on:
+  push:
+    branches: [anarchy-r11-readonly]
+  pull_request:
+    paths:
+      - tools/anarchy_inspection.py
+      - .github/workflows/anarchy-inspection.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/anarchy_inspection.py --self-test
