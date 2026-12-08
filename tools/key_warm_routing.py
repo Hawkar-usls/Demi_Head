@@ -4,9 +4,9 @@ from pathlib import Path
 
 OWNER="Hawkar-usls"
 SOURCE=OWNER+"/Janus-Demiurge"
-RUN=48190788524
-SHA="53a8095443a2a89e72958e1a42cf213aa012d1b6"
-PROFILE="key-r1-cpu-py311-torch251-transformers4483-peft0132-qwen05"
+RUN=48191293085
+SHA="fbd18035cd52913eb4a446dd7aed167e1c6a410e"
+PROFILE="key-r1b-cpu-py311-torch251-transformers4483-peft0132-accelerate121-qwen05"
 BRANCH="research/key-warm-start-r1"
 ART="key-warm-start-r1-receipt"
 HEX=re.compile(r"[0-9a-f]{64}")
