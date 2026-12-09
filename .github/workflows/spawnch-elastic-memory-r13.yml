@@ -5,7 +5,7 @@ on:
     paths:
       - 'tools/spawnch_elastic_memory_r13.py'
       - 'tools/spawnch_memory_model_r13.py'
-      - 'tests/test_spawnch_elastic_memory_r13.py'
+      - 'tests/test_spawnch_memory_r13.py'
       - '.github/workflows/spawnch-elastic-memory-r13.yml'
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
             /tools/spawnch_memory_model_r13.py
             /tools/spawnch_poroelastic_r11.py
             /tools/nexus_habitat.py
-            /tests/test_spawnch_elastic_memory_r13.py
+            /tests/test_spawnch_memory_r13.py
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
@@ -51,7 +51,7 @@ jobs:
         run: |
           set -eu
           test "$(git -C _demiurge rev-parse HEAD)" = 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
-          PYTHONPATH=tools python tests/test_spawnch_elastic_memory_r13.py -v
+          PYTHONPATH=tools python tests/test_spawnch_memory_r13.py -v
           gh api repos/Hawkar-usls/Demi_Head/actions/runs/48283013398 --jq '.conclusion' | grep -x success
           gh run download 48283013398 --repo Hawkar-usls/Demi_Head --name spawnch-elastic-r12 --dir "$RUNNER_TEMP/spawnch-parent"
       - name: Measure three matched inherited pulses offline
