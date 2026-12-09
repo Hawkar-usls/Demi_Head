@@ -1,0 +1,30 @@
+name: DEMI HEAD KEY R2 distributed evidence
+on:
+  push:
+    branches: [research/key-demihead-distributed-r2]
+    paths:
+      - 'tools/key_distributed_r2.py'
+      - '.github/workflows/key-demihead-distributed-r2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test and collect live pinned KEY receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/key_distributed_r2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: key-demihead-distributed-r2-receipt
+          path: key-distributed-report.json
+          retention-days: 7
+          if-no-files-found: warn
