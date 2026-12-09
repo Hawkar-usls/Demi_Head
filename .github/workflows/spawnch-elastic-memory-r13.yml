@@ -1,7 +1,7 @@
 name: SPAWNCH R1.3 elastic memory
 on:
   pull_request:
-    branches: [main]
+    branches: [research/spawnch-elastic-r12]
     paths:
       - 'tools/spawnch_elastic_memory_r13.py'
       - 'tools/spawnch_memory_model_r13.py'
