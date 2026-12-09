@@ -1,0 +1,64 @@
+name: SPAWNCH R1.1 poroelastic pulse
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/spawnch_poroelastic_r11.py'
+      - 'tests/test_spawnch_poroelastic_r11.py'
+      - '.github/workflows/spawnch-pulse-r11.yml'
+  schedule:
+    - cron: '31 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: spawnch-pulse-r11-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  pulse:
+    if: github.repository == 'Hawkar-usls/Demi_Head' && (github.event_name == 'schedule' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/spawnch-r1'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /tools/spawnch_poroelastic_r11.py
+            /tools/nexus_habitat.py
+            /tests/test_spawnch_poroelastic_r11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          path: _demiurge
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /janus_genesis/agent.py
+            /janus_genesis/inventory.py
+            /research/ancestral/native_agent_continuity_r11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify phase transition and relaxation contract
+        run: |
+          test "$(git -C _demiurge rev-parse HEAD)" = 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          PYTHONPATH=tools python tests/test_spawnch_poroelastic_r11.py -v
+      - name: Run two real expansion and contraction cycles
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/spawnch-pulse"
+          PY="$(command -v python)"
+          sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP" \
+            GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" PYTHONUNBUFFERED=1 \
+            timeout 90s "$PY" tools/spawnch_poroelastic_r11.py --source _demiurge --out "$RUNNER_TEMP/spawnch-pulse"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spawnch-pulse-r11
+          path: ${{ runner.temp }}/spawnch-pulse/
+          retention-days: 7
+          if-no-files-found: warn
