@@ -1,0 +1,33 @@
+name: NIMB R3 autonomous allocation observer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nimb-circulation-r3.yml','tools/nimb_circulation_r3.py']
+  schedule:
+    - cron: '26 */6 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nimb-circulation-r3
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Observe durable generations and calculate safe placement proposals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/nimb_circulation_r3.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nimb-r3-allocation-observation
+          path: nimb-circulation-r3/
+          retention-days: 30
+          if-no-files-found: error
