@@ -1,0 +1,70 @@
+name: SPAWNCH R1.5 RUBICON adaptive evolution
+on:
+  pull_request:
+    branches: [research/spawnch-adaptive-endurance-r14]
+    paths:
+      - 'tools/spawnch_rubicon_adaptation_r15.py'
+      - 'tools/rubicon_spawnch_r15.cjs'
+      - 'tests/test_spawnch_rubicon_r15.py'
+      - '.github/workflows/spawnch-rubicon-adaptation-r15.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: spawnch-rubicon-adaptation-r15
+  cancel-in-progress: false
+jobs:
+  elastic:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/spawnch-rubicon-adaptation-r15'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /tools/spawnch_rubicon_adaptation_r15.py
+            /tools/rubicon_spawnch_r15.cjs
+            /tools/rubicon_builder_r1.cjs
+            /tools/spawnch_poroelastic_r11.py
+            /tools/nexus_habitat.py
+            /tests/test_spawnch_rubicon_r15.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          path: _demiurge
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /janus_genesis/agent.py
+            /janus_genesis/inventory.py
+            /research/ancestral/native_agent_continuity_r11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify contracts and inherited R1.4 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git -C _demiurge rev-parse HEAD)" = 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          PYTHONPATH=tools python tests/test_spawnch_rubicon_r15.py -v
+          gh api repos/Hawkar-usls/Demi_Head/actions/runs/48285332975 --jq '.conclusion' | grep -x success
+          gh run download 48285332975 --repo Hawkar-usls/Demi_Head --name spawnch-adaptive-endurance-r14 --dir "$RUNNER_TEMP/spawnch-parent"
+      - name: Execute two bounded RUBICON feedback cycles offline
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/spawnch-elastic"
+          PY="$(command -v python)"
+          sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP" PYTHONUNBUFFERED=1 \
+            timeout 280s "$PY" tools/spawnch_rubicon_adaptation_r15.py --source _demiurge --parent "$RUNNER_TEMP/spawnch-parent" --out "$RUNNER_TEMP/spawnch-elastic"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spawnch-rubicon-adaptation-r15
+          path: ${{ runner.temp }}/spawnch-elastic/
+          retention-days: 7
+          if-no-files-found: error
