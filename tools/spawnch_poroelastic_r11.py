@@ -52,6 +52,8 @@ def task_for(i,step):
             v,_=cl[0];cl[0]=(v,not witness[v-1])
         t.clauses.append(cl)
     return t
+def current_rss():
+    return int(next(l.split()[1] for l in pathlib.Path("/proc/self/status").read_text().splitlines() if l.startswith("VmRSS:")))
 def run(source,out):
     sys.path.insert(0,str(source/"research/ancestral"))
     from native_agent_continuity_r11 import JanusAgent,capture,wake,canonical
@@ -69,7 +71,7 @@ def run(source,out):
             parked[i]=(path,sha(raw));drains+=1;drain_step+=1
         for i in range(n):
             if i in active:continue
-            require(time.monotonic()-start<WALL and resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<RSS,"resource guard before expansion")
+            require(time.monotonic()-start<WALL and current_rss()<RSS,"resource guard before expansion")
             if i in parked:
                 path,h=parked.pop(i);raw=path.read_bytes();require(sha(raw)==h,"checkpoint integrity")
                 d=json.loads(raw)
@@ -89,13 +91,13 @@ def run(source,out):
         require(len(active)+len(parked)==len(identities),"population conservation")
         valid=false=0;work=time.monotonic()
         for i,a in active.items():
-            require(time.monotonic()-start<WALL and resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<RSS,"resource guard during stress")
+            require(time.monotonic()-start<WALL and current_rss()<RSS,"resource guard during stress")
             task=task_for(i,step);ok,ans,_=a.solve_np_task(task,timeout=.004)
             good=bool(ans) and len(ans)==6 and all(any(ans[v-1]!=neg for v,neg in cl) for cl in task.clauses)
             a.train_reward(float(good));valid+=int(good);false+=int(bool(ok) and not good)
         elapsed=time.monotonic()-work
         require(false==0 and valid>=math.ceil(.99*n),"quality guard")
-        rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        rss=current_rss()
         r=relaxation(n,TIERS[-1],rss,elapsed,n,pressure)
         require(time.monotonic()-start+r["cooldown_seconds"]<WALL,"cooldown exceeds budget")
         t=time.monotonic();time.sleep(r["cooldown_seconds"]);actual=time.monotonic()-t
@@ -103,7 +105,7 @@ def run(source,out):
         row={"cycle":cycle,"phase":phase,"active":n,"parked":len(parked),"births":birth_step,
            "restored":wake_step,"drained":drain_step,"verified_sat":valid,"false_sat":false,
            "experience_updates":n,"solver_seconds":elapsed,"step_seconds":time.monotonic()-begin,
-           "peak_rss_kib":rss,"actual_cooldown_seconds":actual,"pressure_after":pressure,
+           "current_rss_kib":rss,"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"actual_cooldown_seconds":actual,"pressure_after":pressure,"relaxation_threshold_reached":pressure<=r["threshold"],
            "relaxation":r}
         rows.append(row);print("SPAWNCH_PULSE",json.dumps(row),flush=True)
     require(births==TIERS[-1] and restores==TIERS[-1]-TIERS[0],"second expansion must reuse residents")
