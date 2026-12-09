@@ -30,4 +30,4 @@ for p in pins["artifacts"]:
         if d.exists():req(d.read_bytes()==content,"IMMUTABLE_CONFLICT")
         else:d.write_bytes(content)
     print("NIMB_R16_CUSTODY_VERIFIED",p["repo"],p["run"])
-print("NIMB_R16_ARCHIVES=3/3; AUTHORITY=FALSE")
+print(f"NIMB_R16_ARCHIVES={len(pins['artifacts'])}/{len(pins['artifacts'])}; AUTHORITY=FALSE")

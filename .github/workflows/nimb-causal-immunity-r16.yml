@@ -45,5 +45,5 @@ jobs:
               path="research/causal_immunity/r16/"+x["repo"].split("/")[1]+"/"+str(x["run"])+"/original-node-capture.zip"
               b=subprocess.check_output(["git","show","origin/main:"+path])
               assert hashlib.sha256(b).hexdigest()==x["digest"]
-          print("NIMB_R16_DURABLE_READBACK=3/3")
+          print(f"NIMB_R16_DURABLE_READBACK={len(p['artifacts'])}/{len(p['artifacts'])}")
           PY

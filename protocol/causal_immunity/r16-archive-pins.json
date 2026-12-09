@@ -18,6 +18,72 @@
       "run": 48416261138,
       "id": 16339138250,
       "digest": "430ad8b7ceac307775720d3ba83d09dbbc278cb0f41a259d8f3180c1b9a04bfa"
+    },
+    {
+      "repo": "Hawkar-usls/janus-lapis",
+      "run": 48416811719,
+      "id": 16338584524,
+      "digest": "d555af8de9524bed812514c372e338f0057f80733d4d9e4438807dfff6b7e3ce"
+    },
+    {
+      "repo": "Hawkar-usls/Janus",
+      "run": 48416961142,
+      "id": 16341621052,
+      "digest": "9b742961486980b066ab1ee1e99dc17a277d4de91d3e060b06d25c1386380566"
+    },
+    {
+      "repo": "Hawkar-usls/Janus-Fundamentum",
+      "run": 48416977310,
+      "id": 16341576140,
+      "digest": "7d6acf76173111e4b7b5b9ae52a9453c41cfcd545daf251dd195845d361c1b57"
+    },
+    {
+      "repo": "Hawkar-usls/-Terminal-for-Janus",
+      "run": 48416989031,
+      "id": 16339123792,
+      "digest": "feb33f77fa02d21c8cc3d619a0321393b336114b97b1ab83eeb7b13a38bb53b3"
+    },
+    {
+      "repo": "Hawkar-usls/iNaiHR",
+      "run": 48417001825,
+      "id": 16341616054,
+      "digest": "29dba26a3f4b9ffe2becc8e832e48c0c2a5c518da606beb94f41bd5085419ca5"
+    },
+    {
+      "repo": "Hawkar-usls/janus-io-public",
+      "run": 48417019502,
+      "id": 16341705844,
+      "digest": "577d8a3e52feaa919f389c428dfdf0d4c35e80a94b1c7aa3b023c6dd3f767e2b"
+    },
+    {
+      "repo": "Hawkar-usls/janus-distributed-ai-swarm",
+      "run": 48417036039,
+      "id": 16341481321,
+      "digest": "0998a3070f4d54d8bf76159dd5fb07ebefc1c99b32b85d815167e4442effbb8c"
+    },
+    {
+      "repo": "Hawkar-usls/aura-oracle-tg",
+      "run": 48417047429,
+      "id": 16339083862,
+      "digest": "284bf06856c5958dcd996de1c7a7fa113531ef46a865baf4e259b4ae594bab18"
+    },
+    {
+      "repo": "Hawkar-usls/TOPA",
+      "run": 48417081501,
+      "id": 16338664588,
+      "digest": "01c4483311d631c99ad507988a4b8205ef95e09c2fc6720aeaa995508d21cd9d"
+    },
+    {
+      "repo": "Hawkar-usls/Janus-Cosmos",
+      "run": 48417094485,
+      "id": 16340586529,
+      "digest": "eab7302ed156131d59dd04a6cc43a86221634e9d18a050bb17ce75a620ee5427"
+    },
+    {
+      "repo": "Hawkar-usls/Janus_Genesis",
+      "run": 48417107698,
+      "id": 16340506731,
+      "digest": "fe1ec6daeb21b2ce20e7773ef2816383e194e12351c5fc1b82c9c6d1404c2e79"
     }
   ],
   "authority": false
