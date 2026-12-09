@@ -1,0 +1,49 @@
+name: NIMB R1.6 durable causal evidence custody
+on:
+  push:
+    branches: [main]
+    paths: ['tools/nimb_causal_immunity_r16.py','protocol/causal_immunity/r16-archive-pins.json','.github/workflows/nimb-causal-immunity-r16.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: nimb-r16-custody
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Download and verify pinned original node archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/nimb_causal_immunity_r16.py
+      - name: Preserve exact archive bytes in Git and recheck readback
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f research/causal_immunity/r16
+          if ! git diff --cached --quiet; then
+            git commit -m "NIMB R1.6 durable causal evidence $GITHUB_RUN_ID"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          git fetch origin main
+          python3 - <<'PY'
+          import json,hashlib,subprocess
+          p=json.load(open("protocol/causal_immunity/r16-archive-pins.json"))
+          for x in p["artifacts"]:
+              path="research/causal_immunity/r16/"+x["repo"].split("/")[1]+"/"+str(x["run"])+"/original-node-capture.zip"
+              b=subprocess.check_output(["git","show","origin/main:"+path])
+              assert hashlib.sha256(b).hexdigest()==x["digest"]
+          print("NIMB_R16_DURABLE_READBACK=3/3")
+          PY

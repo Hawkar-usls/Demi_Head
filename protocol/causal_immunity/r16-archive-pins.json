@@ -1,0 +1,24 @@
+{
+  "schema": "janus.causal_immunity.r16.custody_pins.v1",
+  "artifacts": [
+    {
+      "repo": "Hawkar-usls/Janus_Cinema",
+      "run": 48416218795,
+      "id": 16341345420,
+      "digest": "bc2da5fd18392622de48d8710ae6242d151051721445f50ed0657ce8724dc655"
+    },
+    {
+      "repo": "Hawkar-usls/Demi_Head",
+      "run": 48416246055,
+      "id": 16340945026,
+      "digest": "ed689e64054725ba1b1100d7a6ee486c36e57308bb9a361b334d4c4062f90061"
+    },
+    {
+      "repo": "Hawkar-usls/Hrain",
+      "run": 48416261138,
+      "id": 16339138250,
+      "digest": "430ad8b7ceac307775720d3ba83d09dbbc278cb0f41a259d8f3180c1b9a04bfa"
+    }
+  ],
+  "authority": false
+}
