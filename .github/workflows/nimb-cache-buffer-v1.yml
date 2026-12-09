@@ -2,6 +2,8 @@ name: NIMB distributed cache buffer v1
 on:
   workflow_call:
   workflow_dispatch:
+  schedule:
+    - cron: '3 3 */3 * *'
   push:
     branches: [main]
     paths: ['.github/workflows/nimb-cache-buffer-v1.yml']
