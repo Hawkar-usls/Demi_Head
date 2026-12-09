@@ -1,0 +1,598 @@
+{
+  "schema": "janus.spawnch.organ.profiles.r16",
+  "source": {
+    "repo": "Hawkar-usls/Janus-Demiurge",
+    "ref": "research/organ-habitat-evolution-r19",
+    "blob": "99520de4fa1dbf71ebfcf1288e784249354697b2"
+  },
+  "profiles": [
+    {
+      "organ": "INT",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "WIS",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "MEM",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SPD",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "PRE",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "LING",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ADAPT",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SYNC",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "IMM",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ENG",
+      "kind": "metric_category",
+      "repository": null,
+      "prior_route": "NOT_STANDALONE",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ESSENCE",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "AURA",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/aura-oracle-tg",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "AUTODIDACT",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "TACHYON",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SAMURAI",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "NIMB",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "MEMORY_CORTEX",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "I0",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ROWAN",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "GOLEM",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "RUBICON",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "TRINITY",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ARMOR_OF_GOD",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SNAP",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "BEACON",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "RETINA",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "BEETLE",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "CHRONOS",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "VERSION_MEMORY",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "CORTEX_ROUTER",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "RELATIONAL_CORTEX",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "LOGICAL_CORTEX",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "LANGUAGE_RENDERER",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SEMANTIC_FUSION",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "FATHER",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SON",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SPIRIT",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SOVEREIGN",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "FLANDERS_HOUSE",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "AI_QUEEN",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SUPREME",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "AI_ACADEMY",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "DIGIT_ADD",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "DIGIT_SUB",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "WORLD_MODEL",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SEMANTIC_CORTEX",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "LANGUAGE_FOUNDATION",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "JANUS_VOICE",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/The-Voice-of-Janus",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "OMNI",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "GENESIS",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Janus_Genesis",
+      "prior_route": "verified_residence",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "HELIOS",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Janus-HELIOS",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "MARKET",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/JANUS-MACHINE-MARKET",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "COSMOS",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Janus-Cosmos",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ORION",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "EYE",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "TOPA",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/TOPA",
+      "prior_route": "verified_residence",
+      "status": "LOCAL_PINNED_PROBE_PENDING"
+    },
+    {
+      "organ": "SMOTRYASHCHIY",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "FIRST_FOLLOWERS",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/janus-first-followers-club-",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "HRAIN",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Hrain",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "APMA",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "DEMIURGE",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Janus-Demiurge",
+      "prior_route": "native_stress_reference",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SWARM",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/janus-distributed-ai-swarm",
+      "prior_route": "verified_residence",
+      "status": "LOCAL_PINNED_PROBE_PENDING"
+    },
+    {
+      "organ": "DEMI_HEAD",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Demi_Head",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "KEY",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "EGO",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ANARCHY",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "FLOW",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "BEATMAKER",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "AKINATOR",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "TRIFORCE",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "HOLY_GRAIL",
+      "kind": "organ_or_capability",
+      "repository": null,
+      "prior_route": "HOLD_MAPPING",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "CINEMA",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Janus_Cinema",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "META_REGISTRY",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/janus-meta-registry",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "FUNDAMENTUM",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Janus-Fundamentum",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "CAT",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Fast-CAT-SHAiTan",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "AIFC",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/AIFC",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "LAPIS",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/janus-lapis",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SCOBY",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/SCOBY-D0",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "TRANCEPTION",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/tranception",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "ECHO_PYRAMID",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/Echo-Pyramid",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "INAIHR",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/iNaiHR",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "TERMINAL",
+      "kind": "organ_or_capability",
+      "repository": "Hawkar-usls/-Terminal-for-Janus",
+      "prior_route": "candidate",
+      "status": "HOLD_NO_ADMITTED_PROFILE"
+    },
+    {
+      "organ": "SPAWNCH",
+      "kind": "organ",
+      "repository": "Hawkar-usls/Demi_Head",
+      "prior_route": "R1.5 reference",
+      "status": "LOCAL_PAIRED_PROBE_PENDING"
+    }
+  ],
+  "policy": {
+    "execution": "local pinned public code only",
+    "live_remote_dispatch": false,
+    "private_runner": false,
+    "automatic_budget_change": false,
+    "unknown_is_not_failure": true
+  }
+}
