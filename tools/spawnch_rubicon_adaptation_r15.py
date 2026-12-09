@@ -150,7 +150,9 @@ def experiment(source,parent,out):
             parent_state(dest,d["manifest_sha256"],ids)
             require(d["templates"]==plans[mode],"executed template")
             results[mode]=d
-        b,c=results["baseline"],results["candidate"];g=gate(b,c)
+        b,c=results["baseline"],results["candidate"]
+        require(b["parent_manifest"]==c["parent_manifest"]==expected,"same parent")
+        g=gate(b,c)
         chosen="candidate" if g["accepted_reference"] else "baseline"
         previous=results[chosen];p=paths[chosen];expected=previous["manifest_sha256"]
         incumbent=plans[chosen]
@@ -162,9 +164,7 @@ def experiment(source,parent,out):
             "selected":chosen,"selected_manifest":expected,"selected_templates":incumbent[:]}
         head=sha(canon(event));events.append(dict(event,sha256=head))
         print("SPAWNCH_R15_CYCLE",json.dumps(events[-1]),flush=True)
-        # Retain all arm receipts; discard only rejected branch checkpoints.
-        other="baseline" if chosen=="candidate" else "candidate"
-        shutil.rmtree(paths[other]/"parked")
+        # Retain both candidate and incumbent checkpoints for audit and rollback.
     result={"status":"PASS_BOUNDED_RUBICON_LOOP","parent_run":PARENT_RUN,"parent_report":R14_REPORT,
        "cycles":events,"journal_head":head,"final_selected_path":p.name,"final_manifest":expected,
        "population":N,"new_agents":0,"selected_templates":incumbent,"production_admission":"HOLD",
