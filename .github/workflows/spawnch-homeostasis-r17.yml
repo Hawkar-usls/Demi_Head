@@ -1,0 +1,53 @@
+name: SPAWNCH R1.7 organism homeostasis
+on:
+  pull_request:
+    branches: [research/spawnch-continuous-r16]
+    paths:
+      - 'tools/spawnch_homeostasis_r17.py'
+      - '.github/workflows/spawnch-homeostasis-r17.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: spawnch-homeostasis-r17
+  cancel-in-progress: false
+jobs:
+  homeostasis:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/spawnch-organism-homeostasis-r17'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/spawnch_homeostasis_r17.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 774bfb86b7eb908de837134ed2d49d8d1b4e3691
+          path: _registry
+          persist-credentials: false
+          sparse-checkout: |
+            /registry/spawnch/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retrieve original native world capacity evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git -C _registry rev-parse HEAD)" = 774bfb86b7eb908de837134ed2d49d8d1b4e3691
+          gh api repos/Hawkar-usls/Janus-Demiurge/actions/runs/48279311680 --jq '.conclusion' | grep -x success
+          gh run download 48279311680 --repo Hawkar-usls/Janus-Demiurge --name native-world-capacity-r18 --dir "$RUNNER_TEMP/native-world"
+      - name: Compare historical records and emit measured module homeostasis
+        run: |
+          python tools/spawnch_homeostasis_r17.py --registry _registry/registry/spawnch --world "$RUNNER_TEMP/native-world/capacity-report.json" --out "$RUNNER_TEMP/homeostasis-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spawnch-homeostasis-r17
+          path: ${{ runner.temp }}/homeostasis-report.json
+          retention-days: 30
