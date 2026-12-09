@@ -6,8 +6,6 @@ on:
       - 'tools/spawnch_r1.py'
       - 'tests/test_spawnch_r1.py'
       - '.github/workflows/spawnch-r1.yml'
-  schedule:
-    - cron: '31 */6 * * *'
 permissions:
   contents: read
   actions: read
