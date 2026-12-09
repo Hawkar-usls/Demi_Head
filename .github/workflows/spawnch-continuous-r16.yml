@@ -1,0 +1,121 @@
+name: SPAWNCH R1.6 continuous adaptive evolution reference
+on:
+  pull_request:
+    branches: [research/spawnch-rubicon-adaptation-r15]
+    paths:
+      - 'tools/*r16*'
+      - 'contracts/SPAWNCH_ORGAN_PROFILES_R16.json'
+      - '.github/workflows/spawnch-continuous-r16.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: spawnch-continuous-r16
+  cancel-in-progress: false
+jobs:
+  elastic:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/spawnch-continuous-r16'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /tools/spawnch_continuous_r16.py
+            /tools/rubicon_storage_r16.cjs
+            /tools/spawnch_rubicon_adaptation_r15.py
+            /tools/rubicon_spawnch_r15.cjs
+            /tools/rubicon_builder_r1.cjs
+            /tools/spawnch_poroelastic_r11.py
+            /tools/nexus_habitat.py
+            /tests/test_spawnch_rubicon_r15.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          path: _demiurge
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /janus_genesis/agent.py
+            /janus_genesis/inventory.py
+            /research/ancestral/native_agent_continuity_r11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify contracts and inherited R1.5 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git -C _demiurge rev-parse HEAD)" = 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          PYTHONPATH=tools python tests/test_spawnch_rubicon_r15.py -v
+          gh api repos/Hawkar-usls/Demi_Head/actions/runs/48286009978 --jq '.conclusion' | grep -x success
+          gh run download 48286009978 --repo Hawkar-usls/Demi_Head --name spawnch-rubicon-adaptation-r15 --dir "$RUNNER_TEMP/spawnch-parent"
+      - name: Audit memory and repeat paired RSS experiment offline
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/spawnch-elastic"
+          PY="$(command -v python)"
+          sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP" PYTHONUNBUFFERED=1 \
+            timeout 320s "$PY" tools/spawnch_continuous_r16.py --source _demiurge --parent "$RUNNER_TEMP/spawnch-parent" --out "$RUNNER_TEMP/spawnch-elastic"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spawnch-continuous-r16
+          path: ${{ runner.temp }}/spawnch-elastic/
+          retention-days: 7
+          if-no-files-found: error
+  profiles:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/spawnch-continuous-r16'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/spawnch_organ_profiles_r16.py
+            /tools/spawnch_poroelastic_r11.py
+            /tools/nexus_habitat.py
+            /contracts/SPAWNCH_ORGAN_PROFILES_R16.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/TOPA
+          ref: b47f5da512cef2c3dd3c57a3b11af5308e607147
+          path: _topa
+          persist-credentials: false
+          sparse-checkout: |
+            /research/mathematics/p-vs-np/akinator_pf3_syntactic_shannon_probe.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-distributed-ai-swarm
+          ref: fce61e0d791bd4b206d3d52cac49ea337d76748e
+          path: _swarm
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/demiurge_spiral_swarm.py
+            /tools/swarm_genome_ledger.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Execute original bounded organ profiles offline
+        run: |
+          set -eu
+          test "$(git -C _topa rev-parse HEAD)" = b47f5da512cef2c3dd3c57a3b11af5308e607147
+          test "$(git -C _swarm rev-parse HEAD)" = fce61e0d791bd4b206d3d52cac49ea337d76748e
+          PY="$(command -v python)"
+          sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP" PYTHONUNBUFFERED=1 \
+            timeout 90s "$PY" tools/spawnch_organ_profiles_r16.py --topa _topa --swarm _swarm --out "$RUNNER_TEMP/organ-profiles.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spawnch-organ-profiles-r16
+          path: ${{ runner.temp }}/organ-profiles.json
+          retention-days: 7
+          if-no-files-found: error
