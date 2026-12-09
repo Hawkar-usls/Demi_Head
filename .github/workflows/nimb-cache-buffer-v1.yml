@@ -1,0 +1,118 @@
+name: NIMB distributed cache buffer v1
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nimb-cache-buffer-v1.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nimb-cache-buffer-v1
+  cancel-in-progress: false
+env:
+  NIMB_KEY: nimb-pair-v1-linux-3b4b0c13acb17ac41220223a0ac4041489cab529772829a26437a3d1be6ee0fd
+jobs:
+  seed:
+    if: github.repository_owner == 'Hawkar-usls' && github.event.repository.private == false && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ${{ runner.temp }}/nimb-buffer-v1
+          key: ${{ env.NIMB_KEY }}
+      - name: KEY quota guard on cache miss
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          USED=$(gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq '.active_caches_size_in_bytes')
+          [[ "$USED" =~ ^[0-9]+$ ]]
+          test "$USED" -le 9000000000
+          echo "NIMB_CACHE_USED_BEFORE=$USED"
+      - name: Restore from immutable public NIMB ledger on miss; verify all bytes
+        env:
+          NIMB_FETCH: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, pathlib, urllib.request
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"nimb-buffer-v1"
+          files={
+          "first/latest.json":"d8b4bb7e766048535171b3c4f3bfd5b75eaee4e744488f42f3951ed61985eef6",
+          "first/latest-receipt.json":"f9b75013d4b878eaf8e6d34d05d59ceb903f107d26b9b7b7cedd652b8d87d613",
+          "final/latest.json":"ab5e47fb767189981dd26f03dba32730c883e2887623ae528945fd32e9efebca",
+          "final/latest-receipt.json":"cc5b6285ab382104be30d8803b548ce2dc4936bb9c925b82c91bc8fcd59af515"}
+          base="https://raw.githubusercontent.com/Hawkar-usls/Janus-Demiurge/774a233dad12bed45d9035d7ff7fc3d788d01712/research/living_timeline/48310709916/1/"
+          assert not root.is_symlink()
+          if os.environ.get("NIMB_FETCH")=="true":
+              for name,sha in files.items():
+                  p=root/name; p.parent.mkdir(parents=True,exist_ok=True)
+                  assert not p.parent.is_symlink() and not p.is_symlink()
+                  with urllib.request.urlopen(base+name,timeout=30) as r: raw=r.read(16000001)
+                  assert 0<len(raw)<=16000000 and hashlib.sha256(raw).hexdigest()==sha
+                  p.write_bytes(raw)
+          total=0
+          for name,sha in files.items():
+              p=root/name
+              assert p.is_file() and not p.is_symlink() and not p.parent.is_symlink()
+              assert 0<p.stat().st_size<=16000000
+              raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()==sha
+              total+=len(raw)
+          assert total<=32*1024*1024
+          assert {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() or p.is_symlink()}==set(files)
+          print("NIMB_BUFFER_VERIFIED_BYTES="+str(total))
+          print("NIMB_BUFFER_PAIR=3b4b0c13acb17ac41220223a0ac4041489cab529772829a26437a3d1be6ee0fd")
+          PY
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/nimb-buffer-v1
+          key: ${{ env.NIMB_KEY }}
+  verify:
+    needs: seed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/nimb-buffer-v1
+          key: ${{ env.NIMB_KEY }}
+          fail-on-cache-miss: true
+      - name: Verify exact cache restore on separate runner without source fetch
+        env:
+          NIMB_FETCH: 'false'
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, pathlib, urllib.request
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"nimb-buffer-v1"
+          files={
+          "first/latest.json":"d8b4bb7e766048535171b3c4f3bfd5b75eaee4e744488f42f3951ed61985eef6",
+          "first/latest-receipt.json":"f9b75013d4b878eaf8e6d34d05d59ceb903f107d26b9b7b7cedd652b8d87d613",
+          "final/latest.json":"ab5e47fb767189981dd26f03dba32730c883e2887623ae528945fd32e9efebca",
+          "final/latest-receipt.json":"cc5b6285ab382104be30d8803b548ce2dc4936bb9c925b82c91bc8fcd59af515"}
+          base="https://raw.githubusercontent.com/Hawkar-usls/Janus-Demiurge/774a233dad12bed45d9035d7ff7fc3d788d01712/research/living_timeline/48310709916/1/"
+          assert not root.is_symlink()
+          if os.environ.get("NIMB_FETCH")=="true":
+              for name,sha in files.items():
+                  p=root/name; p.parent.mkdir(parents=True,exist_ok=True)
+                  assert not p.parent.is_symlink() and not p.is_symlink()
+                  with urllib.request.urlopen(base+name,timeout=30) as r: raw=r.read(16000001)
+                  assert 0<len(raw)<=16000000 and hashlib.sha256(raw).hexdigest()==sha
+                  p.write_bytes(raw)
+          total=0
+          for name,sha in files.items():
+              p=root/name
+              assert p.is_file() and not p.is_symlink() and not p.parent.is_symlink()
+              assert 0<p.stat().st_size<=16000000
+              raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()==sha
+              total+=len(raw)
+          assert total<=32*1024*1024
+          assert {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() or p.is_symlink()}==set(files)
+          print("NIMB_BUFFER_VERIFIED_BYTES="+str(total))
+          print("NIMB_BUFFER_PAIR=3b4b0c13acb17ac41220223a0ac4041489cab529772829a26437a3d1be6ee0fd")
+          PY
+          echo 'NIMB_CACHE_RESTORE=PASS'
