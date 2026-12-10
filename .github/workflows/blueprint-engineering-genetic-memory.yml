@@ -1,0 +1,71 @@
+name: Blueprint R2.3 engineering genetic memory
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint_engineering_genetic_memory.py'
+      - '.github/workflows/blueprint-engineering-genetic-memory.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reference:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 3df0e4243d26ad2953ab8d488059f7a773bd76ff
+          path: registry
+          sparse-checkout: data/JANUS-MOD-COMPREHENSIVE-AUDIT-20261210.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: a7df8f1cb787a6760c9c77c06f49dbd4485e8d6e
+          path: rexsrc
+          sparse-checkout: |
+            tools/demiurge_rex.py
+            rex/policy.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify R2.2 source run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/runs/48644116525" | jq -e '.head_sha=="41228280dda8312586ab3db216d0b60145fb6fe3" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48644116525
+          name: ancestral-replay-primary
+          path: r22
+      - name: Run bounded reference tests and build genetic memory
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          PY="$(command -v python)"
+          sudo unshare --net -- env -i PATH=/usr/bin:/bin HOME=/tmp PYTHONDONTWRITEBYTECODE=1 SOURCE_HEAD="$SOURCE_HEAD" GITHUB_RUN_ID="$GITHUB_RUN_ID" "$PY" tools/blueprint_engineering_genetic_memory.py --catalog registry/data/JANUS-MOD-COMPREHENSIVE-AUDIT-20261210.json --catalog-blob 3fd4c45a0971afe97829737386f947a7e0d2e8d0 --rex rexsrc --journal autodidact/tools --r22 r22 --out evidence
+          sudo chown -R "$(id -u):$(id -g)" evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-genetic-memory
+          path: evidence/
+          if-no-files-found: error
