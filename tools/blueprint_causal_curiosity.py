@@ -139,7 +139,7 @@ def settle(a):
     chosen=[x["trial"] for x in results if x["forecast"]["action"]=="PROBE"]
     gain=sum(x["safe_gain"] for x in chosen if x["label"]=="GAIN")
     losses=sum(x["label"]=="REGRESSION" for x in chosen)
-    cpu=sum(x["cpu_seconds"] for x in results)
+    cpu=sum(x["trial"]["cpu_seconds"] for x in results)
     metrics={"brier":scores,"test_counts":distribution([x["trial"] for x in results]),"selected":len(chosen),"safe_gain":gain,"selected_regressions":losses,
              "all_trial_cpu_seconds":cpu,"calibration_cpu_seconds":f["cpu_seconds"],"no_update_gain":0,"no_update_regression":0}
     summary={"schema":i0.INPUT_SCHEMA,"measurement_id":"blueprint-r19-"+f["run_id"],"source_bundle_sha256":va.sha(a.out/"freeze.json"),"status":"OBSERVATION_ONLY",
