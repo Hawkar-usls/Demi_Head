@@ -1,0 +1,117 @@
+name: Blueprint R2.2 ancestral engineering
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint_ancestral_engineering.py'
+      - '.github/workflows/blueprint-ancestral-engineering.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [primary, repeat]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: a7df8f1cb787a6760c9c77c06f49dbd4485e8d6e
+          path: rexsrc
+          sparse-checkout: |
+            tools/demiurge_rex.py
+            tools/demiurge_rex_director.py
+            rex/policy.json
+            rex/nexus_policy.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: |
+            tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: 83098efa71902fa802972585d9669d8dc3dfcbe8
+          path: old19
+          sparse-checkout: |
+            tools/blueprint_causal_curiosity.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: f12ba1a335850119a54aff833c308b0185b44257
+          path: new19
+          sparse-checkout: |
+            tools/blueprint_causal_curiosity.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: 4a59e82177453e3d36ad9e07c3d409abdf0b1c75
+          path: old21
+          sparse-checkout: |
+            tools/blueprint_heritable_intelligence.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: 961d0bc1b6bbfe12c507de1f82227ca220b16442
+          path: new21
+          sparse-checkout: |
+            tools/blueprint_heritable_intelligence.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact source runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48633762535" | jq -e '.head_sha=="83098efa71902fa802972585d9669d8dc3dfcbe8" and .conclusion=="failure"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48639035945" | jq -e '.head_sha=="f12ba1a335850119a54aff833c308b0185b44257" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48640921960" | jq -e '.head_sha=="4a59e82177453e3d36ad9e07c3d409abdf0b1c75" and .conclusion=="failure"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48642256057" | jq -e '.head_sha=="961d0bc1b6bbfe12c507de1f82227ca220b16442" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48639035945
+          name: visual-causal-curiosity-settlement
+          path: r19
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48642256057
+          name: heritable-cold-report
+          path: r21
+      - name: Source-bound engineering replay on isolated CPU
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          PY="$(command -v python)"
+          sudo unshare --net -- env -i PATH=/usr/bin:/bin HOME=/tmp PYTHONDONTWRITEBYTECODE=1 SOURCE_HEAD="$SOURCE_HEAD" GITHUB_RUN_ID="$GITHUB_RUN_ID" "$PY" tools/blueprint_ancestral_engineering.py --old19 old19 --new19 new19 --old21 old21 --new21 new21 --r19 r19 --r21 r21 --rex rexsrc --journal autodidact/tools --out evidence
+          sudo chown -R "$(id -u):$(id -g)" evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ancestral-replay-${{ matrix.runner }}
+          path: evidence/
+          if-no-files-found: error
