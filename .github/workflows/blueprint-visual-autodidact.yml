@@ -1,0 +1,111 @@
+name: Blueprint R1.4 visual autodidact
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint_visual_autodidact.py'
+      - '.github/workflows/blueprint-visual-autodidact.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 30343ff5244fc850e6990b09fda2066453fec633
+          path: registry
+          sparse-checkout: data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify exact prior run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/runs/48499099745" | jq -e '.head_sha=="0a4dd767c4233f7addc52c92d40801e5135f4a89" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48499099745
+          name: visual-learning-weights
+          path: prior
+      - name: Train curriculum
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python tools/blueprint_visual_autodidact.py train --prior prior --catalog registry/data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-autodidact-candidate
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  verify:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 30343ff5244fc850e6990b09fda2066453fec633
+          path: registry
+          sparse-checkout: data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify exact prior run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/runs/48499099745" | jq -e '.head_sha=="0a4dd767c4233f7addc52c92d40801e5135f4a89" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48499099745
+          name: visual-learning-weights
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-autodidact-candidate
+          path: evidence
+      - run: python tools/blueprint_visual_autodidact.py verify --prior prior --catalog registry/data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json --journal autodidact/tools --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-autodidact-verified
+          path: |
+            evidence/report.json
+            evidence/verification.json
+            evidence/journal.json
+          if-no-files-found: error
