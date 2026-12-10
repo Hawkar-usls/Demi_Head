@@ -1,0 +1,21 @@
+name: AKINATOR R1 bounded inquiry pilot
+on:
+  pull_request:
+    paths:
+      - 'research/akinator_r1/**'
+      - '.github/workflows/akinator-r1-universal-inquiry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/akinator_r1/exam.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: akinator-r1-result
+          path: akinator-r1-result.json
+          retention-days: 7

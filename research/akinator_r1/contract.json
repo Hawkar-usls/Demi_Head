@@ -1,0 +1,177 @@
+{
+  "schema": "janus.akinator.inquiry.v1",
+  "status": "PILOT_NOT_DEPLOYED",
+  "source_manifest": {
+    "repo": "Hawkar-usls/Janus",
+    "path": "organism/JANUS_ORGANISM_v1.json",
+    "blob": "e743d89a4af84a8cfa6f2bac3f7f55cd75d220b4"
+  },
+  "members": [
+    {
+      "key": "gateway",
+      "repo": "Hawkar-usls/Janus",
+      "authority": "ROUTING_AND_METADATA_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "memory",
+      "repo": "Hawkar-usls/janus-meta-registry",
+      "authority": "ARCHIVAL_PROVENANCE",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "proof_spine",
+      "repo": "Hawkar-usls/Janus-Fundamentum",
+      "authority": "SCOPED_FORMAL_RESULTS_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "causal_witness",
+      "repo": "Hawkar-usls/AIFC",
+      "authority": "SCOPED_CAUSAL_ORDER_AND_EVIDENCE_GRADE",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "guardian_cortex",
+      "repo": "Hawkar-usls/Demi_Head",
+      "authority": "BOUNDED_REVIEW",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "orchestrator",
+      "repo": "Hawkar-usls/Janus-Demiurge",
+      "authority": "DISPATCH_AND_RECONNAISSANCE",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "operator_hands",
+      "repo": "Hawkar-usls/-Terminal-for-Janus",
+      "authority": "HUMAN_AUTHORIZED_COMMAND_ROUTING",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "left_context",
+      "repo": "Hawkar-usls/Hrain",
+      "authority": "CONTEXT_PRESENTATION_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "right_association",
+      "repo": "Hawkar-usls/iNaiHR",
+      "authority": "ASSOCIATION_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "measurement_bench",
+      "repo": "Hawkar-usls/janus-io-public",
+      "authority": "MEASURED_CONFIGURATION_SCOPE",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "sensorimotor_mesh",
+      "repo": "Hawkar-usls/janus-distributed-ai-swarm",
+      "authority": "LOCAL_DEVICE_AND_TELEMETRY_SCOPE",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "hypothesis_metabolism",
+      "repo": "Hawkar-usls/janus-lapis",
+      "authority": "EXPLORATORY_RANKING_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "symbolic_imagination",
+      "repo": "Hawkar-usls/aura-oracle-tg",
+      "authority": "ZERO_EMPIRICAL_AUTHORITY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "anomaly_lab",
+      "repo": "Hawkar-usls/TOPA",
+      "authority": "FALSIFICATION_PACKET_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "observatory",
+      "repo": "Hawkar-usls/Janus-Cosmos",
+      "authority": "DOMAIN_EVIDENCE_WITHIN_EXPERIMENT_SCOPE",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "simulation_habitat",
+      "repo": "Hawkar-usls/Janus_Genesis",
+      "authority": "SIMULATION_SCOPE_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "voice",
+      "repo": "Hawkar-usls/The-Voice-of-Janus",
+      "authority": "AUDIO_MODEL_SCOPE_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "physical_voice",
+      "repo": "Hawkar-usls/Echo-Pyramid",
+      "authority": "LOCAL_AUDIO_DEVICE_SCOPE",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "somatosensory_skin",
+      "repo": null,
+      "authority": "CALIBRATED_SENSOR_SCOPE_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "materials_lab",
+      "repo": "Hawkar-usls/SCOBY-D0",
+      "authority": "DOMAIN_EVIDENCE_WITHIN_FROZEN_GATES",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "feline_timing_lab",
+      "repo": "Hawkar-usls/Fast-CAT-SHAiTan",
+      "authority": "FELINE_EXPERIMENT_SCOPE_ONLY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "social_membrane",
+      "repo": "Hawkar-usls/janus-first-followers-club-",
+      "authority": "ZERO_AUTOMATIC_EXTERNAL_AUTHORITY",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    },
+    {
+      "key": "cinema",
+      "repo": "Hawkar-usls/Janus_Cinema",
+      "authority": "CANDIDATE_GENERATION_AND_SCOPED_TESTING",
+      "integration": "HOLD_NO_RUNTIME_ADAPTER"
+    }
+  ],
+  "stages": [
+    "QUESTION_PROPOSAL",
+    "PRECOMMIT",
+    "OBSERVATION",
+    "VERIFICATION",
+    "UPDATE",
+    "LEARNING_CANDIDATE"
+  ],
+  "cost_law": "Historical TOPA closure contract: proposal + answer + certificate + verification + state + representation + decision; pilot uses declared fixture units, not measured total cost.",
+  "bindings": {
+    "TACHYON": "HOLD_NATIVE_PREDICTOR",
+    "BEACON": "HOLD_EXTERNAL_WITNESS",
+    "FUNDAMENTUM": "HOLD_DOMAIN_VERIFIER",
+    "NIMB": "HOLD_DURABLE_DELIVERY",
+    "AUTODIDACT": "HOLD_WEIGHT_UPDATE",
+    "KEY": "HOLD_LIVE_QUOTA",
+    "ROWAN": "HOLD_LIVE_QUOTA",
+    "FLOW": "HOLD_ADAPTIVE_ROUTING",
+    "I0": "HOLD_MEASURED_COST",
+    "EGO": "HOLD_INDEPENDENT_EXAM",
+    "SNAP": "HOLD_INDEPENDENT_EXAM",
+    "HOME": "NO_PROMOTION",
+    "BEATMAKER": "HOLD_PULSE_BINDING",
+    "ANARCHY": "HOLD_RUNTIME_MONITOR"
+  },
+  "authority_delta": 0,
+  "external_effects": false,
+  "rollback": "discard draft branch; no changes to main"
+}
