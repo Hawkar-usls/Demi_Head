@@ -1,0 +1,60 @@
+name: KEY GRAF R3.6B.2 durable receiver
+on:
+  push:
+    branches: [feature/key-r36b2-graf-delivery]
+    paths:
+      - '.github/workflows/key-graf-resource-r36b2.yml'
+      - 'tools/key_graf_resource_receiver.py'
+      - 'protocol/KEY_GRAF_R36B2_REPLAY.json'
+permissions:
+  contents: read
+concurrency:
+  group: key-graf-r36b2-historical-48614679017
+  cancel-in-progress: false
+jobs:
+  deliver:
+    if: github.repository == 'Hawkar-usls/Demi_Head' && github.event.repository.private == false && github.run_attempt == 1
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: 217b14b3448b739fbe494ff909c655781343a258
+          path: _graf
+          sparse-checkout: tools/nimb_distributed_cache_r2.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: janus/graf-key-r36b-48614679017
+          path: inbox
+          persist-credentials: true
+      - run: python3 tools/key_graf_resource_receiver.py deliver
+  verify:
+    needs: deliver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: 217b14b3448b739fbe494ff909c655781343a258
+          path: _graf
+          sparse-checkout: tools/nimb_distributed_cache_r2.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: janus/graf-key-r36b-48614679017
+          path: inbox
+          persist-credentials: false
+      - run: python3 tools/key_graf_resource_receiver.py verify
