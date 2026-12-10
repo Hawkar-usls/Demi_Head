@@ -25,6 +25,55 @@ def batch(m,prompts):
     n=max(map(len,ids));x=torch.tensor([r+[0]*(n-len(r)) for r in ids])
     z,_=m(x)
     return z[torch.arange(len(ids)),torch.tensor([len(r)-1 for r in ids])]
+def development_diagnostics(rows,logits):
+    """Summarize paired development logits only; this is not an admission gate."""
+    if not rows or len(rows)!=len(logits):
+        raise ValueError("development rows and logits must be nonempty and aligned")
+    pairs={};seen=set();cases=[];confusion=[[0,0],[0,0]]
+    for row,scores in zip(rows,logits):
+        if row.get("group")!="development" or row.get("label") not in (0,1):
+            raise ValueError("only labeled development rows are allowed")
+        ident=row["id"]
+        if ident in seen:
+            raise ValueError("duplicate case id")
+        seen.add(ident)
+        try:
+            key,reverse=ident.rsplit(":",1)
+            prefix,options=row["prompt"].rsplit("\nA: ",1)
+            a,b=options.removesuffix("\nChoice:").split("\nB: ")
+            if not row["prompt"].endswith("\nChoice:") or reverse not in ("0","1") or a==b:
+                raise ValueError
+            x,y=map(float,scores)
+        except (ValueError,TypeError):
+            raise ValueError("invalid paired case or logits") from None
+        if not math.isfinite(x) or not math.isfinite(y) or not math.isfinite(x-y):
+            raise ValueError("nonfinite logits")
+        pred=int(y>x);label=row["label"]
+        confusion[label][pred]+=1
+        cases.append({"id":ident,"logit_a":x,"logit_b":y,"margin_a_minus_b":x-y,"prediction":pred,"label":label})
+        pairs.setdefault(key,{})[reverse]=(prefix,a,b,label,pred,x-y)
+    both=equivariant=ties=0
+    for pair in pairs.values():
+        if set(pair)!={"0","1"}:
+            raise ValueError("incomplete reversal pair")
+        p,a,b,label,pred,margin=pair["0"]
+        q,c,d,other,reverse_pred,reverse_margin=pair["1"]
+        if p!=q or a!=d or b!=c or label==other:
+            raise ValueError("inconsistent reversal pair")
+        both+=int(pred==label and reverse_pred==other)
+        equivariant+=int(pred!=reverse_pred)
+        ties+=int(margin==0 or reverse_margin==0)
+    return {"scope":"development diagnostics only","cases":cases,"confusion_label_by_prediction":confusion,
+            "predicted_a":sum(r[0] for r in confusion),"predicted_b":sum(r[1] for r in confusion),
+            "pairs":len(pairs),"both_correct_pairs":both,"reversal_equivariant_pairs":equivariant,
+            "pairs_with_ties":ties,"admission":"HOLD","gs_delta":0}
+@torch.no_grad()
+def diagnose_development(m,rows):
+    m.eval();logits=[]
+    for i in range(0,len(rows),16):
+        z=batch(m,[x["prompt"] for x in rows[i:i+16]])
+        logits.extend(z[:,[65,66]].tolist())
+    return development_diagnostics(rows,logits)
 @torch.no_grad()
 def assess(m,rows):
     m.eval();out={}
