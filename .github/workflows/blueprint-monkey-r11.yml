@@ -1,0 +1,37 @@
+name: Blueprint Monkey R1.1 reference exam
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint*.py'
+      - 'tests/test_blueprint*.py'
+      - 'unreal/JanusBlueprint/**'
+      - '.github/workflows/blueprint-monkey-r11.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_blueprint*.py' -v
+      - run: |
+          mkdir -p evidence
+          PYTHONPATH=tools python - <<'PY'
+          import blueprint_head as bp, blueprint_monkey as mp, json
+          from pathlib import Path
+          a=bp.compile_intent(dict(condition="ready",if_true="wait",if_false="hold"))
+          b=bp.compile_intent(dict(condition="ready",if_true="start",if_false="hold"))
+          p=mp.propose(a,b,bp.digest(a))
+          r=mp.compare(a,p,[{"values":{"ready":True},"expected":["start"]},{"values":{"ready":False},"expected":["hold"]}])
+          assert r["candidate_metric"]==2 and r["retention_losses"]==0 and r["rollback_exact"]
+          for name, value in (("baseline",a),("candidate",b),("patch",p),("comparison",r)):
+              Path("evidence/"+name+".json").write_text(json.dumps(value,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blueprint-monkey-reference-only
+          path: evidence/
