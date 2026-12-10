@@ -1,0 +1,33 @@
+name: Blueprint R1 reference exam
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint_head.py'
+      - 'tests/test_blueprint_head.py'
+      - 'examples/blueprint_intent.json'
+      - '.github/workflows/blueprint-r1.yml'
+permissions:
+  contents: read
+jobs:
+  blueprint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_blueprint_head.py -v
+      - run: |
+          mkdir -p evidence
+          python tools/blueprint_head.py compile examples/blueprint_intent.json > evidence/graph.json
+          python tools/blueprint_head.py inspect evidence/graph.json > evidence/inspection.json
+          python tools/blueprint_head.py simulate evidence/graph.json --values '{"agent_ready":true}' > evidence/true.json
+          python tools/blueprint_head.py simulate evidence/graph.json --values '{"agent_ready":false}' > evidence/false.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blueprint-r1-reference-evidence
+          path: evidence/
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python tools/validate_repository.py
+      - run: python -m unittest discover -s tests -v
