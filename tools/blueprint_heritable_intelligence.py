@@ -1,7 +1,7 @@
 """R2.1 cold weight-only rehearsal on actual R1.2/R1.4 checkpoints.
 No Copilot/teacher data, no new learning, no promotion. Prepare outside cold runner.
 """
-import argparse, hashlib, json, os, shutil, sys, time
+import argparse, hashlib, json, os, shutil, sys, time, socket
 from pathlib import Path
 
 PARENT="a7c12d377ad121234ca15817dfffa29b6679a448c192d8b826a77b132e3959f4"
@@ -56,7 +56,8 @@ def cold(a):
     assert sha(root/"parent.pt")==m["parent_sha256"]==PARENT
     assert sha(root/"candidate.pt")==m["candidate_sha256"]==CANDIDATE
     # GitHub runner creates a new network namespace, stripped environment and a clean staging directory.
-    assert set(os.listdir("/sys/class/net")) <= {"lo"}, "NETWORK_NAMESPACE_REQUIRED"
+    interfaces=sorted(name for _,name in socket.if_nameindex())
+    assert set(interfaces)=={"lo"}, "NETWORK_NAMESPACE_REQUIRED"
     assert not any(k in os.environ for k in ("GH_TOKEN","GITHUB_TOKEN","COPILOT_TOKEN","OPENAI_API_KEY"))
     assert not (root/"training.json").exists()
     groups=json.loads((root/"exam.json").read_text())
@@ -83,7 +84,7 @@ def cold(a):
             "parent_sha256":PARENT,"candidate_sha256":CANDIDATE,"changed_parameters":changed,
             "before":b,"after":c,"losses":losses,"rollback_exact_scores":restored==b,
             "cpu_seconds":{"parent":tb,"candidate":tc,"restored":tr},
-            "network_interfaces":sorted(os.listdir("/sys/class/net")),"optimizer_updates":0,
+            "network_interfaces":interfaces,"optimizer_updates":0,
             "teacher_calls":0,"teacher_derived_skill_verified":False,"native_weights_reproduced":True,
             "decision":"HISTORICAL_WEIGHT_ONLY_REPLAY" if success else "HOLD_RETENTION",
             "production":False,"gs_delta":0}
