@@ -229,7 +229,7 @@ Schema validity establishes structure, not truth. A hash establishes integrity, 
 
 ## R2.4A development diagnostics — HOLD
 
-Status at 2026-12-10 22:12:20 UTC / 2026-12-11 00:12:20 Kyiv (EET).
+Status at 2026-12-10 22:15:19 UTC / 2026-12-11 00:15:19 Kyiv (EET).
 Integrated main baseline: `3f9d88a5212f87cd6a7fc6cd88c34fb2307a0be8`.
 [R2.4 run](https://github.com/Hawkar-usls/Demi_Head/actions/runs/48653312970)
 retained the parent but both arms lost 54 prior correct cases and exceeded
@@ -245,9 +245,12 @@ The R2.4 workflow has a separate network-isolated development job; its legacy
 training and published exam jobs run only for the historical PR branch.
 
 No R2.4A development model run or local checkpoint verification is claimed:
-the CPU PyTorch package was unavailable in the preparation environment. A
-source-bound GitHub Actions diagnostic run is required; it has not yet been
-observed. The [main reference regression](https://github.com/Hawkar-usls/Demi_Head/actions/runs/48659325144)
+the CPU PyTorch package was unavailable in the preparation environment.
+The [development workflow](https://github.com/Hawkar-usls/Demi_Head/actions/runs/48659923375)
+for source `3c429579dbc8dffc2d43d87d9ad9098e60062a61` is `action_required`
+with zero jobs; the cause is not established. Owner action is needed before
+an actual source-bound run can be observed. The
+[main reference regression](https://github.com/Hawkar-usls/Demi_Head/actions/runs/48659325144)
 passed at the baseline, not this change.
 This diagnostic is not the requested adapter, semantic counterfactual study,
 or independent evaluator. Checkpoint custody, SWARM routing, full comparisons,
