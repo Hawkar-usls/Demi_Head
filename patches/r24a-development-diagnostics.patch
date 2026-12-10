@@ -1,0 +1,195 @@
+diff --git a/README.md b/README.md
+index e2d6a3c..6227d9a 100644
+--- a/README.md
++++ b/README.md
+@@ -227,6 +227,33 @@ OBJECTIVE_TRUTH_FROM_MODEL_OUTPUT = FORBIDDEN
+ 
+ Schema validity establishes structure, not truth. A hash establishes integrity, not truth. Multiple presentations establish repetition, not independence. A registered capability contract establishes a typed door, not provider realization.
+ 
++## R2.4A development diagnostics — HOLD
++
++Status at 2026-12-10 22:09:06 UTC / 2026-12-11 00:09:06 Kyiv (EET).
++Baseline: `9e5994e0c61acf01a22171939a97391e6758279a`.
++[R2.4 run](https://github.com/Hawkar-usls/Demi_Head/actions/runs/48653312970)
++retained the parent but both arms lost 54 prior correct cases and exceeded
++the anchor NLL limit. Half accuracy alone does not establish position collapse.
++
++The optional `--diagnostics-only` mode uses development examples and reports
++raw A/B logits, margins, confusion, prediction bias, paired accuracy and
++reversal equivariance, with frozen and constant controls. It does not construct
++or score the published exam. Run in the same isolated, credential-free CPU
++environment as R2.4 with verified `--native`, `--r23`, `--gnn`, and new `--out`
++paths. It checks the existing parent and GNN hashes; no training is performed.
++
++No R2.4A development model run or local checkpoint verification is claimed:
++the CPU PyTorch package was unavailable in the preparation environment.
++This diagnostic is not the requested adapter, semantic counterfactual study,
++or independent evaluator. Checkpoint custody, SWARM routing, full comparisons,
++and independent EGO/SNAP admission remain unresolved. No final answers are
++created or read; R2.5 remains blocked and GS is +0.
++See [EGO custody](https://github.com/Hawkar-usls/Janus-Demiurge/issues/1152),
++[GS](https://github.com/Hawkar-usls/Janus-Demiurge/issues/1138),
++[RUBICON](https://github.com/Hawkar-usls/Janus-Demiurge/pull/1132),
++[KEY](https://github.com/Hawkar-usls/Janus-Demiurge/pull/1136), and
++[teacher transport](https://github.com/Hawkar-usls/Janus-Demiurge/pull/1125).
++
+ ## Validation
+ 
+ ```bash
+diff --git a/tests/test_blueprint_genetic_diagnostics.py b/tests/test_blueprint_genetic_diagnostics.py
+new file mode 100644
+index 0000000..abfede3
+--- /dev/null
++++ b/tests/test_blueprint_genetic_diagnostics.py
+@@ -0,0 +1,64 @@
++import importlib.util
++import sys
++import types
++import unittest
++from pathlib import Path
++from unittest import mock
++
++
++def load_cold():
++    torch = types.ModuleType("torch")
++    torch.no_grad = lambda: lambda function: function
++    torch.nn = types.ModuleType("torch.nn")
++    torch.nn.functional = types.ModuleType("torch.nn.functional")
++    modules = {"torch": torch, "torch.nn": torch.nn, "torch.nn.functional": torch.nn.functional}
++    spec = importlib.util.spec_from_file_location(
++        "blueprint_genetic_cold", Path(__file__).resolve().parents[1] / "tools/blueprint_genetic_cold.py"
++    )
++    module = importlib.util.module_from_spec(spec)
++    with mock.patch.dict(sys.modules, modules):
++        spec.loader.exec_module(module)
++    return module
++
++
++cold = load_cold()
++
++
++class DevelopmentDiagnosticsTests(unittest.TestCase):
++    def setUp(self):
++        self.rows = [
++            {"id": "family:1:0", "group": "development", "prompt": "fact\nA: yes\nB: no\nChoice:", "label": 0},
++            {"id": "family:1:1", "group": "development", "prompt": "fact\nA: no\nB: yes\nChoice:", "label": 1},
++        ]
++
++    def test_paired_statistics_and_raw_scores(self):
++        result = cold.development_diagnostics(self.rows, [[3, 1], [1, 4]])
++        self.assertEqual(result["confusion_label_by_prediction"], [[1, 0], [0, 1]])
++        self.assertEqual(result["both_correct_pairs"], 1)
++        self.assertEqual(result["reversal_equivariant_pairs"], 1)
++        self.assertEqual(result["cases"][1]["margin_a_minus_b"], -3)
++        self.assertEqual(result["admission"], "HOLD")
++
++    def test_constant_prediction_and_ties_are_not_equivariance(self):
++        result = cold.development_diagnostics(self.rows, [[1, 1], [2, 1]])
++        self.assertEqual(result["predicted_a"], 2)
++        self.assertEqual(result["pairs_with_ties"], 1)
++        self.assertEqual(result["reversal_equivariant_pairs"], 0)
++        self.assertEqual(result["both_correct_pairs"], 0)
++
++    def test_rejects_non_development_and_malformed_pairs(self):
++        for rows, scores in (
++            ([dict(self.rows[0], group="held_instance"), self.rows[1]], [[1, 0], [0, 1]]),
++            ([self.rows[0]], [[1, 0]]),
++            ([self.rows[0], self.rows[0]], [[1, 0], [0, 1]]),
++            ([self.rows[0], dict(self.rows[1], label=0)], [[1, 0], [0, 1]]),
++            ([self.rows[0], dict(self.rows[1], prompt="other\nA: no\nB: yes\nChoice:")], [[1, 0], [0, 1]]),
++            (self.rows, [[float("nan"), 0], [0, 1]]),
++            (self.rows, [[1, 0]]),
++        ):
++            with self.subTest(rows=rows, scores=scores), self.assertRaises(ValueError):
++                cold.development_diagnostics(rows, scores)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/blueprint_genetic_cold.py b/tools/blueprint_genetic_cold.py
+index 77a7dae..6f0ca1d 100644
+--- a/tools/blueprint_genetic_cold.py
++++ b/tools/blueprint_genetic_cold.py
+@@ -25,6 +25,55 @@ def batch(m,prompts):
+     n=max(map(len,ids));x=torch.tensor([r+[0]*(n-len(r)) for r in ids])
+     z,_=m(x)
+     return z[torch.arange(len(ids)),torch.tensor([len(r)-1 for r in ids])]
++def development_diagnostics(rows,logits):
++    """Summarize paired development logits only; this is not an admission gate."""
++    if not rows or len(rows)!=len(logits):
++        raise ValueError("development rows and logits must be nonempty and aligned")
++    pairs={};seen=set();cases=[];confusion=[[0,0],[0,0]]
++    for row,scores in zip(rows,logits):
++        if row.get("group")!="development" or row.get("label") not in (0,1):
++            raise ValueError("only labeled development rows are allowed")
++        ident=row["id"]
++        if ident in seen:
++            raise ValueError("duplicate case id")
++        seen.add(ident)
++        try:
++            key,reverse=ident.rsplit(":",1)
++            prefix,options=row["prompt"].rsplit("\nA: ",1)
++            a,b=options.removesuffix("\nChoice:").split("\nB: ")
++            if not row["prompt"].endswith("\nChoice:") or reverse not in ("0","1") or a==b:
++                raise ValueError
++            x,y=map(float,scores)
++        except (ValueError,TypeError):
++            raise ValueError("invalid paired case or logits") from None
++        if not math.isfinite(x) or not math.isfinite(y) or not math.isfinite(x-y):
++            raise ValueError("nonfinite logits")
++        pred=int(y>x);label=row["label"]
++        confusion[label][pred]+=1
++        cases.append({"id":ident,"logit_a":x,"logit_b":y,"margin_a_minus_b":x-y,"prediction":pred,"label":label})
++        pairs.setdefault(key,{})[reverse]=(prefix,a,b,label,pred,x-y)
++    both=equivariant=ties=0
++    for pair in pairs.values():
++        if set(pair)!={"0","1"}:
++            raise ValueError("incomplete reversal pair")
++        p,a,b,label,pred,margin=pair["0"]
++        q,c,d,other,reverse_pred,reverse_margin=pair["1"]
++        if p!=q or a!=d or b!=c or label==other:
++            raise ValueError("inconsistent reversal pair")
++        both+=int(pred==label and reverse_pred==other)
++        equivariant+=int(pred!=reverse_pred)
++        ties+=int(margin==0 or reverse_margin==0)
++    return {"scope":"development diagnostics only","cases":cases,"confusion_label_by_prediction":confusion,
++            "predicted_a":sum(r[0] for r in confusion),"predicted_b":sum(r[1] for r in confusion),
++            "pairs":len(pairs),"both_correct_pairs":both,"reversal_equivariant_pairs":equivariant,
++            "pairs_with_ties":ties,"admission":"HOLD","gs_delta":0}
++@torch.no_grad()
++def diagnose_development(m,rows):
++    m.eval();logits=[]
++    for i in range(0,len(rows),16):
++        z=batch(m,[x["prompt"] for x in rows[i:i+16]])
++        logits.extend(z[:,[65,66]].tolist())
++    return development_diagnostics(rows,logits)
+ @torch.no_grad()
+ def assess(m,rows):
+     m.eval();out={}
+diff --git a/tools/blueprint_genetic_plasticity.py b/tools/blueprint_genetic_plasticity.py
+index 797866b..9ffec06 100644
+--- a/tools/blueprint_genetic_plasticity.py
++++ b/tools/blueprint_genetic_plasticity.py
+@@ -66,6 +66,16 @@ def main(a):
+         assert t["status"]=="DEVELOPMENT_REFERENCE_ONLY" and t["reference_tests"]["correct"]==t["reference_tests"]["total"]
+     assert cold.sha(a.gnn)==cold.GNN
+     parent=a.native/"janus_model/checkpoints/promoted.pt";base=cold.load(a.native,parent,cold.PIN)
++    if a.diagnostics_only:
++        development=rows(FAMILIES[:3],range(201,213),"development")
++        result={"frozen":cold.diagnose_development(base,development),
++                "constant_a":cold.development_diagnostics(development,[[1.,0.]]*len(development)),
++                "constant_b":cold.development_diagnostics(development,[[0.,1.]]*len(development))}
++        assert cold.sha(parent)==cold.PIN and cold.sha(a.gnn)==cold.GNN
++        a.out.mkdir(exist_ok=False)
++        cold.dump(a.out/"development-diagnostics.json",result)
++        print("R24A_DEVELOPMENT_DIAGNOSTICS",json.dumps(result,sort_keys=True))
++        return
+     train=rows(FAMILIES[:3],range(101,125),"train")
+     # Fail before any optimizer step if the preregistered split overlaps.
+     check_split(train,build_exam())
+@@ -103,4 +113,5 @@ def main(a):
+ if __name__=="__main__":
+     p=argparse.ArgumentParser()
+     for k in ("native","r23","gnn","out"):p.add_argument("--"+k,type=Path,required=True)
++    p.add_argument("--diagnostics-only",action="store_true")
+     main(p.parse_args())
