@@ -1,0 +1,159 @@
+name: Blueprint R1.5 autonomous visual discovery
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint_visual_discovery.py'
+      - '.github/workflows/blueprint-visual-discovery.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 30343ff5244fc850e6990b09fda2066453fec633
+          path: registry
+          sparse-checkout: data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 0c774fa8ae44a30790f15df900ff7ccd9fb78f21
+          path: ego
+          sparse-checkout: research/ego
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify prior run heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48499099745" | jq -e '.head_sha=="0a4dd767c4233f7addc52c92d40801e5135f4a89" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500276043" | jq -e '.head_sha=="411d106604f1650175b57967b64e46812473bcf4" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48518543029" | jq -e '.head_sha=="726e804196f8beefc6c7fc2e18d1210c08302634" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48499099745
+          name: visual-learning-weights
+          path: r12
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48500276043
+          name: cross-organ-zero-shot-evidence
+          path: r13
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48518543029
+          name: visual-autodidact-candidate
+          path: prior
+      - name: Train matched arms
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python tools/blueprint_visual_discovery.py train --prior prior --r12 r12 --r13 r13 --catalog registry/data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json --journal autodidact/tools --ego ego/research/ego --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-discovery-candidate
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  verify:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 30343ff5244fc850e6990b09fda2066453fec633
+          path: registry
+          sparse-checkout: data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 0c774fa8ae44a30790f15df900ff7ccd9fb78f21
+          path: ego
+          sparse-checkout: research/ego
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify prior run heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48499099745" | jq -e '.head_sha=="0a4dd767c4233f7addc52c92d40801e5135f4a89" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500276043" | jq -e '.head_sha=="411d106604f1650175b57967b64e46812473bcf4" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48518543029" | jq -e '.head_sha=="726e804196f8beefc6c7fc2e18d1210c08302634" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48499099745
+          name: visual-learning-weights
+          path: r12
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48500276043
+          name: cross-organ-zero-shot-evidence
+          path: r13
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48518543029
+          name: visual-autodidact-candidate
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-discovery-candidate
+          path: evidence
+      - run: python tools/blueprint_visual_discovery.py verify --prior prior --r12 r12 --r13 r13 --catalog registry/data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json --journal autodidact/tools --ego ego/research/ego --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-discovery-verified
+          path: |
+            evidence/report.json
+            evidence/journal.json
+            evidence/verification.json
+          if-no-files-found: error

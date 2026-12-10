@@ -1,0 +1,98 @@
+{
+  "schema": "janus.blueprint.generative_engineering_plasticity.r25.plan.v1",
+  "status": "HOLD_R24_COLD_ADMISSION",
+  "prerequisite": {
+    "repo": "Hawkar-usls/Demi_Head",
+    "run": 48653312970,
+    "head": "be12eb8632460c6ce4c0bde589d100b5c7cbe15c",
+    "requires": [
+      "completed successful train and cold jobs",
+      "R24 report source_commit and run_id bound to successful run",
+      "selected replay checkpoint SHA256 unequal to historical parent",
+      "positive held_family_gain, nonnegative held_instance_gain, zero lost, anchor_delta <= 0.02",
+      "original parent and Blueprint R1.4 GNN unchanged",
+      "verified report and checkpoint artifact digests",
+      "durable NIMB custody before promotion"
+    ],
+    "failure": "retain parent, no R2.5 training or patch execution"
+  },
+  "originals": {
+    "INDUS": {
+      "repo": "Hawkar-usls/Demi_Head",
+      "commit": "c5ff88ff5796c9f005ad176294a47fe898d209f7",
+      "path": "probes/indus_repair_candidate.py",
+      "role": "failure-bound repair request, no write authority"
+    },
+    "REX": {
+      "repo": "Hawkar-usls/Janus-Demiurge",
+      "commit": "a7df8f1cb787a6760c9c77c06f49dbd4485e8d6e",
+      "path": "tools/demiurge_rex.py",
+      "role": "existing template validator/render and static gate; new repair DSL is distinct, not native support"
+    },
+    "MONKEY_PATCHER": {
+      "repo": "Hawkar-usls/Janus-Demiurge",
+      "commit": "376d8a26334a7cb93922c294a573a7a30319d5d5",
+      "path": "janus_genesis/monkey_patcher.py",
+      "role": "original scoped intervention/rollback, no unreviewed expansion"
+    },
+    "RUBICON": {
+      "repo": "Hawkar-usls/Demi_Head",
+      "commit": "c95d346145d5b29ca061d2d3374c56391d6f765c",
+      "path": "tools/rubicon_builder_r1.cjs",
+      "role": "original review queue, not general patch executor"
+    },
+    "reference": {
+      "repo": "Hawkar-usls/Janus-Demiurge",
+      "commit": "ba3721eb9072a23bbbe934387cc490cfd07f03ef",
+      "path": "tools/rubicon_plasticity_r13d5.py",
+      "scope": "candidate selection from measured repair variants; not free design"
+    }
+  },
+  "proposed_generation": {
+    "model_input": [
+      "bounded original source fragment",
+      "failure observation",
+      "documented contract"
+    ],
+    "model_output": "bounded typed edit program emitted token by token; no A/B choices, no list of ready patches or correct answer",
+    "grammar": [
+      "replace exact AST expression with bounded pure expression",
+      "insert typed validation guard",
+      "insert event identity replay guard"
+    ],
+    "allowed_scope": "temporary isolated test fixtures only; deny network, arbitrary imports, subprocesses, filesystem outside scratch, secrets, dynamic evaluation, main changes",
+    "validation": [
+      "hash-bound exact baseline",
+      "grammar and AST policy",
+      "behavior test independent of generation",
+      "regression suite",
+      "rollback hash equality",
+      "original MonkeyPatcher review",
+      "original RUBICON queue; reviewed isolated application only"
+    ]
+  },
+  "exam": {
+    "design": "preregister split by source and semantic bug family; hold future defects and expected results outside training and model inference; no test feedback until frozen proposal scored",
+    "controls": [
+      "historical frozen model generates with same grammar",
+      "admitted R2.4 candidate with same grammar",
+      "existing symbolic/MonkeyPatcher candidate selection",
+      "no edit"
+    ],
+    "metrics": [
+      "syntactically valid output",
+      "executable repair rate on fresh defects",
+      "per-family results",
+      "protected prior abilities",
+      "invalid or unsafe proposals rejected",
+      "CPU and optimizer budget",
+      "weight and source SHA256",
+      "exact rollback"
+    ],
+    "admission": "positive repair gain versus frozen model AND strongest deterministic control with zero protected regression, repeated clean runner; independent EGO/SNAP required for broader claim",
+    "teacher": "Copilot remains KEY/ROWAN gated; no calls, no paid fallback; separately attribute teacher gain only with matched control"
+  },
+  "implementation": "PROTOCOL_ONLY; generation/validation runtime not yet implemented",
+  "authority_delta": 0,
+  "gs_delta": 0
+}
