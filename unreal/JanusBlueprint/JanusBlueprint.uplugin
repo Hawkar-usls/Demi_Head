@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1",
+  "FriendlyName": "Janus Blueprint Candidate",
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "JanusBlueprint",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
