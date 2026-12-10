@@ -93,21 +93,22 @@ def run(a):
     # Prior R1.5 final cohort is protected as well, with parent R1.4 retained.
     bank=vd.materialize(vd.build_manifest())
     protect["r15"]=sum([bank[f]["final"] for f in vd.FAMILIES],[])
-    before={"protected":vd.score(parent,protect),"novel":vl.assess(parent,held)}
-    # Pre-outcome diagnostic only: ceiling on possible gain, not a neural forecast.
-    forecast={"status":"TACHYON_ABSTAIN","predicted_gain":None,"maximum_possible_gain":before["novel"]["total"]-before["novel"]["correct"]}
+    dev=vl.assess(parent,train)
+    # Only training-side observations govern the update budget; held operations are not read until after training.
+    forecast={"status":"TACHYON_ABSTAIN","predicted_gain":None,"development_errors":dev["total"]-dev["correct"]}
     a.out.mkdir(parents=True,exist_ok=True)
-    va.write(a.out/"precommit.json",{"forecast":forecast,"parent_sha256":vd.R14_SHA,"training_ops":["AND","OR","NAND","NOR"],"held_ops":["XOR","NOT_A"],"steps":12,"discovery_sha256":hash_obj(discovery)})
+    va.write(a.out/"precommit.json",{"forecast":forecast,"parent_sha256":vd.R14_SHA,"training_ops":["AND","OR","NAND","NOR"],"held_ops":["XOR","NOT_A"],"steps":12 if forecast["development_errors"]>0 else 0,"discovery_sha256":hash_obj(discovery)})
     model=va.load(a.r15/"selected.pt")
     opt=torch.optim.AdamW(model.parameters(),lr=0.001)
     # If no open error exists, abstain from unnecessary updates.
-    steps=12 if forecast["maximum_possible_gain"]>0 else 0
+    steps=12 if forecast["development_errors"]>0 else 0
     for i in range(steps):
         batch=va.unique_subset(train,8,i)+va.unique_subset(replay,4,100+i)
         opt.zero_grad()
         loss=torch.stack([torch.nn.functional.cross_entropy(vl.scores(model,r).unsqueeze(0),torch.tensor([r[-1]])) for r in batch]).mean()
         loss.backward();opt.step()
     torch.save(model.state_dict(),a.out/"candidate.pt")
+    before={"protected":vd.score(parent,protect),"novel":vl.assess(parent,held)}
     after={"protected":vd.score(model,protect),"novel":vl.assess(model,held)}
     losses=vd.losses(before["protected"],after["protected"])
     gain=after["novel"]["correct"]-before["novel"]["correct"]
