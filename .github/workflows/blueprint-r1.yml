@@ -1,5 +1,13 @@
 name: Blueprint R1 reference exam
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/blueprint*.py'
+      - 'probes/patch_proposal_evaluator.py'
+      - 'tests/test_blueprint*.py'
+      - 'examples/blueprint_intent.json'
+      - '.github/workflows/blueprint-r1.yml'
   pull_request:
     paths:
       - 'tools/blueprint_head.py'
@@ -14,6 +22,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
