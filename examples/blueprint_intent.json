@@ -1,0 +1,5 @@
+{
+  "condition": "agent_ready",
+  "if_true": "start task",
+  "if_false": "hold task"
+}
