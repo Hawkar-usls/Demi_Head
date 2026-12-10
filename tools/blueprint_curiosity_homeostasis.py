@@ -23,7 +23,7 @@ BLOCKS=4
 RESERVE=TOTAL*15//100
 
 def modules(a):
-    for p in (a.key,a.flow,a.rowan/"tools",a.akinator):sys.path.insert(0,str(p.resolve()))
+    for p in (a.key,a.flow,a.flow/"tools",a.rowan/"tools",a.akinator):sys.path.insert(0,str(p.resolve()))
     from tools.key_resource_immunity import request_plan
     from tools.beacon_external_receiver import seal,check
     from tools.flow_r22_adaptive import reserve_policy,envelope
