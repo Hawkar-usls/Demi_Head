@@ -1,0 +1,63 @@
+name: Blueprint AUTODIDACT visual learning R1.2
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint_visual_learning.py'
+      - '.github/workflows/blueprint-visual-learning.yml'
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest discover -s tests -p 'test_blueprint*.py' -v
+      - run: GITHUB_SHA="${{ github.event.pull_request.head.sha }}" python tools/blueprint_visual_learning.py train --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-learning-weights
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  replay:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-learning-weights
+          path: evidence
+      - run: python tools/blueprint_visual_learning.py verify --out evidence --journal-path autodidact/tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-learning-autodidact-replay
+          path: |
+            evidence/verification.json
+            evidence/autodidact_journal.json
+            evidence/report.json
+          if-no-files-found: error
