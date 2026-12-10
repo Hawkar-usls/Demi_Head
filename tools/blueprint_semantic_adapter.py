@@ -16,6 +16,9 @@ def dataset(split):
         for i in range(32 if split=="train" else 12):
             a,b,c,d=[f"n{v}" for v in rng.sample(range(10000,99999),4)]
             variant=i%2 if split=="train" else i%3
+            # Numeric counterfactuals share the same original values; change only one causal field.
+            numeric=(rng.randint(1,99)/10,rng.randint(1,99)/100,rng.randint(1,99)/100,rng.randint(1,9)/10)
+            high_swarm=1.1+rng.randint(1,9)/10
             for bad in (0,1):
                 ids=[a,b,c,d];values=[0.,0.,0.,0.]
                 if f=="synapse":
@@ -34,9 +37,9 @@ def dataset(split):
                     _,s=ref.feedback_event({"seen":seen,"streak":1},event,failure)
                     label=int(s!="OBSERVED")
                 elif f=="selector":
-                    score=rng.randint(1,99)/10;loss=rng.randint(1,99)/100;val=rng.randint(1,99)/100;swarm=rng.randint(1,9)/10
+                    score,loss,val,swarm=numeric
                     if bad:
-                        if variant==0:swarm=1.1+rng.randint(1,9)/10
+                        if variant==0:swarm=high_swarm
                         elif variant==1:loss=-loss
                         else:swarm=-swarm
                     values=[score,loss,val,swarm]
@@ -60,7 +63,7 @@ def dataset(split):
                     rows.append({"id":f"{split}:{f}:{i}:{bad}:{rev}","family":f,"fact":fact,
                         "options":list(opts[::-1] if rev else opts),"label":label^rev,
                         "relation":v,"actions":[1.,0.] if rev else [0.,1.],
-                        "held_variant":split!="train" and variant==2})
+                        "held_variant":split!="train" and variant==2 and f!="paradox"})
     assert len({(r["fact"],tuple(r["options"])) for r in rows})==len(rows)
     return rows
 
@@ -128,7 +131,7 @@ def evaluate(a):
         assert torch.equal(original,torch.cat([cold.batch(base,prompts[i:i+16])[:,[65,66]] for i in range(0,len(rows),16)]))
         assert cold.anchor(base,a.native)==anchor
     assert cold.sha(parent)==cold.PIN and cold.sha(a.gnn)==cold.GNN
-    report={"schema":"janus.r24b.development.cold.v1","source_commit":manifest["source_commit"],"run_id":manifest["run_id"],"scores":result,"reference_oracle_correct":len(rows),"development_rows":len(rows),"anchor_nll":anchor,"disabled_adapter_anchor_delta":0,"base_logits_unchanged":True,"decision":"HOLD_INDEPENDENT_EXAM_AND_NATIVE_ROUTING","gs_delta":0,"production":False,"scope":"reference-generated counterfactual development examples, all four families trained; variant 2 held for development; deterministic relational primitives not learned; no proof of autonomous engineering"}
+    report={"schema":"janus.r24b.development.cold.v1","source_commit":manifest["source_commit"],"run_id":manifest["run_id"],"scores":result,"reference_oracle_correct":len(rows),"development_rows":len(rows),"anchor_nll":anchor,"disabled_adapter_anchor_delta":0,"base_logits_unchanged":True,"decision":"HOLD_INDEPENDENT_EXAM_AND_NATIVE_ROUTING","gs_delta":0,"production":False,"scope":"reference-generated counterfactual development examples, all four families trained; variant 2 held for development in graph, event and metric families (event is a new combination), not paradox; deterministic relational primitives not learned; no proof of autonomous engineering"}
     cold.dump(a.out/"report.json",report)
     print("R24B_DEVELOPMENT",json.dumps({k:{i:j for i,j in v.items() if i!="per_case"} for k,v in result.items()},sort_keys=True))
 if __name__=="__main__":
