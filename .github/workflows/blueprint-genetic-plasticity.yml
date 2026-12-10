@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/blueprint_protected_adapter.py'
       - 'tools/blueprint_semantic_adapter.py'
+      - 'tools/blueprint_causal_constraint_adapter.py'
       - '.github/workflows/blueprint-genetic-plasticity.yml'
   pull_request:
     paths:
@@ -262,7 +263,7 @@ jobs:
           if-no-files-found: error
 
   semantic-development-train:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'Hawkar-usls/Demi_Head' && github.event.repository.private == false
+    if: github.event_name == 'push' && !contains(github.event.head_commit.message, 'R2.4C') && github.ref == 'refs/heads/main' && github.repository == 'Hawkar-usls/Demi_Head' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -366,5 +367,113 @@ jobs:
         with:
           name: semantic-development-cold
           path: semantic-evidence/
+          retention-days: 30
+          if-no-files-found: error
+
+  causal-development-train:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'R2.4C') && github.ref == 'refs/heads/main' && github.repository == 'Hawkar-usls/Demi_Head' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: cbc87263d318dc944b91de91c2473cc4fe81197e
+          path: native
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            janus_model/__init__.py
+            janus_model/model.py
+            janus_model/checkpoint_admission.py
+            janus_model/checkpoints/promoted.pt
+            janus_model/state/JANUS_MODEL_STATE.json
+            janus_model/eval/JANUS_ANCHOR_EVAL-v1.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48642256057
+          name: heritable-cold-input
+          path: prior-gnn
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48649305092
+          name: engineering-genetic-memory
+          path: r23
+      - name: Train shared constraint scorer and shuffled-label control
+        run: |
+          set -euo pipefail
+          PY="$(command -v python)"
+          sudo unshare --net -- env -i PATH=/usr/bin:/bin HOME=/tmp PYTHONDONTWRITEBYTECODE=1 SOURCE_HEAD="$GITHUB_SHA" GITHUB_RUN_ID="$GITHUB_RUN_ID" "$PY" tools/blueprint_causal_constraint_adapter.py train --native native --r23 r23 --gnn prior-gnn/candidate.pt --out causal-pack
+          sudo chown -R "$(id -u):$(id -g)" causal-pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: causal-development-weights
+          path: causal-pack/
+          retention-days: 30
+          if-no-files-found: error
+  causal-development-cold:
+    needs: causal-development-train
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: cbc87263d318dc944b91de91c2473cc4fe81197e
+          path: native
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            janus_model/__init__.py
+            janus_model/model.py
+            janus_model/checkpoint_admission.py
+            janus_model/checkpoints/promoted.pt
+            janus_model/state/JANUS_MODEL_STATE.json
+            janus_model/eval/JANUS_ANCHOR_EVAL-v1.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48642256057
+          name: heritable-cold-input
+          path: prior-gnn
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48649305092
+          name: engineering-genetic-memory
+          path: r23
+      - uses: actions/download-artifact@v4
+        with:
+          name: causal-development-weights
+          path: causal-pack
+      - name: Evaluate on separate runner with no network or weight updates
+        run: |
+          set -euo pipefail
+          PY="$(command -v python)"
+          sudo unshare --net -- env -i PATH=/usr/bin:/bin HOME=/tmp PYTHONDONTWRITEBYTECODE=1 SOURCE_HEAD="$GITHUB_SHA" GITHUB_RUN_ID="$GITHUB_RUN_ID" "$PY" tools/blueprint_causal_constraint_adapter.py evaluate --native native --r23 r23 --gnn prior-gnn/candidate.pt --pack causal-pack --out causal-evidence
+          sudo chown -R "$(id -u):$(id -g)" causal-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: causal-development-cold
+          path: causal-evidence/
           retention-days: 30
           if-no-files-found: error
