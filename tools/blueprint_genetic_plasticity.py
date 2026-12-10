@@ -66,6 +66,18 @@ def main(a):
         assert t["status"]=="DEVELOPMENT_REFERENCE_ONLY" and t["reference_tests"]["correct"]==t["reference_tests"]["total"]
     assert cold.sha(a.gnn)==cold.GNN
     parent=a.native/"janus_model/checkpoints/promoted.pt";base=cold.load(a.native,parent,cold.PIN)
+    if a.diagnostics_only:
+        development=rows(FAMILIES[:3],range(201,213),"development")
+        result={"source_commit":os.environ.get("SOURCE_HEAD"),"run_id":os.environ.get("GITHUB_RUN_ID"),
+                "parent_sha256":cold.PIN,"gnn_sha256":cold.GNN,"r23_sha256":report["genetic_memory_sha256"],
+                "frozen":cold.diagnose_development(base,development),
+                "constant_a":cold.development_diagnostics(development,[[1.,0.]]*len(development)),
+                "constant_b":cold.development_diagnostics(development,[[0.,1.]]*len(development))}
+        assert cold.sha(parent)==cold.PIN and cold.sha(a.gnn)==cold.GNN
+        a.out.mkdir(exist_ok=False)
+        cold.dump(a.out/"development-diagnostics.json",result)
+        print("R24A_DEVELOPMENT_DIAGNOSTICS",json.dumps(result,sort_keys=True))
+        return
     train=rows(FAMILIES[:3],range(101,125),"train")
     # Fail before any optimizer step if the preregistered split overlaps.
     check_split(train,build_exam())
@@ -103,4 +115,5 @@ def main(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("native","r23","gnn","out"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--diagnostics-only",action="store_true")
     main(p.parse_args())

@@ -227,6 +227,38 @@ OBJECTIVE_TRUTH_FROM_MODEL_OUTPUT = FORBIDDEN
 
 Schema validity establishes structure, not truth. A hash establishes integrity, not truth. Multiple presentations establish repetition, not independence. A registered capability contract establishes a typed door, not provider realization.
 
+## R2.4A development diagnostics — HOLD
+
+Status at 2026-12-10 22:12:20 UTC / 2026-12-11 00:12:20 Kyiv (EET).
+Integrated main baseline: `3f9d88a5212f87cd6a7fc6cd88c34fb2307a0be8`.
+[R2.4 run](https://github.com/Hawkar-usls/Demi_Head/actions/runs/48653312970)
+retained the parent but both arms lost 54 prior correct cases and exceeded
+the anchor NLL limit. Half accuracy alone does not establish position collapse.
+
+The optional `--diagnostics-only` mode uses development examples and reports
+raw A/B logits, margins, confusion, prediction bias, paired accuracy and
+reversal equivariance, with frozen and constant controls. It does not construct
+or score the published exam. Run in the same isolated, credential-free CPU
+environment as R2.4 with verified `--native`, `--r23`, `--gnn`, and new `--out`
+paths. It checks the existing parent and GNN hashes; no training is performed.
+The R2.4 workflow has a separate network-isolated development job; its legacy
+training and published exam jobs run only for the historical PR branch.
+
+No R2.4A development model run or local checkpoint verification is claimed:
+the CPU PyTorch package was unavailable in the preparation environment. A
+source-bound GitHub Actions diagnostic run is required; it has not yet been
+observed. The [main reference regression](https://github.com/Hawkar-usls/Demi_Head/actions/runs/48659325144)
+passed at the baseline, not this change.
+This diagnostic is not the requested adapter, semantic counterfactual study,
+or independent evaluator. Checkpoint custody, SWARM routing, full comparisons,
+and independent EGO/SNAP admission remain unresolved. No final answers are
+created or read; R2.5 remains blocked and GS is +0.
+See [EGO custody](https://github.com/Hawkar-usls/Janus-Demiurge/issues/1152),
+[GS](https://github.com/Hawkar-usls/Janus-Demiurge/issues/1138),
+[RUBICON](https://github.com/Hawkar-usls/Janus-Demiurge/pull/1132),
+[KEY](https://github.com/Hawkar-usls/Janus-Demiurge/pull/1136), and
+[teacher transport](https://github.com/Hawkar-usls/Janus-Demiurge/pull/1125).
+
 ## Validation
 
 ```bash
