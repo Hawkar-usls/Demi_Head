@@ -1,0 +1,83 @@
+name: KEY R3.6A cross-repository exam
+on:
+  pull_request:
+    paths: ['.github/workflows/key-circulation-r36-exam.yml']
+permissions:
+  contents: read
+concurrency:
+  group: key-r36-exam-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  request:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/key-r36-circulation-exam' && github.run_attempt == 1
+    uses: Hawkar-usls/Janus-Demiurge/.github/workflows/key-request-port-r35.yml@26787209bf1a717c9e4ccd1d086b1f65364d55bd
+    with:
+      component: member:guardian_cortex
+      capability: code
+      task_id: key-r36-cpu-exam
+  execute:
+    needs: request
+    uses: Hawkar-usls/Janus-Demiurge/.github/workflows/key-circulation-port-r36.yml@58663c70e840f312f84a418000c0f1440347b3e3
+  consume:
+    needs: execute
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: key-request-${{ github.run_id }}-${{ github.run_attempt }}
+          path: request
+      - uses: actions/download-artifact@v4
+        with:
+          name: key-cpu-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result
+      - name: Independently verify actual result and acknowledge
+        run: |
+          python - <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          def digest(x):
+              return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+          def read(path):
+              p=Path(path)
+              assert p.stat().st_size<=65536
+              x=json.loads(p.read_bytes())
+              assert x["sha256"]==digest({k:v for k,v in x.items() if k!="sha256"})
+              return x
+          q=read("request/key-request.json")
+          c=read("result/reservation.json")
+          r=read("result/result.json")
+          assert q["schema"]=="janus.key.request_port.r35"
+          assert c["schema"]=="janus.key.cpu_exam.reservation.r36a"
+          assert r["schema"]=="janus.key.cpu_exam.result.r36a"
+          assert q["request"]["task_id"]==c["task_id"]==r["task_id"]=="key-r36-cpu-exam"
+          assert q["caller_repository"]==c["caller_repository"]==os.environ["GITHUB_REPOSITORY"]
+          assert q["caller_run"]==c["caller_run"]==r["caller_run"]==os.environ["GITHUB_RUN_ID"]
+          assert q["caller_commit"]==c["caller_commit"]==r["caller_commit"]==os.environ["GITHUB_SHA"]
+          assert c["caller_workflow"]==os.environ["GITHUB_WORKFLOW_REF"] and c["run_attempt"]==1
+          assert q["sha256"]==c["request_sha256"]==r["request_sha256"] and c["sha256"]==r["reservation_sha256"]
+          assert all(type(x["paid_budget"]) is int and x["paid_budget"]==0 and type(x["provider_calls"]) is int and x["provider_calls"]==0 for x in (q,c,r))
+          assert q["execution_authority"] is c["production_authority"] is r["production_authority"] is False
+          # Independent sieve, not the executor's trial division.
+          flags=[True]*4097
+          flags[0]=flags[1]=False
+          for n in range(2,65):
+              if flags[n]:
+                  for k in range(n*n,4097,n): flags[k]=False
+          primes=[n for n,v in enumerate(flags) if v]
+          expected={"prime_count":len(primes),"prime_sum":sum(primes),"prime_sha256":hashlib.sha256(",".join(map(str,primes)).encode()).hexdigest()}
+          assert r["payload"]==expected
+          ack={"schema":"janus.key.cpu_exam.ack.r36a","caller_repository":os.environ["GITHUB_REPOSITORY"],"caller_run":os.environ["GITHUB_RUN_ID"],"caller_commit":os.environ["GITHUB_SHA"],"request_sha256":q["sha256"],"reservation_sha256":c["sha256"],"result_sha256":r["sha256"],"verified_payload":expected,"paid_budget":0,"provider_calls":0,"production_authority":False,"status":"BOUNDED_CPU_RESULT_VERIFIED"}
+          ack["sha256"]=digest(ack)
+          Path("key-ack.json").write_text(json.dumps(ack,sort_keys=True)+"\n")
+          print("KEY_R36A_ACK",json.dumps(ack,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-cpu-ack-${{ github.run_id }}-${{ github.run_attempt }}
+          path: key-ack.json
+          if-no-files-found: error
+          retention-days: 30
