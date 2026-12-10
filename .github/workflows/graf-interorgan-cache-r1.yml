@@ -1,0 +1,52 @@
+name: GRAF R1 interorgan cache exam
+on:
+  pull_request:
+    paths: ['tools/graf_interorgan_cache.py', '.github/workflows/graf-interorgan-cache-r1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receive:
+    if: github.repository == 'Hawkar-usls/Demi_Head' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Receive exact durable packet from DEMIURGE
+        run: python3 -m tools.graf_interorgan_cache fetch
+      - name: KEY repository-local capacity guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          used=$(gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq '.active_caches_size_in_bytes')
+          size=$(du -sb "$RUNNER_TEMP/graf-packet-r1" | cut -f1)
+          [[ "$used" =~ ^[0-9]+$ && "$size" =~ ^[0-9]+$ ]]
+          test "$((used+size+1048576))" -le 9000000000
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/graf-packet-r1
+          key: graf-r1-36dcfb8267f925c8090ba5051be8c6574a2ffc8e-${{ github.run_id }}-${{ github.run_attempt }}
+  inherit:
+    needs: receive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start cache transport measurement
+        run: date +%s%N > "$RUNNER_TEMP/graf-start"
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/graf-packet-r1
+          key: graf-r1-36dcfb8267f925c8090ba5051be8c6574a2ffc8e-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Readback on independent runner without source payload downloads
+        run: |
+          set -euo pipefail
+          python3 -m tools.graf_interorgan_cache verify
+          echo "GRAF_CACHE_RESTORE_AND_VERIFY_NS=$(( $(date +%s%N) - $(cat "$RUNNER_TEMP/graf-start") ))"
