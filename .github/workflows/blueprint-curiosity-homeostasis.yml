@@ -1,0 +1,340 @@
+name: Blueprint R1.8 predictive curiosity homeostasis
+on:
+  pull_request:
+    paths:
+      - 'tools/blueprint_curiosity_homeostasis.py'
+      - '.github/workflows/blueprint-curiosity-homeostasis.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 30343ff5244fc850e6990b09fda2066453fec633
+          path: registry
+          sparse-checkout: data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 0c774fa8ae44a30790f15df900ff7ccd9fb78f21
+          path: ego
+          sparse-checkout: research/ego
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: e401f66a2ecece8def6aabf021720d0fa326706e
+          path: akinator
+          sparse-checkout: research/akinator_r1/akinator_universal.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 490ff71eab4c59cb6eeb98aef431c43f08ecf4c2
+          path: beetle
+          sparse-checkout: tools/beetle_runtime_consumer.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 6e9ae702d1ab56a5e3c4b95f2112203b147ea827
+          path: tachyon
+          sparse-checkout: |
+            tachyon_engine.py
+            config.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 26787209bf1a717c9e4ccd1d086b1f65364d55bd
+          path: key
+          sparse-checkout: |
+            tools/key_resource_immunity.py
+            tools/key_smartkeyring.py
+            tools/key_cat_log_daily.py
+            tools/beacon_external_receiver.py
+            protocol/KEY_RESOURCE_IMMUNITY_R35.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 078844f55ab093ed26708e9fb4713d2fd0492d87
+          path: rowan
+          sparse-checkout: tools/scavenger_r21_atlas.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 37046a1cf826a5b41d52069890929fc1f3696670
+          path: flow
+          sparse-checkout: |
+            tools/flow_r22_adaptive.py
+            tools/flow_r2_flight.py
+            tools/flow_i0_wave.py
+            tools/i0_measurement_adapter.py
+            tools/key_r25_resource_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install scikit-learn==1.6.1
+      - name: Verify prior run heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48499099745" | jq -e '.head_sha=="0a4dd767c4233f7addc52c92d40801e5135f4a89" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500276043" | jq -e '.head_sha=="411d106604f1650175b57967b64e46812473bcf4" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48518543029" | jq -e '.head_sha=="726e804196f8beefc6c7fc2e18d1210c08302634" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48519336246" | jq -e '.head_sha=="41f88fe025500db1eaf37c510649ec70bd899d92" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48525029258" | jq -e '.head_sha=="4473bc1643293a50919a16a1754dd05f05faba65" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48525791000" | jq -e '.head_sha=="ec4ade7d526570d77ac7ffefefbb7db1e84fa31a" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48499099745
+          name: visual-learning-weights
+          path: r12
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48500276043
+          name: cross-organ-zero-shot-evidence
+          path: r13
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48518543029
+          name: visual-autodidact-candidate
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48519336246
+          name: visual-discovery-candidate
+          path: r15
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48525029258
+          name: visual-curiosity-candidate
+          path: r16
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48525791000
+          name: visual-predictive-precommit
+          path: r17-pre
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48525791000
+          name: visual-predictive-settlement
+          path: r17-set
+      - name: Freeze bounded curiosity allocation
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: JANUS_BASE_DIR="$RUNNER_TEMP/janus-r18" python tools/blueprint_curiosity_homeostasis.py plan --prior prior --r12 r12 --r13 r13 --catalog registry/data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json --journal autodidact/tools --ego ego/research/ego --r16 r16 --r17-pre r17-pre --r17-set r17-set --tachyon tachyon --key key --rowan rowan --flow flow --akinator akinator/research/akinator_r1 --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-homeostasis-plan
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  settle:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 30343ff5244fc850e6990b09fda2066453fec633
+          path: registry
+          sparse-checkout: data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/-Terminal-for-Janus
+          ref: c6174ee45e6d113aca3b413c661047738ffdfa79
+          path: autodidact
+          sparse-checkout: tools/janus_autodidact_method_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 0c774fa8ae44a30790f15df900ff7ccd9fb78f21
+          path: ego
+          sparse-checkout: research/ego
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: e401f66a2ecece8def6aabf021720d0fa326706e
+          path: akinator
+          sparse-checkout: research/akinator_r1/akinator_universal.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 490ff71eab4c59cb6eeb98aef431c43f08ecf4c2
+          path: beetle
+          sparse-checkout: tools/beetle_runtime_consumer.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 6e9ae702d1ab56a5e3c4b95f2112203b147ea827
+          path: tachyon
+          sparse-checkout: |
+            tachyon_engine.py
+            config.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 26787209bf1a717c9e4ccd1d086b1f65364d55bd
+          path: key
+          sparse-checkout: |
+            tools/key_resource_immunity.py
+            tools/key_smartkeyring.py
+            tools/key_cat_log_daily.py
+            tools/beacon_external_receiver.py
+            protocol/KEY_RESOURCE_IMMUNITY_R35.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 078844f55ab093ed26708e9fb4713d2fd0492d87
+          path: rowan
+          sparse-checkout: tools/scavenger_r21_atlas.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 37046a1cf826a5b41d52069890929fc1f3696670
+          path: flow
+          sparse-checkout: |
+            tools/flow_r22_adaptive.py
+            tools/flow_r2_flight.py
+            tools/flow_i0_wave.py
+            tools/i0_measurement_adapter.py
+            tools/key_r25_resource_memory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install scikit-learn==1.6.1
+      - name: Verify prior run heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48499099745" | jq -e '.head_sha=="0a4dd767c4233f7addc52c92d40801e5135f4a89" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48500276043" | jq -e '.head_sha=="411d106604f1650175b57967b64e46812473bcf4" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48518543029" | jq -e '.head_sha=="726e804196f8beefc6c7fc2e18d1210c08302634" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48519336246" | jq -e '.head_sha=="41f88fe025500db1eaf37c510649ec70bd899d92" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48525029258" | jq -e '.head_sha=="4473bc1643293a50919a16a1754dd05f05faba65" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48525791000" | jq -e '.head_sha=="ec4ade7d526570d77ac7ffefefbb7db1e84fa31a" and .conclusion=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48499099745
+          name: visual-learning-weights
+          path: r12
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48500276043
+          name: cross-organ-zero-shot-evidence
+          path: r13
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48518543029
+          name: visual-autodidact-candidate
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48519336246
+          name: visual-discovery-candidate
+          path: r15
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48525029258
+          name: visual-curiosity-candidate
+          path: r16
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48525791000
+          name: visual-predictive-precommit
+          path: r17-pre
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48525791000
+          name: visual-predictive-settlement
+          path: r17-set
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-homeostasis-plan
+          path: evidence
+      - name: Measure selected curiosity and fixed controls
+        env:
+          SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: JANUS_BASE_DIR="$RUNNER_TEMP/janus-r18" python tools/blueprint_curiosity_homeostasis.py settle --prior prior --r12 r12 --r13 r13 --catalog registry/data/JANUS-BLUEPRINT-VERSION-LIBRARY-R1-20261210.json --journal autodidact/tools --ego ego/research/ego --r16 r16 --r17-pre r17-pre --r17-set r17-set --tachyon tachyon --key key --rowan rowan --flow flow --akinator akinator/research/akinator_r1 --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-homeostasis-settlement
+          path: |
+            evidence/settlement.json
+            evidence/journal.json
+            evidence/plan.json
+            evidence/rowan.sqlite
+            evidence/plan_cost.json
+          if-no-files-found: error
