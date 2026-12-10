@@ -75,5 +75,51 @@
   },
   "paid_calls": 0,
   "authority_delta": 0,
-  "gs_delta": 0
+  "gs_delta": 0,
+  "teacher_independence": {
+    "status": "PREREGISTERED_NOT_EXECUTED",
+    "goal": "Demonstrate that teacher-derived skill persists in JANUS trainable parameters after teacher and its outputs are absent at inference.",
+    "training": {
+      "teacher_route": "original KEY and ROWAN only; blocked until validated transport and zero additional spend",
+      "admit_only": "executable tests and independent semantic review; no fabricated teacher output",
+      "split": "freeze defect-family and source-commit groups before teaching; held-out defects and answers unavailable to teacher and trainer",
+      "controls": [
+        "same frozen parent without updates",
+        "same architecture and optimizer budget with native-only examples",
+        "teacher-assisted inference without training",
+        "teacher-distilled candidate"
+      ]
+    },
+    "cold_exam": {
+      "runner": "new GitHub-hosted CPU job, no Copilot credentials or permission",
+      "inputs_allowlist": [
+        "pinned inference source",
+        "parent checkpoint",
+        "candidate checkpoint",
+        "independently held task input and evaluator"
+      ],
+      "deny": [
+        "teacher transcript",
+        "teacher example cache",
+        "retrieval index",
+        "external inference",
+        "optimizer or training during exam"
+      ],
+      "network": "require inference in network-isolated sandbox; not yet implemented",
+      "verify": "exact SHA-256 of each input; weights-only intervention: swap parent/candidate on identical inference code and inputs; restore parent and replay; compare native-only trained control with equal budget",
+      "metrics": [
+        "unseen defect resolution",
+        "protected skill retention",
+        "teacher-free CPU and wall time",
+        "changed parameter count",
+        "parent and candidate SHA-256",
+        "exact rollback"
+      ],
+      "admission": "positive paired improvement versus parent AND matched native-only trained control on unseen families, zero protected losses, reproducible cold replay; otherwise HOLD and retain parent",
+      "durability": "checkpoint plus manifest in durable verified NIMB custody required before promotion; expiring Actions artifact alone insufficient",
+      "claim_ceiling": "no Copilot-specific learning attribution without actual validated teacher material and matched control"
+    },
+    "production": false,
+    "gs_delta": 0
+  }
 }
