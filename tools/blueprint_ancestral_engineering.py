@@ -60,7 +60,8 @@ def main(a):
     policy=read(a.rex/"rex/policy.json")
     for name,oldfile,newfile,oe,ne,b,c,expected,receipt,reason in cases:
         base=sha(oldfile.read_bytes());cand=sha(newfile.read_bytes())
-        need=indus.build(module_key=name,source_sha256=base,failure_receipt_sha256=receipt,reason=reason,target_path=oldfile.name)
+        failure={"schema":"janus.r22.historical_failure_observation.v1","run_id":48633762535 if name=="nested_cpu_receipt" else 48640921960,"job_id":149466085173 if name=="nested_cpu_receipt" else 149491997965,"log_line":"2026-12-10T20:01:35.0916430Z KeyError: 'cpu_seconds'" if name=="nested_cpu_receipt" else "2026-12-10T20:36:44.7437731Z AssertionError: NETWORK_NAMESPACE_REQUIRED","replay_receipt_sha256":receipt,"scope":"recorded log excerpt, not original complete log archive"}
+        need=indus.build(module_key=name,source_sha256=base,failure_receipt_sha256=sha(canonical(failure)),reason=reason,target_path=oldfile.name)
         assert need["status"]=="REPAIR_CANDIDATE" and not any(need["authority"].values())
         # Explicit operator-authored desire, not autonomous need discovery.
         desire={"schema":"janus.rex.desires.v1","authority":{"authority_delta":0},"requests":[{"desire_id":"r22-"+name,"status":"REQUESTED","module_id":"r22_"+name,"template":"json_projection","purpose":"Project immutable repair candidate identity for review","config":{"keys":["module_key","source_sha256","failure_receipt_sha256","repair_candidate_sha256"],"constants":{"status":"REVIEW_ONLY"}},"nexus":{"request_autorun":False}}]}
@@ -82,7 +83,7 @@ def main(a):
         passed_after=(c=={"value":["lo"]}) if name=="namespace_observer" else c=={"value":cpu}
         review=monkey.evaluate(proposal={"origin":"historical_repair","baseline_sha256":base,"candidate_sha256":cand,"patch_class":"bounded_source_expression_replay"},audit_receipt={"status":"EXPRESSION_ONLY_NOT_FULL_SOURCE_AUDIT","source_sha256":cand},metric_receipt={"baseline_sha256":base,"candidate_sha256":cand,"execution_origin":"ci_test","direction":"maximize","baseline_metric":int(passed_before),"candidate_metric":int(passed_after),"metric_name":"historical_expression_replay"})
         assert review["decision"]=="HOLD" and not any(review["authority"].values())
-        rows.append({"family":name,"baseline_sha256":base,"candidate_sha256":cand,"before_expression":oe,"after_expression":ne,"before":b,"after":c,"before_pass":passed_before,"after_pass":passed_after,"indus":need,"rex_projection_sha256":sha(source.encode()),"rex_projection":projection,"monkey":review,"lesson_origin":"PINNED_HISTORICAL_REPAIR_NOT_COPILOT","training_admission":False})
+        rows.append({"family":name,"baseline_sha256":base,"candidate_sha256":cand,"before_expression":oe,"after_expression":ne,"before":b,"after":c,"before_pass":passed_before,"after_pass":passed_after,"failure_observation":failure,"indus":need,"rex_projection_sha256":sha(source.encode()),"rex_projection":projection,"monkey":review,"lesson_origin":"PINNED_HISTORICAL_REPAIR_NOT_COPILOT","training_admission":False})
     # Explicitly not GOLEM R17.1's equality-task schema; requires engineering-specific native admission.
     packet={"schema":"janus.golem.engineering_curriculum_candidate.v1","scope":"two historical expression replays, correlated known fixes, not blind final test","rows":rows,"teacher_status":"HOLD_NO_VERIFIED_COPILOT_TEACHER_PACKET","golem_teacher_reference":"46a5d13e6d2b23fbddd0c2756acf4dfad371bd94","native_golem_training":False,"trainable_weights_updated":False,"training_admission":False,"parent_sha256":PARENT}
     write(a.out/"curriculum-candidate.json",packet)
