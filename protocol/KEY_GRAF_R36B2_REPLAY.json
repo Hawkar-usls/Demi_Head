@@ -1,0 +1,9 @@
+{
+  "schema": "janus.key.graf.r36b2.replay_exam.v1",
+  "source_run": "48614679017",
+  "source_commit": "5e8ea42d27bb67ccb5bb04a8aee9669c687d417d",
+  "previous_delivery_run": "48616131491",
+  "expected": "IDEMPOTENT_NO_WRITE",
+  "paid_budget": 0,
+  "production": false
+}
