@@ -1,18 +1,18 @@
 {
-  "artifact_id": 16430675025,
+  "artifact_id": 16555650927,
   "artifact_retention_days": 7,
-  "artifact_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/48597957700/artifacts/16430675025",
-  "bundle_bytes": 1076983849,
+  "artifact_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/48844402735/artifacts/16555650927",
+  "bundle_bytes": 1078360868,
   "bundle_file": "janus-demiurge.bundle",
-  "bundle_sha256": "b02728329476ebdf4b0efe3a3a5bc6bc23548551b272953798f7208283a133e8",
+  "bundle_sha256": "a4d388afe35fb14489b7f92fa660272ee2c86987fb57074f384f095845962541",
   "checks": {
     "all_refs_match": true,
     "bundle_sha256_matches": true,
     "bundle_verify": true,
     "git_fsck_full_strict": true,
-    "restored_ref_count": 2393
+    "restored_ref_count": 2548
   },
-  "created_at": "2026-12-10T16:52:52.885561+00:00",
+  "created_at": "2026-12-11T18:12:15.912607+00:00",
   "excludes": [
     "local Habitat private journal",
     "credentials and runtime secrets",
@@ -27,18 +27,18 @@
     "status": "PASSED",
     "suite": "test_beetle_runtime_consumer.py"
   },
-  "refs_sha256": "e059ed9295cdd38779e766e15e59d783af93857f9e368bb00d6512f361104b3b",
+  "refs_sha256": "bc27c5db884c471eb09b554ecb1f5334e161400d04e734853e2b09acf79fafb3",
   "restored_code_executed_on_host": false,
-  "run_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/48597957700",
+  "run_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/48844402735",
   "schema": "janus.repository_recovery.v1",
   "scope": "All fetched Git refs and reachable history, tracked code, configuration, state and model weights",
-  "source_main_sha": "dcecb5633dc8e3b05d4ae022d65df7569efc3a72",
-  "source_memory_sha": "ff2ee861f2e926f69fd5d0374d181b3f2565aa76",
+  "source_main_sha": "abb28c10d4e7f898a61d42a098a3ab2e43f6ec55",
+  "source_memory_sha": "4aa5662338f6b0422fb236833489c787c481b813",
   "source_repository": "Hawkar-usls/Janus-Demiurge",
   "status": "REPOSITORY_RECOVERY_VERIFIED",
   "storage_repository": "Hawkar-usls/Demi_Head",
   "storage_status": "GITHUB_ACTIONS_ARTIFACT_STORED",
-  "tracked_main_file_count": 20495,
+  "tracked_main_file_count": 20995,
   "whole_organism_recovery_verified": false,
-  "workflow_sha": "217b14b3448b739fbe494ff909c655781343a258"
+  "workflow_sha": "3ba3efc836679d62a3aa7e03fba6624e592b0900"
 }
