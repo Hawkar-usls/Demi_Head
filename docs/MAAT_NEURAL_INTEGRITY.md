@@ -35,3 +35,15 @@ All these presentations derive from the same observed training attempt; they are
 Normal convergence is not established. Layer-local starvation and gradient explosion remain unknown; regression is observed, but its cause is not identified. The imported report is a retrospective external review, not a native organ attestation.
 
 No new route admission, external effect, authority transfer, model-state change, paid operation or training admission is introduced here. No new workflow is created. The existing repository contract validation checks the imported JSON and this local link. A successful contract check does not prove cross-organ execution.
+
+## R1.6K — atlas abstention (2026-12-11)
+
+**ABSTAIN — research evidence only.** The original MAAT observation path is unchanged. This is a read-only evidence update in the existing DemiHead inspection surface, not a new execution route.
+
+- [Frozen R1.6K evidence and decision](https://github.com/Hawkar-usls/janus-meta-registry/blob/c3922895a998e6cf87cf28a5534eab5c0b6cbb1b/data/JANUS-OSIRIS-R16K-EPISTEMIC-ABSTENTION-2026-12-11-v1.0.json)
+- [Actual uncertainty exam](https://github.com/Hawkar-usls/Janus-Demiurge/actions/runs/48790581881): all three interval methods covered 8/10 evaluation blocks, below nominal 9/10; recalibrated point MAE 0.0016678504645824433, zero baseline 0.0016436196863651275. One research lineage; no independent generalization claim.
+- [Historical replay](https://github.com/Hawkar-usls/Janus-Demiurge/actions/runs/48786517088): 512 scalar comparisons exactly reproduced, 3 drift candidates and 13 original-not-validated tensors. Reproducibility is not predictive validity.
+
+The atlas must not be presented as a validated directional prediction. Missing evidence: independent prospective cohorts, coverage and risk thresholds frozen before outcomes, benefit versus simple baseline, and native receipt consumption. A suggested additional measurement is a human-reviewed prospective diagnostic, not an automatic command or a learning label. No model-state change, promotion, dispatch or new authority. No EGO/AIFC/SNAP attestation or native NIMB acknowledgement is claimed.
+
+Copilot review [issue 1179](https://github.com/Hawkar-usls/Janus-Demiurge/issues/1179) remains gated by [KEY admission run 48786232427](https://github.com/Hawkar-usls/Janus-Demiurge/actions/runs/48786232427): current remaining included quota, hard zero-overage policy and ROWAN reservation not verified. No provider invocation for this review.
