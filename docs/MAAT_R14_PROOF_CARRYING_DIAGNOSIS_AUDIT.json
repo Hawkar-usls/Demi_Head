@@ -1,0 +1,84 @@
+{
+  "schema": "janus.demihead.maat.r14.external_evidence_audit.v1",
+  "status": "HOLD_NATIVE_DIAGNOSIS_NOT_ATTESTED",
+  "scope": "Retrospective read-only audit; not a native organ receipt or authorization",
+  "source": {
+    "demihead_commit": "a40a7ba4f8c99a59a50b0e1cf3f0a231c1e8e185",
+    "review_blob": "d68d9accf1f1493088607aab44f0ece8466c9850",
+    "archive_blob": "186c4074fff2688413ff6a1b9cb16e29a06db97e",
+    "run": 48743048736,
+    "job": 149839771495
+  },
+  "checks": {
+    "mirror_exact": true,
+    "archive_binding": true,
+    "ordinals": true,
+    "norm_bounds": true,
+    "fraction_bounds": true,
+    "time_order": true,
+    "minimum_matches": true,
+    "maximum_matches": true,
+    "small_fraction_matches": true,
+    "adaptive_delta_matches": true,
+    "anchor_delta_matches": true,
+    "terminal_matches": true
+  },
+  "root_accounting": {
+    "distinct_training_attempts": 1,
+    "independent_replications_confirmed": 0,
+    "method": "External source accounting consistent with existing KETO; KETO not invoked on this record"
+  },
+  "adapters": {
+    "I0": {
+      "blob": "9318765887372ef64d38f734b6317ab03e342a37",
+      "status": "DOMAIN_CONTRACT_MISMATCH",
+      "reason": "Current I0 adapter includes mining/hash exposure and SHA-specific claim flags; no native MAAT measurement receipt observed."
+    },
+    "FUNDAMENTUM": {
+      "blob": "3cc89fbe82fdea443b20403ccfcb290e12314238",
+      "status": "HOLD",
+      "reason": "Current adapter assesses bicameral schemas as context, not independent proof. No native MAAT invariant proof receipt observed."
+    },
+    "AIFC": {
+      "blob": "83e44038baca21cb7840667090bba1f64f245857",
+      "status": "NOT_EVALUATED",
+      "reason": "AIFC witness adapter requires terminal trial with 13 mandatory gates. Gradient archive is not such a trial. No evidence grade assigned."
+    },
+    "KETO": {
+      "blob": "a4435b2b8ba2d34a3c17d823f22eab9ecca15bb1",
+      "status": "REFERENCE_INSPECTED"
+    }
+  },
+  "existing_demihead_ci": {
+    "run": 48744868715,
+    "job": 149845857223,
+    "conclusion": "success",
+    "scope": "Existing contract and reference tests, not a MAAT diagnosis attestation"
+  },
+  "verdicts": [
+    {
+      "name": "NORMAL_CONVERGENCE",
+      "verdict": "NOT_ESTABLISHED",
+      "reason": "Falling aggregate norm does not establish convergence; both terminal holdout losses worsened."
+    },
+    {
+      "name": "GRADIENT_STARVATION",
+      "verdict": "UNKNOWN",
+      "reason": "No missing parameter gradients and low global small-gradient fraction, but no layer-level evidence or causal isolation."
+    },
+    {
+      "name": "GRADIENT_EXPLOSION",
+      "verdict": "UNKNOWN",
+      "reason": "Finite norms throughout recorded successful steps; no calibrated threshold or failure-complete telemetry. No observed nonfinite event in this run."
+    },
+    {
+      "name": "LEARNING_CONFLICT",
+      "verdict": "UNKNOWN_CAUSE__REGRESSION_OBSERVED",
+      "reason": "Both terminal losses worsened; cause, gradient conflict and loss of particular skills are not identified."
+    }
+  ],
+  "authority_delta": 0,
+  "gs_delta": 0,
+  "training_admission": false,
+  "automatic_correction": false
+}
