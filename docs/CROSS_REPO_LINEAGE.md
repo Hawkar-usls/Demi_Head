@@ -132,3 +132,7 @@ Future code reuse requires a separate record naming:
 - why reuse is preferable to a fresh small implementation.
 
 Until such a record exists, sibling repositories are methodological references only. The Cosmos proof bridge is an explicit exception only for the exact pin and narrow operation documented in `docs/COSMOS_PROOF_GATE.md`; it transfers proof evidence, not ambient authority.
+
+## MAAT neural integrity evidence
+
+See [MAAT — neural integrity evidence](MAAT_NEURAL_INTEGRITY.md) for the exact historical gradient-review import and the boundaries of the original I0, FUNDAMENTUM, AIFC, TACHYON, NIMB and SIMPTOMAT interfaces. This is read-only inspection, not a new proof or model-admission route.
