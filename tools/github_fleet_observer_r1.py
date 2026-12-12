@@ -29,9 +29,12 @@ def main():
                 if x["total_count"]>len(x["jobs"]):complete=False
                 for j in x["jobs"]:jobs[j["id"]]=j["status"]
             r["observed_jobs"]={s:sum(x==s for x in jobs.values()) for s in STATES}
+            if runs and not sum(r["observed_jobs"].values()):
+                complete=False;r["reason"]="ACTIVE_RUNS_BUT_NO_ACTIVE_JOBS__TRANSITION_OR_NOT_MATERIALIZED"
             r["complete"]=complete
-            if not complete:r["reason"]="BOUNDED_JOB_CENSUS_INCOMPLETE"
-        except (RuntimeError,KeyError,ValueError,subprocess.TimeoutExpired):r["reason"]="API_OR_PAGE_UNAVAILABLE"
+            if not complete and "reason" not in r:r["reason"]="BOUNDED_JOB_CENSUS_INCOMPLETE"
+        except RuntimeError as e:r["reason"]=str(e) if str(e) in ("API_UNAVAILABLE","RUN_PAGE_TRUNCATED") else "API_OR_PAGE_UNAVAILABLE"
+        except (KeyError,ValueError,subprocess.TimeoutExpired):r["reason"]="API_OR_PAGE_UNAVAILABLE"
         rows.append(r)
     result=seal({"schema":"janus.demihead.github_fleet_observer.r1","observed_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"run":os.environ.get("GITHUB_RUN_ID"),"repositories":rows,"observer_guest":sample(),"scope":"bounded sequential public repository snapshot, not atomic; other repos/private workloads/account concurrency unknown","account_total":None,"account_free_slots":None,"physical_host_count":None,"authority_delta":0})
     out=Path("runtime/demihead-fleet");out.mkdir(parents=True,exist_ok=True)
