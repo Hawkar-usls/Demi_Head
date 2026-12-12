@@ -40,8 +40,12 @@ def sample():
     avail=mem.get("MemAvailable")
     head=min([avail*1024]+heads) if avail is not None else None
     quota=min([float(affinity)]+quotas)
+    stat=read("/proc/stat") or ""
+    ticks=next((line.split()[1:9] for line in stat.splitlines() if line.startswith("cpu ")),[])
+    cpu_ticks=[int(v) for v in ticks] if len(ticks)==8 and all(v.isdigit() for v in ticks) else None
+    cpu_stat=fields(root/"cpu.stat") if root is not None else {}
     # Hosted VM sensors are intentionally UNKNOWN; do not guess host temperature.
-    return {"monotonic_ns":time.monotonic_ns(),"utc_ns":time.time_ns(),"cpu_affinity":affinity,"effective_cpu_quota":quota,"visible_memory_available_bytes":head,"guest_memory_total_bytes":mem.get("MemTotal",0)*1024 or None,"cgroup_memory_limit_bytes":min(limits) if limits else None,"cgroup_memory_current_bytes":currents[0] if currents else None,"cpu_pressure_avg10":pressure("cpu"),"memory_pressure_avg10":pressure("memory"),"disk_free_bytes":shutil.disk_usage(".").free,"temperature_c":None,"power_w":None,"physical_host_health":"UNKNOWN","source":"LINUX_GUEST_PROC_CGROUP"}
+    return {"monotonic_ns":time.monotonic_ns(),"utc_ns":time.time_ns(),"cpu_affinity":affinity,"cpu_ticks":cpu_ticks,"cgroup_cpu_usage_usec":cpu_stat.get("usage_usec"),"cgroup_cpu_throttled_usec":cpu_stat.get("throttled_usec"),"effective_cpu_quota":quota,"visible_memory_available_bytes":head,"guest_memory_total_bytes":mem.get("MemTotal",0)*1024 or None,"cgroup_memory_limit_bytes":min(limits) if limits else None,"cgroup_memory_current_bytes":currents[0] if currents else None,"cpu_pressure_avg10":pressure("cpu"),"memory_pressure_avg10":pressure("memory"),"disk_free_bytes":shutil.disk_usage(".").free,"temperature_c":None,"power_w":None,"physical_host_health":"UNKNOWN","source":"LINUX_GUEST_PROC_CGROUP"}
 def decide(s,helios,ceiling=4):
     # HELIOS is an upper bound; DEMI HEAD may only tighten it.
     if type(ceiling) is not int or not 1<=ceiling<=4:raise ValueError("CEILING")
