@@ -61,7 +61,7 @@ def decide(s,helios,ceiling=4):
 def helios_decision(s,module):
     p=Path(module).resolve()
     # Load original reviewed ESM as a data URL, no user-supplied paths.
-    code="""import fs from 'node:fs';import {pathToFileURL} from 'node:url';const m=await import(pathToFileURL(process.argv[1]));const s=JSON.parse(fs.readFileSync(0,'utf8'));const d=m.evaluateHardwareSnapshot({available_memory_mb:s.visible_memory_available_bytes===null?null:s.visible_memory_available_bytes/1048576},{missing_thermal_sensor_action:'LIMIT',unknown_sensor_scale:0.75,min_available_memory_mb:2048},{resource_class:'CPU'});console.log(JSON.stringify(d));"""
+    code="""import fs from 'node:fs';const m=await import('data:text/javascript;base64,'+fs.readFileSync(process.argv[1]).toString('base64'));const s=JSON.parse(fs.readFileSync(0,'utf8'));const d=m.evaluateHardwareSnapshot({available_memory_mb:s.visible_memory_available_bytes===null?null:s.visible_memory_available_bytes/1048576},{missing_thermal_sensor_action:'LIMIT',unknown_sensor_scale:0.75,min_available_memory_mb:2048},{resource_class:'CPU'});console.log(JSON.stringify(d));"""
     return json.loads(subprocess.check_output(["node","--input-type=module","-e",code,str(p)],input=json.dumps(s).encode(),timeout=15))
 def seal(v):
     raw=json.dumps(v,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
