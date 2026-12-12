@@ -1,0 +1,33 @@
+name: DEMI HEAD GitHub fleet observer R1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/github-fleet-observer-r1.yml','tools/github_fleet_observer_r1.py']
+  workflow_dispatch:
+  schedule:
+    - cron: '41 * * * *'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: demihead-github-fleet-observer
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.repository == 'Hawkar-usls/Demi_Head' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Observe public organ queues without scheduling or cancellation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/github_fleet_observer_r1.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demihead-fleet-${{ github.run_id }}
+          path: runtime/demihead-fleet/receipt.json
+          retention-days: 7
+          if-no-files-found: error
