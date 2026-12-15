@@ -1,0 +1,67 @@
+name: SPAWNCH R1.2 elastic universe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/spawnch_elastic_r12.py'
+      - 'tests/test_spawnch_elastic_r12.py'
+      - '.github/workflows/spawnch-elastic-r12.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: spawnch-elastic-r12
+  cancel-in-progress: false
+jobs:
+  elastic:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/spawnch-elastic-r12'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /tools/spawnch_elastic_r12.py
+            /tools/spawnch_poroelastic_r11.py
+            /tools/nexus_habitat.py
+            /tests/test_spawnch_elastic_r12.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          path: _demiurge
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            /janus_genesis/agent.py
+            /janus_genesis/inventory.py
+            /research/ancestral/native_agent_continuity_r11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify contracts and inherited R1.1 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git -C _demiurge rev-parse HEAD)" = 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
+          PYTHONPATH=tools python tests/test_spawnch_elastic_r12.py -v
+          gh api repos/Hawkar-usls/Demi_Head/actions/runs/48282078204 --jq '.conclusion' | grep -x success
+          gh run download 48282078204 --repo Hawkar-usls/Demi_Head --name spawnch-pulse-r11 --dir "$RUNNER_TEMP/spawnch-parent"
+      - name: Measure three adaptive inherited pulses offline
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/spawnch-elastic"
+          PY="$(command -v python)"
+          sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP" PYTHONUNBUFFERED=1 \
+            timeout 105s "$PY" tools/spawnch_elastic_r12.py --source _demiurge --parent "$RUNNER_TEMP/spawnch-parent" --out "$RUNNER_TEMP/spawnch-elastic"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spawnch-elastic-r12
+          path: ${{ runner.temp }}/spawnch-elastic/
+          retention-days: 7
+          if-no-files-found: error
