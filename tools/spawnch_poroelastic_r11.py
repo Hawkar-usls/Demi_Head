@@ -54,7 +54,16 @@ def task_for(i,step):
     return t
 def current_rss():
     return int(next(l.split()[1] for l in pathlib.Path("/proc/self/status").read_text().splitlines() if l.startswith("VmRSS:")))
-def run(source,out):
+def key_contract(path):
+    # Receipt comes from the reusable KEY workflow in the same GitHub run.
+    d=json.loads(path.read_bytes())
+    def seal_ok(x):
+        return x.get("sha256")==hashlib.sha256(json.dumps({k:v for k,v in x.items() if k!="sha256"},sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+    require(seal_ok(d) and seal_ok(d["request"]),"KEY receipt integrity")
+    require(d["schema"]=="janus.key.request_port.r35" and d["caller_repository"]=="Hawkar-usls/Demi_Head" and d["caller_run"]==os.environ.get("GITHUB_RUN_ID") and d["caller_commit"]==os.environ.get("GITHUB_SHA"),"KEY receipt binding")
+    require(d["request"]["component"]=="member:guardian_cortex" and d["request"]["status"]=="PLAN_ONLY" and d["request"]["task_id"]=="spawnch-pulse" and d["request"]["capability"]=="reasoning" and d["execution_authority"] is False and d["provider_calls"]==0 and d["paid_budget"]==0,"KEY receipt scope")
+    return d
+def run(source,out,key_receipt=None):
     sys.path.insert(0,str(source/"research/ancestral"))
     from native_agent_continuity_r11 import JanusAgent,capture,wake,canonical
     active={};parked={};identities={};rows=[];births=restores=drains=0
@@ -113,18 +122,22 @@ def run(source,out):
     # Preserve final full population, not just the active floor.
     for i,a in active.items():
         raw=canonical(capture(a));path=archive/f"{i}.json";path.write_bytes(raw);parked[i]=(path,sha(raw))
-    manifest=[{"index":i,"id":identities[i],"sha256":parked[i][1]} for i in sorted(identities)]
+    manifest=[{"index":i,"id":identities[i],"sha256":parked[i][1],
+        "key_request_receipt":key_receipt["sha256"] if key_receipt else None,
+        "provider_credentials_inherited":False,"direct_egress_allowed":False,"external_execution_authority":False} for i in sorted(identities)]
     require(all(sha(parked[i][0].read_bytes())==parked[i][1] for i in identities),"final checkpoint integrity")
     (out/"population-manifest.json").write_bytes(canon(manifest))
     return {"status":"PASS_CYCLIC_REFERENCE","cycles":CYCLES,"births":births,"restores":restores,"drains":drains,
        "final_active_before_save":len(active),"final_population":len(identities),"final_checkpoints":len(parked),
        "max_tested_active":TIERS[-1],"absolute_limit_reached":False,"constructor_calls_on_wake":0,
        "experience_updates":sum(r["experience_updates"] for r in rows),"neural_weight_updates":0,
-       "elapsed_seconds":time.monotonic()-start,"rows":rows,"population_manifest_sha256":sha(canon(manifest))}
+       "elapsed_seconds":time.monotonic()-start,"rows":rows,"population_manifest_sha256":sha(canon(manifest)),
+       "key_request_receipt":key_receipt["sha256"] if key_receipt else None,"key_bound_agents":len(identities) if key_receipt else 0,"external_execution_authority":False}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--source",type=pathlib.Path,required=True);p.add_argument("--out",type=pathlib.Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--source",type=pathlib.Path,required=True);p.add_argument("--out",type=pathlib.Path,required=True);p.add_argument("--key-request",type=pathlib.Path);a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
-    result=run(a.source.resolve(),a.out)
+    receipt=key_contract(a.key_request) if a.key_request else None
+    result=run(a.source.resolve(),a.out,receipt)
     body={"schema":SCHEMA,"module":"SPAWNCH","source_commit":SOURCE,"run":os.environ.get("GITHUB_RUN_ID"),
        "event":os.environ.get("GITHUB_EVENT_NAME"),"result":result,"production_admission":"HOLD",
        "p_vs_np":"OPEN","gs_delta":0,"automatic_budget_change":False}

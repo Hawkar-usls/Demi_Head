@@ -14,8 +14,15 @@ concurrency:
   group: spawnch-pulse-r11-${{ github.event_name }}
   cancel-in-progress: false
 jobs:
+  key-request:
+    uses: Hawkar-usls/Janus-Demiurge/.github/workflows/key-request-port-r35.yml@26787209bf1a717c9e4ccd1d086b1f65364d55bd
+    with:
+      component: member:guardian_cortex
+      capability: reasoning
+      task_id: spawnch-pulse
   pulse:
-    if: github.repository == 'Hawkar-usls/Demi_Head' && (github.event_name == 'schedule' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/spawnch-r1'))
+    needs: key-request
+    if: github.repository == 'Hawkar-usls/Demi_Head' && (github.event_name == 'schedule' || (github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/spawnch-r1' || github.head_ref == 'feature/spawnch-key-r35')))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -47,14 +54,18 @@ jobs:
         run: |
           test "$(git -C _demiurge rev-parse HEAD)" = 9c0d8adae171ec91317e33b6a95e3d0de3db9a96
           PYTHONPATH=tools python tests/test_spawnch_poroelastic_r11.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: key-request-${{ github.run_id }}-${{ github.run_attempt }}
+          path: key-request
       - name: Run two real expansion and contraction cycles
         run: |
           set -eu
           mkdir -p "$RUNNER_TEMP/spawnch-pulse"
           PY="$(command -v python)"
           sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP" \
-            GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" PYTHONUNBUFFERED=1 \
-            timeout 90s "$PY" tools/spawnch_poroelastic_r11.py --source _demiurge --out "$RUNNER_TEMP/spawnch-pulse"
+            GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_SHA="$GITHUB_SHA" GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" PYTHONUNBUFFERED=1 \
+            timeout 90s "$PY" tools/spawnch_poroelastic_r11.py --source _demiurge --out "$RUNNER_TEMP/spawnch-pulse" --key-request key-request/key-request.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
