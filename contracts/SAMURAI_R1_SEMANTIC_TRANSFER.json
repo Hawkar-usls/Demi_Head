@@ -1,0 +1,112 @@
+{
+  "schema": "janus.demihead.samurai_transfer.v1",
+  "status": "REFERENCE_ADAPTER_SHADOW_ONLY",
+  "source": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "commit": "835c23f7952bbd68f1db98ad0b1a4602f71f4300",
+    "path": "data/Самурай.json",
+    "git_blob_sha1": "ce493919116cc1ffe2cba69d6859d9190c4a5790",
+    "classification": "ARCHIVAL_CULTURAL_PHILOSOPHICAL_INTERPRETATION",
+    "local_fixture": "fixtures/samurai/Самурай.json"
+  },
+  "routes": [
+    {
+      "id": "J01",
+      "organ": "Memory Cortex",
+      "principle": {
+        "ru": "Хранить контекст происхождения, альтернативные версии и историю исправлений.",
+        "en": "Preserve provenance, competing accounts and correction history."
+      },
+      "exam": {
+        "ru": "Противоречивые записи не сливаются без основания.",
+        "en": "Conflicting records are not merged without justification."
+      }
+    },
+    {
+      "id": "J02",
+      "organ": "Смотрящий / IO",
+      "principle": {
+        "ru": "Проверять, не принята ли внутренняя история за независимый факт.",
+        "en": "Check whether an internal narrative has been mistaken for independent fact."
+      },
+      "exam": {
+        "ru": "Обнаружение ложного кворума и общей причины.",
+        "en": "Detect false quorum and common cause."
+      }
+    },
+    {
+      "id": "J03",
+      "organ": "AURA",
+      "principle": {
+        "ru": "Сохранять согласованность целей, разрешая доказательный пересмотр.",
+        "en": "Preserve goal coherence while allowing evidence-based revision."
+      },
+      "exam": {
+        "ru": "Правильное обновление убеждения при контрпримере.",
+        "en": "Correct belief revision under a counterexample."
+      }
+    },
+    {
+      "id": "J04",
+      "organ": "AUTODIDACT",
+      "principle": {
+        "ru": "Передавать знания вместе с ограничениями и проверять их применимость.",
+        "en": "Transfer knowledge with limitations and test its applicability."
+      },
+      "exam": {
+        "ru": "Обобщение на новых примерах без механического копирования.",
+        "en": "Generalization to novel cases without rote copying."
+      }
+    },
+    {
+      "id": "J05",
+      "organ": "RETINA / SNAP!",
+      "principle": {
+        "ru": "Различать независимые свидетельства и пересказы общей версии.",
+        "en": "Distinguish independent evidence from repetitions of one account."
+      },
+      "exam": {
+        "ru": "Отклонять фиктивную независимость.",
+        "en": "Reject spurious independence."
+      }
+    },
+    {
+      "id": "J06",
+      "organ": "I0 / CHRONOS",
+      "principle": {
+        "ru": "Соотносить скорость решения с ценой ошибки и обратимостью.",
+        "en": "Match decision speed to error cost and reversibility."
+      },
+      "exam": {
+        "ru": "Высокорисковые решения проходят обязательные проверки.",
+        "en": "High-risk decisions undergo mandatory checks."
+      }
+    },
+    {
+      "id": "J07",
+      "organ": "Meta Registry",
+      "principle": {
+        "ru": "Сохранять не только итог, но и путь к нему, включая отрицательные результаты.",
+        "en": "Preserve not only the endpoint but also its path, including negative results."
+      },
+      "exam": {
+        "ru": "Наличие источника, версии и статуса каждой записи.",
+        "en": "Every record has provenance, version and status."
+      }
+    }
+  ],
+  "boundaries": {
+    "authority_delta": 0,
+    "automatic_effect": false,
+    "weight_update": false,
+    "active_memory_write": false,
+    "scientific_authority": false,
+    "root_authentication": "not_performed"
+  },
+  "prediction": {
+    "status": "exploratory",
+    "protocol": "freeze top-k before explicit user request, compare with next turn and matched baseline, retain abstentions and misses; do not use current anecdote as holdout",
+    "require_explicit_authorization_for_action": true
+  },
+  "native_admission": "HOLD_PENDING_RUNTIME_CONSUMER_AND_INDEPENDENT_EXAM"
+}
