@@ -1,0 +1,199 @@
+{
+  "schema": "janus.tachyon.axle_chronos.r6.receipt.v1",
+  "date": "2026-11-29",
+  "status": "CI_PASS__ASOF_PROTECTION_PASS__NO_INCREMENTAL_NEURAL_GAIN__PRODUCTION_HOLD",
+  "repository": "Hawkar-usls/Demi_Head",
+  "branch": "research/tachyon-r6-axle-chronos-20261129",
+  "pr": "https://github.com/Hawkar-usls/Demi_Head/pull/121",
+  "source_commit": "3b867b7f973dd5128b51b623cf4db008d179b900",
+  "run": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46311837668",
+  "job": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46311837668/job/141499751017",
+  "artifact": [
+    {
+      "id": 15329708218,
+      "name": "tachyon-r6-axle-chronos",
+      "digest": "sha256:3a4623d0084e987e6d3b3c81aeefd79a760a67ad793f812d2dd61d4f69408838",
+      "expires_at": "2027-01-28T21:23:22Z"
+    }
+  ],
+  "protocol": "research/tachyon/r6_axle_chronos_protocol_20261129.json",
+  "model": "tools/tachyon_r6_axle_chronos_train.py",
+  "regression_tests": {
+    "keto": 7,
+    "r5b": 26,
+    "r5c": 25
+  },
+  "data": {
+    "synthetic": true,
+    "train_snapshots": 3200,
+    "validation_snapshots": 800,
+    "test_snapshots": 1280,
+    "distinct_test_cases": 320,
+    "external_independence": false,
+    "correlated_snapshots_per_case": 4
+  },
+  "original": {
+    "attempted": 128,
+    "cases": 320,
+    "correct_abstentions": 192,
+    "coverage": 0.4,
+    "exact_label_matches": 320,
+    "full_match_fraction": 1,
+    "incorrect_attempted": 0,
+    "median_decision_us": null,
+    "sample_errors": [],
+    "selective_accuracy": 1,
+    "unsupported_assertions": 0
+  },
+  "thresholds": {
+    "axle": 0.5,
+    "base": 0.5,
+    "gated": 0.5,
+    "legacy": 0.5
+  },
+  "scores": {
+    "axle_learned_asof": {
+      "answered": 256,
+      "correct_answers": 256,
+      "coverage": 0.2,
+      "exact": 1280,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": 0.0030771878523092044,
+      "selective_accuracy": 1,
+      "total": 1280,
+      "unsupported": 0
+    },
+    "axle_plus_rule_gate": {
+      "answered": 256,
+      "correct_answers": 256,
+      "coverage": 0.2,
+      "exact": 1280,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": 0.0030771878523092044,
+      "selective_accuracy": 1,
+      "total": 1280,
+      "unsupported": 0
+    },
+    "legacy_retrospective_leak_diagnostic": {
+      "answered": 512,
+      "correct_answers": 256,
+      "coverage": 0.4,
+      "exact": 1024,
+      "exact_accuracy": 0.8,
+      "incorrect_answers": 256,
+      "log_loss": 2.1646975306515324,
+      "selective_accuracy": 0.5,
+      "total": 1280,
+      "unsupported": 256
+    },
+    "matched_r5c_asof": {
+      "answered": 256,
+      "correct_answers": 256,
+      "coverage": 0.2,
+      "exact": 1280,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": 0.0030858204764801214,
+      "selective_accuracy": 1,
+      "total": 1280,
+      "unsupported": 0
+    },
+    "strong_r5b_asof": {
+      "answered": 256,
+      "correct_answers": 256,
+      "coverage": 0.2,
+      "exact": 1280,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": null,
+      "selective_accuracy": 1,
+      "total": 1280,
+      "unsupported": 0
+    }
+  },
+  "complete": {
+    "axle_learned_asof": {
+      "answered": 128,
+      "correct_answers": 128,
+      "coverage": 0.4,
+      "exact": 320,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": 0.006025329311805993,
+      "selective_accuracy": 1,
+      "total": 320,
+      "unsupported": 0
+    },
+    "axle_plus_rule_gate": {
+      "answered": 128,
+      "correct_answers": 128,
+      "coverage": 0.4,
+      "exact": 320,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": 0.006025329311805993,
+      "selective_accuracy": 1,
+      "total": 320,
+      "unsupported": 0
+    },
+    "legacy_retrospective_leak_diagnostic": {
+      "answered": 128,
+      "correct_answers": 128,
+      "coverage": 0.4,
+      "exact": 320,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": 0.010540785661349339,
+      "selective_accuracy": 1,
+      "total": 320,
+      "unsupported": 0
+    },
+    "matched_r5c_asof": {
+      "answered": 128,
+      "correct_answers": 128,
+      "coverage": 0.4,
+      "exact": 320,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": 0.005602461950313378,
+      "selective_accuracy": 1,
+      "total": 320,
+      "unsupported": 0
+    },
+    "strong_r5b_asof": {
+      "answered": 128,
+      "correct_answers": 128,
+      "coverage": 0.4,
+      "exact": 320,
+      "exact_accuracy": 1,
+      "incorrect_answers": 0,
+      "log_loss": null,
+      "selective_accuracy": 1,
+      "total": 320,
+      "unsupported": 0
+    }
+  },
+  "paired": {
+    "both_correct": 1280
+  },
+  "interpretation": {
+    "asof": "Raw legacy retrospective diagnostic answered using future-unavailable receipts 256 times; both fair as-of models and strong rule had zero unsupported answers. This is benefit of as-of evidence availability filtering, not of extra AXLE phase features.",
+    "incremental_gain": "No gain in accuracy or coverage vs matched as-of R5C or R5B. All 1280 paired outcomes correct; overall log loss slightly lower for AXLE but complete-snapshot log loss worse; no demonstrated generalization or calibration advantage.",
+    "parameter_cost": "235 active coefficients vs 155; inference cost not measured in this R6 CI.",
+    "retention": "Original R5C re-trained exactly matches original 320-case exam; on shifted complete snapshots all five arms answer 128 correctly and abstain 192 times.",
+    "scope": "This is observation-native linear sidecar training, not production TACHYON weight update. No reverse graph replay, no physical retrocausality or human data, no independent external validation."
+  },
+  "next_gate": {
+    "name": "R6B TIME-DEPENDENT GENERALIZATION",
+    "proposed_not_run": true,
+    "requirements": [
+      "Use independently generated unseen temporal mechanisms and family-disjoint splits",
+      "Compare time-only, as-of-only, phase-only, lag-only, full AXLE and exact rules",
+      "Vary receipt delays, periodic processes, missing/correlated witnesses and clock uncertainty",
+      "Measure calibration, abstention, accuracy, latency and memory, cluster uncertainty by family",
+      "Do not promote model without measurable heldout benefit beyond fair baseline"
+    ]
+  }
+}

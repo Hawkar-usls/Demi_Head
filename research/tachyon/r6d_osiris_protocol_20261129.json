@@ -1,0 +1,34 @@
+{
+  "id": "TACHYON_R6D_OSIRIS_DIRECTED_SELECTIVE_RETURN",
+  "date": "2026-11-29",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parents": {
+    "r6c": "a2ab6bc1a5e3b470e435653ceebdf3bb77a9c3d2",
+    "r6c_receipt": "914d4cee538de6f299812c9a5e9d7dca88f54dc0",
+    "osiris": "https://github.com/Hawkar-usls/janus-meta-registry/blob/main/data/JANUS-SPEAR-OF-OSIRIS-EDAN-LOVE-PYRAMID-REVERSAL-2026-08-19-v1.0.json"
+  },
+  "interpretation": "Spear is advisory directed information path, not physical beam. EDEM available source, LOVE validation, PYRAMID selected scale. Preserve source lineage and no future target. Operational analogy, not full canonical 5D.",
+  "data": {
+    "train": "R6C original 600 familiar cases; train four expected-error ridge routers on prefix descriptors and training targets only",
+    "validation": "R6C 240 familiar cases; select expansion threshold using MAE plus branch cost penalty",
+    "calibration": "fresh 240 familiar cases, family IDs 1700..1739, held apart",
+    "replay": "original R6C 600 cases, diagnostic already disclosed",
+    "fresh": "600 cases from 100 new families 1800..1839 familiar and 1900..1959 unseen waveform types, same developer-authored generator; no external independence"
+  },
+  "arms": [
+    "r6c_flat",
+    "r6c_pyramid",
+    "standard_top2",
+    "osiris_directed_flat",
+    "osiris_directed_return",
+    "new_full_flat"
+  ],
+  "design": "All selective arms use the same four ridge experts (global/local trend/adaptive). Router receives cheap prefix statistics only, not target or family/type. Standard top2 picks lowest estimated errors. Directed chooses first lowest estimated error, second best opposite scale; two disjoint historical suffix portions are used for child weights and parent diagnostic; if diagnostic error exceeds validation-selected threshold add one branch. Same selected leaves for directed flat and hierarchical return. No unselected leaf fitted at inference. Prefix receipt cutoff enforced for historical replay. Parent checks are historical diagnostics, not independent source evidence. Count expert calls and frequency-grid fits; wall time includes routing, replay and refit. Full new flat uses same revised leaves; R6C baselines replay exact original. Record all arms; no test-driven tuning.",
+  "gate": {
+    "noninferiority": "fresh MAE difference vs R6C flat: upper 95% family bootstrap <=0.02 absolute",
+    "cost": "at least 20% fewer grid fits than revised full flat",
+    "unseen": "fresh unseen MAE no more than 0.02 worse than R6C flat",
+    "uncertainty": "report 90% interval empirical coverage, no automatic promotion",
+    "authority": "NONE; production HOLD regardless; external validation needed"
+  }
+}

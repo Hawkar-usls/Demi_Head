@@ -1,0 +1,46 @@
+{
+  "id": "TACHYON_R6B_TEMPORAL_GENERALIZATION",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "date": "2026-11-29",
+  "parent": "research/tachyon/r6_axle_chronos_result_20261129.json",
+  "scope": "Synthetic research sidecar; new task, not a direct cross-task improvement of R6; no production mutation",
+  "forecast": {
+    "task": "Forecast a real-valued future synthetic sensor sample from observations known at cutoff; no future target in features",
+    "families": {
+      "train": "0..119, sinusoid and harmonic mixture",
+      "validation": "200..239, same waveform classes but new families",
+      "test": "400..479, 40 familiar families and 40 unseen triangular/chirp families; disjoint seeded sources"
+    },
+    "per_family": 8,
+    "nominal_period": "Visible approximate period, not true period",
+    "irregularity": "jittered capture intervals, period error, noise, independently delayed receipts, duplicated roots and uncertain clocks",
+    "arms": [
+      "time_only",
+      "asof_history",
+      "phase_only",
+      "lag_only",
+      "axle_full",
+      "strong_harmonic_ridge"
+    ],
+    "fairness": "All fair arms have same admissible deduplicated history; exact same test targets. Features and arm choices frozen; standardized ridge with lambda selected on validation only; strong per-case harmonic fit receives same observations. No neural superiority claim: ridge is a trained linear regressor.",
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "family bootstrap interval for paired MAE difference",
+      "empirical coverage of validation-calibrated 90% absolute-error intervals",
+      "forecast operation time and peak allocated Python memory exploratory"
+    ],
+    "controls": [
+      "reorder invariant",
+      "duplicate invariant",
+      "future receipts ignored",
+      "uncalibrated observations rejected",
+      "conflicting duplicate root rejected",
+      "retention R6 original exam"
+    ]
+  },
+  "reverse": {
+    "task": "Replay existing R5F on identical heldout 600 cases, compare exact forward, existing reverse+replay and reverse traversal rebuilt from authoritative edges, with exact outcome parity and counted operations including index creation; no claims of physical reversal or full canonical 5D implementation"
+  },
+  "gate": "Production hold regardless of results; independent external exam absent. Separate phase contribution from availability gating; report familiar and unseen test mechanisms separately."
+}

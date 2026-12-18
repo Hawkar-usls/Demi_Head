@@ -1,0 +1,46 @@
+name: TACHYON R6E adaptive spear
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6e_adaptive_spear.py'
+      - '.github/workflows/tachyon-r6e-adaptive-spear.yml'
+      - 'research/tachyon/r6e_adaptive_spear_protocol_20261130.json'
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen parents
+        run: |
+          test "$(git hash-object tools/tachyon_r6d_osiris_directed.py)" = da0d5e88e3e6a0ae9b03b8311981605841c0e970
+          test "$(git hash-object tools/tachyon_r6c_fractal_adaptive.py)" = a2ab6bc1a5e3b470e435653ceebdf3bb77a9c3d2
+      - name: Train and examine adaptive spear
+        run: |
+          mkdir -p out/tachyon
+          python -m tools.tachyon_r6e_adaptive_spear > out/tachyon/r6e.json
+          python - <<'PY'
+          import json
+          r=json.load(open('out/tachyon/r6e.json'))
+          assert r['counts']==[720,288,288,600,600]
+          assert all(r['checks'].values())
+          for k in ('counts','checks','gates','policies','selection'):
+              print('R6E_'+k.upper()+'='+json.dumps(r[k],sort_keys=True))
+          for k,v in r['results'].items():
+              print('R6E_'+k.upper()+'='+json.dumps(v,sort_keys=True))
+          print('R6E_EXAM_COMPLETE__PRODUCTION_HOLD')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tachyon-r6e-adaptive-spear
+          path: out/tachyon/r6e.json
+          if-no-files-found: error
+          retention-days: 60

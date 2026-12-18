@@ -1,0 +1,34 @@
+{
+  "id": "TACHYON_R6E_ADAPTIVE_SPEAR",
+  "date": "2026-11-30",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parents": {
+    "r6d": "da0d5e88e3e6a0ae9b03b8311981605841c0e970",
+    "receipt": "c2de4feea728584c1c070cc8ed3520e491cf18f9",
+    "r6c": "a2ab6bc1a5e3b470e435653ceebdf3bb77a9c3d2"
+  },
+  "design": {
+    "cheap": "four experts: global/local trend and fixed harmonic; actual calls counted",
+    "expensive": "two adaptive harmonic experts, 18 grid fits per fit; lazy escalation",
+    "spear": "learned expected incremental absolute-error gain for adding each expensive branch to cheap ensemble, minus cost penalty; rank before computing expensive expert; uncertainty from historical residual and forecast disagreement triggers escalation",
+    "return": "historical prefix respects receipt cutoff; three disjoint suffix slices for leaf weights, escalation diagnostic, and acceptance/parent weighting; reject candidate if historical acceptance error increases; repeated use of last slice is internal selection, not independent evidence",
+    "controls": "same six experts: cheap-only; full six; conventional cascade (fixed global then local); learned cascade without return; OSIRIS flat return; OSIRIS hierarchical return with same route; R6C original flat and R6D exact diagnostic replay",
+    "selection": "each cascade chooses threshold and penalty from finite validation grid; objective MAE + 0.001 * grid fits per case; no holdout tuning",
+    "calibration": "separate diverse families; absolute residual interval at 90%; report coverage and width, no promise under shift"
+  },
+  "data": {
+    "development": "120 families x6=720, all six R6C types",
+    "validation": "48 x6=288, all six",
+    "calibration": "48 x6=288, all six",
+    "replay": "R6D fresh corpus 600 previously disclosed cases",
+    "fresh": "100 families x6=600: 30 familiar types, 30 previously seen difficult types, 40 new waveform types (amplitude modulation, damped, dual frequency, step/oscillation). Fresh seeds; new developer-authored generator, not external."
+  },
+  "gates": {
+    "noninferiority": "upper family-bootstrap 95% endpoint vs R6C flat <=0.02 absolute on fresh",
+    "cost": "at least 20% fewer grid fits vs R6C full flat on fresh; also report vs full six",
+    "novel": "fresh novel group MAE <= R6C flat +0.02",
+    "coverage": "fresh overall empirical interval coverage >=0.85, nominal 0.90",
+    "standard": "report paired vs conventional cascade and cost; no hierarchy advantage without matched evidence"
+  },
+  "scope": "Synthetic sidecar, no main, production weights or permissions changes; historical replay not full 5D or retrocausality."
+}

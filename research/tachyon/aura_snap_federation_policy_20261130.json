@@ -1,0 +1,42 @@
+{
+  "schema": "janus.research.federation.aura_snap_policy.v1",
+  "id": "AURA_ALTERNATIVE_SPACE__SNAP_MANDATORY_EXAMINER",
+  "date": "2026-11-30",
+  "status": "RESEARCH_ACTIVE__RANDOM_CAMPAIGNS_HOLD",
+  "aura": {
+    "role": "Organ of alternative possibilities",
+    "source": "https://github.com/Hawkar-usls/aura-oracle-tg/pull/15",
+    "allowed": [
+      "historical diagnostic route alternatives",
+      "information gain",
+      "hypothesis branching",
+      "native spiral origin prime proposals",
+      "structured prediction development with disjoint training and evaluation"
+    ],
+    "forbidden": [
+      "retrospective test gold in inference or training",
+      "self-resolution",
+      "promotion of hypotheses into evidence"
+    ]
+  },
+  "snap": {
+    "role": "Mandatory external examiner for any Tachyon scientific future-randomness claim; no AURA or Tachyon override",
+    "admission": "HOLD",
+    "requirements": [
+      "externally ratified independent 3-of-4 quorum",
+      "evidence-backed conditional entropy bound",
+      "independent verification and complete ledger",
+      "native AIFC admission"
+    ],
+    "intake": "https://github.com/Hawkar-usls/AIFC/issues/74",
+    "hold": "All new random target campaigns blocked, including rerunning historical workflow definitions on current research heads. Old immutable commits retain historical reproducibility and are not a global access control."
+  },
+  "next": [
+    "AURA R2 alternative-space diagnostics; no live prior from disclosed test data",
+    "R6J prospective route student on separate development data",
+    "SNAP R3 independent enrollment and entropy review",
+    "Only after actual external admission, separately preregister a new SNAP campaign"
+  ],
+  "authority_delta": 0,
+  "production_write": false
+}

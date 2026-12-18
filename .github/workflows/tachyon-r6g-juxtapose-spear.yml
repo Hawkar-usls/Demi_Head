@@ -1,0 +1,46 @@
+name: TACHYON R6G JUXTAPOSE epistemic spear
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6g_juxtapose_spear.py'
+      - '.github/workflows/tachyon-r6g-juxtapose-spear.yml'
+      - 'research/tachyon/r6g_juxtapose_protocol_20261130.json'
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen parents
+        run: |
+          test "$(git hash-object tools/tachyon_r6f_pareto_spear.py)" = 537b50b62308ff7ef899d7917a92a205d53dda77
+          test "$(git hash-object research/tachyon/r6f_pareto_spear_result_20261130.json)" = de9651b6fe9843e8cf8e322cb49cd7b3ae6dd3a2
+      - name: Run route tournament and prospective exam
+        run: |
+          mkdir -p out/tachyon
+          python -m tools.tachyon_r6g_juxtapose_spear > out/tachyon/r6g.json
+          python - <<'PY'
+          import json
+          r=json.load(open('out/tachyon/r6g.json'))
+          assert r['counts']==[720,288,288,600,600]
+          assert all(r['checks'].values())
+          for k in ('counts','checks','gates','policies','bounds','training','tuning_work','juxta_tuning_seconds','ordinary_threshold'):
+              print('R6G_'+k.upper()+'='+json.dumps(r[k],sort_keys=True))
+          for k,v in r['results'].items():
+              print('R6G_'+k.upper()+'='+json.dumps(v,sort_keys=True))
+          print('R6G_EXAM_COMPLETE__PRODUCTION_HOLD')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tachyon-r6g-juxtapose-spear
+          path: out/tachyon/r6g.json
+          if-no-files-found: error
+          retention-days: 60

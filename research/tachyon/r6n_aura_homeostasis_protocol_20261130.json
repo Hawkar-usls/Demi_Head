@@ -1,0 +1,27 @@
+{
+  "id": "AURA_R6A_TACHYON_R6N_ARCHITECTURAL_HOMEOSTASIS",
+  "status": "PREREGISTERED_STRUCTURED_ONLY_SNAP_HOLD",
+  "parents": {
+    "r6m_code": "7b3b302146e29f4025e5a1f8adb412a3053fc86b",
+    "r6m_receipt": "0685efd5194c6bbbd0292140c4fdf8db5296fa78",
+    "r6m_model": "04d2042893eb146aeed6cd0427b08d0a12b59623a5beb2b6c6d923ca6b63a4ae",
+    "r6l_model": "3feccef7acc818aeaa8ed17d73d3b322b360ee6c53caf508b85e7bd3c0760642",
+    "r6k_model": "e9a60ee0dfd028fb929cc745df2570311b9e6fd8c452313c0b16ce0243e06fe1",
+    "aura_commit": "78ca660aea543f32110381aa167f740ecc87b5f1",
+    "aura_blob": "7f81abee1ec6c4d837e7018c29e53482e18cebf2"
+  },
+  "banks": {
+    "train": "80 families 9800..9879",
+    "validation": "40 families 9900..9939",
+    "calibration": "40 families 10000..10039",
+    "test": "120 families 10100..10219, 80 prior types and 40 new types harmonic cancellation and smooth frequency modulation; 6 cases/family",
+    "views": "clean/mild/severe training validation calibration; compound test only; R6L corruption with disjoint seeds"
+  },
+  "design": {
+    "primary": "Frozen R5 proposal computed before shared two trend probes, frozen R6 proposal computed after probes. If agreement retain. If disagreement fit predicted delta loss and actual grid delta of R6 vs R5 on resolved development disagreements only. Ridge 10/100, cost penalty 0,.0005,.001,.002, conservative margin 0,.01,.025,.05; validation chooses feasible worst MAE delta to R6C + .0005 mean grid objective; <=80% baseline grids on each view; fallback least cost infeasible flagged. Finish selected frozen architecture once via shared cache; no speculative expensive branch; no actual rollback after expensive computation claimed. Audit selected prediction and charged work against independently executed frozen chosen architecture in all cases.",
+    "controls": "R6C, R5, R6, fixed four/six, simple density gated switch between R5/R6 tuned on same validation (threshold 0..36, both directions, always/never). Report realized costs and time; no exact cost-match claim.",
+    "calibration": "pooled and grouped by arch and sparse observation count, min30 fallback pooled; calibration separate",
+    "gates": "16: each view upper family-bootstrap 95% MAE delta vs R6C <= .02, grid <=80%, novel MAE <= R6C+.02, group coverage >=.85. Report R5/R6 paired CIs, disagreement counts, accepted switches, realized posthoc benefit/harm and oracle gap. No posthoc retuning.",
+    "limits": "Same author synthetic, paired stress not independent samples; no scientific admission or production promotion; no random targets. Wall time distinct from grid count. Learned utility heuristic, not certified probability."
+  }
+}

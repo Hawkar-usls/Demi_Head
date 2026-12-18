@@ -1,0 +1,195 @@
+{
+  "id": "TACHYON_R6B_TEMPORAL_GENERALIZATION_RESULT",
+  "date": "2026-11-29",
+  "status": "CI_PASS__SYNTHETIC_PHASE_GAIN__UNSEEN_GENERALIZATION_HOLD__PRODUCTION_HOLD",
+  "repo": "Hawkar-usls/Demi_Head",
+  "branch": "research/tachyon-r6-axle-chronos-20261129",
+  "pr": "https://github.com/Hawkar-usls/Demi_Head/pull/121",
+  "source_commit": "c31cbca2b4b0ef1a06f26e26517873dab924191e",
+  "run": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46312316404",
+  "job": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46312316404/job/141501285815",
+  "artifact": [
+    {
+      "id": 15330641570,
+      "digest": "sha256:cc3e4b162dc0d28a98022d5d503992fae88058ec4d63ccccbf15e3da420cb29a",
+      "name": "tachyon-r6b-temporal-generalization",
+      "expires_at": "2027-01-28T21:28:36Z"
+    }
+  ],
+  "protocol": "research/tachyon/r6b_temporal_generalization_protocol_20261129.json",
+  "implementation": "tools/tachyon_r6b_temporal_generalization.py",
+  "dataset": {
+    "train": 960,
+    "validation": 320,
+    "test": 640,
+    "familiar": 320,
+    "unseen": 320,
+    "test_families": 80,
+    "synthetic_only": true,
+    "external_independence": false
+  },
+  "scores": {
+    "asof_history": {
+      "familiar_mae": 0.6420089346600761,
+      "inference_seconds": 0.057517563000001104,
+      "interval90_coverage": 0.9171875,
+      "interval_halfwidth": 1.2760259519892105,
+      "mae": 0.5933474747113706,
+      "n": 640,
+      "python_peak_bytes": 4352,
+      "rmse": 0.7383650693795717,
+      "unseen_mae": 0.5446860147626651
+    },
+    "axle_full": {
+      "familiar_mae": 0.5130673019363341,
+      "inference_seconds": 0.1035424510000027,
+      "interval90_coverage": 0.865625,
+      "interval_halfwidth": 0.9911345194561391,
+      "mae": 0.5364840822041415,
+      "n": 640,
+      "python_peak_bytes": 4592,
+      "rmse": 0.68859785103622,
+      "unseen_mae": 0.5599008624719487
+    },
+    "lag_only": {
+      "familiar_mae": 0.642671614634523,
+      "inference_seconds": 0.08909136200000134,
+      "interval90_coverage": 0.915625,
+      "interval_halfwidth": 1.2742595073442309,
+      "mae": 0.5936868466506863,
+      "n": 640,
+      "python_peak_bytes": 4472,
+      "rmse": 0.7388373013840316,
+      "unseen_mae": 0.5447020786668494
+    },
+    "phase_only": {
+      "familiar_mae": 0.5112687740310625,
+      "inference_seconds": 0.07003535499999813,
+      "interval90_coverage": 0.871875,
+      "interval_halfwidth": 1.0146193212185115,
+      "mae": 0.5353256488805699,
+      "n": 640,
+      "python_peak_bytes": 4592,
+      "rmse": 0.6868037224378496,
+      "unseen_mae": 0.5593825237300772
+    },
+    "strong_harmonic_ridge": {
+      "familiar_mae": 0.5039811697903056,
+      "inference_seconds": 0.04280988100000016,
+      "interval90_coverage": 0.821875,
+      "interval_halfwidth": 1.0140054077335445,
+      "mae": 0.575852326228591,
+      "n": 640,
+      "python_peak_bytes": 8736,
+      "rmse": 0.7822443712095056,
+      "unseen_mae": 0.6477234826668763
+    },
+    "time_only": {
+      "familiar_mae": 0.6510594892324546,
+      "inference_seconds": 0.005995901000002135,
+      "interval90_coverage": 0.9296875,
+      "interval_halfwidth": 1.296433888070314,
+      "mae": 0.6008692999404682,
+      "n": 640,
+      "python_peak_bytes": 1864,
+      "rmse": 0.7297332391075152,
+      "unseen_mae": 0.550679110648482
+    }
+  },
+  "training": {
+    "asof_history": {
+      "lambda": 0.1,
+      "training_and_selection_seconds": 0.5101224320000028,
+      "validation_mae": 0.654803261466916
+    },
+    "axle_full": {
+      "lambda": 0.1,
+      "training_and_selection_seconds": 0.9530632440000026,
+      "validation_mae": 0.5035673643789921
+    },
+    "lag_only": {
+      "lambda": 0.1,
+      "training_and_selection_seconds": 0.7750742949999996,
+      "validation_mae": 0.6550491004160338
+    },
+    "phase_only": {
+      "lambda": 0.1,
+      "training_and_selection_seconds": 0.7190503990000003,
+      "validation_mae": 0.5035519622427003
+    },
+    "time_only": {
+      "lambda": 0.1,
+      "training_and_selection_seconds": 0.058978161000002416,
+      "validation_mae": 0.6796458442966208
+    }
+  },
+  "paired_ci": {
+    "delta_mae_axle_minus_asof": -0.05686339250722923,
+    "families": 80,
+    "percentile95": [
+      -0.09366071859798644,
+      -0.02206704869098425
+    ]
+  },
+  "reverse": {
+    "authoritative_reverse": {
+      "answers": 200,
+      "exact": 600,
+      "operations": 6760,
+      "total": 600,
+      "unsupported": 0
+    },
+    "existing_reverse_replay": {
+      "answers": 160,
+      "exact": 560,
+      "operations": 6200,
+      "total": 600,
+      "unsupported": 0
+    },
+    "forward_exact": {
+      "answers": 200,
+      "exact": 600,
+      "operations": 5200,
+      "total": 600,
+      "unsupported": 0
+    }
+  },
+  "checks": {
+    "clock": true,
+    "conflict": true,
+    "duplicate": true,
+    "future": true,
+    "r6_retention": true,
+    "reorder": true,
+    "reverse_parity": true
+  },
+  "derived": {
+    "axle_mae_change_percent": -9.583489427487645,
+    "axle_familiar_change_percent": -20.08408695932131,
+    "axle_unseen_change_percent": 2.793324465272562,
+    "phase_mae_change_percent": -9.778726345641731,
+    "axle_inference_time_change_percent": 80.01884224476046,
+    "reverse_operation_change_percent": 30.000000000000004,
+    "reverse_answers_gain_vs_old": 40
+  },
+  "interpretation": "Phase features improve average and familiar waveform MAE on this developer-authored synthetic task. Phase-only marginally outperforms AXLE full. Lag-only no gain. Unseen waveforms worsen versus as-of. Validation-calibrated intervals undercover nominal 90% for AXLE. Authoritative reverse recovers 40 answers versus prior incomplete reverse proposal index but matches exact forward at 30% more counted operations including index build. No overall algorithmic superiority. R6 prior synthetic classifier preserved by rerunning training benchmark, not proof of production-model retention.",
+  "limits": [
+    "R6B forecasting is a new regression task, not directly comparable to R6 classification accuracy.",
+    "Ridge regression, not new neural weights of production TACHYON.",
+    "Novel waveform classes developer-authored, no independent custodian.",
+    "Timing and Python allocation measurements single runner, exploratory.",
+    "No full five-operator canonical JANUS execution, physical reversal, or production mutation."
+  ],
+  "next_gate": {
+    "id": "R6C_ADAPTIVE_TEMPORAL_GEOMETRY",
+    "status": "PROPOSED_NOT_RUN",
+    "tests": [
+      "Pre-register model selection on training/validation only; separate new holdout families from current R6B test.",
+      "Compare adaptive phase/aperiodic branches, period estimation and uncertainty with matched conventional baselines.",
+      "Test chirp, abrupt period switches, nonperiodic processes and noisy timestamps; report worst group and calibrated uncertainty.",
+      "Use phase-only baseline, include lag only if independently useful.",
+      "Explore amortized reverse index construction on repeated queries; include construction/invalidation costs.",
+      "Retain R6/R6B regressions; no production adoption unless external and matched gains established."
+    ]
+  }
+}

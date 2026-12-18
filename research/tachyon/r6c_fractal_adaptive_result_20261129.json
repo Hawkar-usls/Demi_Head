@@ -1,0 +1,215 @@
+{
+  "id": "TACHYON_R6C_FRACTAL_ADAPTIVE_RESULT",
+  "date": "2026-11-29",
+  "status": "CI_PASS__ADAPTIVE_MULTISCALE_GAIN__PYRAMID_SPECIFIC_GAIN_NOT_ESTABLISHED__CALIBRATION_HOLD__PRODUCTION_HOLD",
+  "repo": "Hawkar-usls/Demi_Head",
+  "branch": "research/tachyon-r6-axle-chronos-20261129",
+  "source_commit": "21eabb14cac9112ca738a2d0153aa3ac8e811260",
+  "run": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46313681981",
+  "job": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46313681981/job/141505573319",
+  "artifact": [
+    {
+      "id": 15331185585,
+      "digest": "sha256:8134693dda386a933c6e8bfbb5a8cfdea400b8f0d4ea43e952e216a994bafc30",
+      "name": "tachyon-r6c-fractal-adaptive",
+      "expires_at": "2027-01-28T21:43:57Z"
+    }
+  ],
+  "protocol": "research/tachyon/r6c_fractal_adaptive_protocol_20261129.json",
+  "implementation": "tools/tachyon_r6c_fractal_adaptive.py",
+  "dataset": {
+    "train": 600,
+    "validation": 240,
+    "test": 600,
+    "families": 100,
+    "familiar": 240,
+    "unseen": 360,
+    "synthetic": true,
+    "external_independence": false
+  },
+  "scores": {
+    "asof": {
+      "familiar_mae": 0.5861316620892022,
+      "halfwidth": 1.1019565936094726,
+      "interval90_coverage": 0.8066666666666666,
+      "mae": 0.6838038189572847,
+      "n": 600,
+      "per_type": {
+        "aperiodic": 0.8380875931580476,
+        "chirp": 0.70125797656759,
+        "mixture": 0.5280151306022999,
+        "sine": 0.7079957472000297,
+        "switch": 0.7074102008823813,
+        "triangle": 0.5130099480721365
+      },
+      "rmse": 0.8285948342600092,
+      "seconds": 0.05808622799999341,
+      "unseen_mae": 0.7489185902026729
+    },
+    "fixed_harmonic": {
+      "familiar_mae": 0.6300594980385121,
+      "halfwidth": 1.3991628341983984,
+      "interval90_coverage": 0.8733333333333333,
+      "mae": 0.7536966112532523,
+      "n": 600,
+      "per_type": {
+        "aperiodic": 0.8018980477813449,
+        "chirp": 0.8329720802092997,
+        "mixture": 0.4365550127435466,
+        "sine": 0.87174614097101,
+        "switch": 0.8734939321985924,
+        "triangle": 0.5632860601754031
+      },
+      "rmse": 0.9369081551248968,
+      "seconds": 0.045952383999996016,
+      "unseen_mae": 0.8361213533964124
+    },
+    "flat": {
+      "familiar_mae": 0.41821488752554303,
+      "halfwidth": 0.8680029494516783,
+      "interval90_coverage": 0.8316666666666667,
+      "mae": 0.5039470396844904,
+      "n": 600,
+      "per_type": {
+        "aperiodic": 0.3763513710143076,
+        "chirp": 0.7317187502818212,
+        "mixture": 0.38909321995417867,
+        "sine": 0.500333773211512,
+        "switch": 0.5752353020752371,
+        "triangle": 0.35890083205047935
+      },
+      "rmse": 0.6632869353286435,
+      "seconds": 4.444937300999996,
+      "unseen_mae": 0.5611018077904553
+    },
+    "global_adaptive": {
+      "familiar_mae": 0.3824171221796366,
+      "halfwidth": 0.8071021317530785,
+      "interval90_coverage": 0.7033333333333334,
+      "mae": 0.6431259426043866,
+      "n": 600,
+      "per_type": {
+        "aperiodic": 0.8345788960095837,
+        "chirp": 0.9017406997140515,
+        "mixture": 0.30786425212164037,
+        "sine": 0.4598677024237575,
+        "switch": 0.7144758729390246,
+        "triangle": 0.37356167505165633
+      },
+      "rmse": 0.8770947380037087,
+      "seconds": 4.4283787039999964,
+      "unseen_mae": 0.8169318228875533
+    },
+    "multiscale_mean": {
+      "familiar_mae": 0.4800701743655568,
+      "halfwidth": 0.9143585365113207,
+      "interval90_coverage": 0.8216666666666667,
+      "mae": 0.5351728297642514,
+      "n": 600,
+      "per_type": {
+        "aperiodic": 0.4180568316618076,
+        "chirp": 0.710976722051779,
+        "mixture": 0.4397817746722796,
+        "sine": 0.5896746375814498,
+        "switch": 0.5866902463765565,
+        "triangle": 0.4023229982878724
+      },
+      "rmse": 0.6853901435813816,
+      "seconds": 4.437703696,
+      "unseen_mae": 0.5719079333633811
+    },
+    "phase": {
+      "familiar_mae": 0.5781869372550483,
+      "halfwidth": 1.0996976485574579,
+      "interval90_coverage": 0.81,
+      "mae": 0.6891506718700596,
+      "n": 600,
+      "per_type": {
+        "aperiodic": 0.8323488174767111,
+        "chirp": 0.7173556529780675,
+        "mixture": 0.48955676359896344,
+        "sine": 0.7299319541696982,
+        "switch": 0.7396750143854229,
+        "triangle": 0.503399400387664
+      },
+      "rmse": 0.8411064085543791,
+      "seconds": 0.07170106799999587,
+      "unseen_mae": 0.7631264949467338
+    },
+    "pyramid": {
+      "familiar_mae": 0.41868846871068915,
+      "halfwidth": 0.8623217562310538,
+      "interval90_coverage": 0.8283333333333334,
+      "mae": 0.50432622306814,
+      "n": 600,
+      "per_type": {
+        "aperiodic": 0.38009606765712184,
+        "chirp": 0.7289048966731004,
+        "mixture": 0.38823896751395387,
+        "sine": 0.501165916173451,
+        "switch": 0.5752532135890995,
+        "triangle": 0.3603161034090655
+      },
+      "rmse": 0.664589817126576,
+      "seconds": 4.440068387000011,
+      "unseen_mae": 0.5614180593064406
+    }
+  },
+  "checks": {
+    "clock": true,
+    "conflict": true,
+    "duplicate": true,
+    "future": true,
+    "hidden_fields": true,
+    "order": true,
+    "r6_and_r6b_regression": true,
+    "shared_leaves": true
+  },
+  "paired_vs_flat": {
+    "delta_mae_axle_minus_asof": 0.00037918338364962775,
+    "families": 100,
+    "percentile95": [
+      -0.002528984480627191,
+      0.003418249984985109
+    ]
+  },
+  "paired_vs_phase": {
+    "delta_mae_axle_minus_asof": -0.1848244488019196,
+    "families": 100,
+    "percentile95": [
+      -0.24150006784553218,
+      -0.12992371005973863
+    ]
+  },
+  "derived": {
+    "pyramid_vs_phase_pct": -26.819163986358053,
+    "pyramid_vs_asof_pct": -26.246942604506884,
+    "pyramid_vs_flat_pct": 0.07524270484593476,
+    "familiar_vs_phase_pct": -27.58596887393906,
+    "unseen_vs_phase_pct": -26.431848058737938,
+    "unseen_vs_asof_pct": -25.03616993210047,
+    "per_type_vs_phase_pct": {
+      "aperiodic": -54.334521816298874,
+      "chirp": 1.609974584724716,
+      "mixture": -20.695821939048397,
+      "sine": -31.34073480266664,
+      "switch": -22.228924540994164,
+      "triangle": -28.423414264778845
+    },
+    "inference_ratio_vs_phase": 61.924717592773746,
+    "coverage_gap_pp": -7.166666666666666
+  },
+  "interpretation": "Adaptive multiscale experts and validation blending outperform retrained fixed-phase and as-of controls in this synthetic task, including unseen waveform types. Same-expert flat ensemble has slightly lower MAE than hierarchical pyramid; family bootstrap interval crosses zero, so hierarchy-specific gain is not established. Historical suffix is reused to weight children and parents, so not an independent verifier. All forecasters share as-of gating; no independent ablation of Harrewijn symbolism or calendar phases. Coverage remains below 90% and computational overhead is substantial. Prior R6/R6B results reproduced, not production retention proof.",
+  "limits": [
+    "Developer-authored synthetic signal families; no external blind exam.",
+    "No full canonical 5D execution or physical time reversal.",
+    "Prototype candidate arms compute all four leaves; timing not optimized.",
+    "Paired helper retains legacy delta_mae_axle_minus_asof key; for this receipt interpret as pyramid minus named comparator.",
+    "No production weights or main changes."
+  ],
+  "next_proposal": {
+    "id": "R6D_PYRAMID_SELECTIVE_RETURN",
+    "status": "NOT_RUN",
+    "design": "Disjoint historical validation folds per level, evidence-based selective routing, uncertainty-aware abstention, matched leaf budgets, independent unseen generator; compare flat ensemble, hierarchical combination, and best single expert. Calibrate separate from training, count all search and routing costs."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "TACHYON_R6J_ORACLE_DISTILLATION",
+  "date": "2026-11-30",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parents": {
+    "r6i_receipt": "f4bdb006ba6dee2aaf342fd28ce2c0f5832f5aeb",
+    "r6c": "a2ab6bc1a5e3b470e435653ceebdf3bb77a9c3d2",
+    "r6h": "ee3b38d26ab900ebd83e6eecb59095c6e7b6128c",
+    "roadmap": "4e52412890854c642d176a9a2b95f9bc06f0ee55",
+    "snap_r2_receipt": "88944369f6b9a9987078c8fa066df010660c4983"
+  },
+  "data": {
+    "train": "180 families /1080 cases ids 7000..7179, 16 prior types",
+    "validation": "60/360 ids 7300..7359",
+    "calibration": "60/360 ids 7400..7459",
+    "replay": "R6I fresh 600 ids 6000..6099",
+    "fresh": "100/600 ids 7500..7599, 60 known and 40 new types burst envelope and coupled beating",
+    "stress": "paired R6I observation perturbation on new fresh, not independent"
+  },
+  "design": "R6C-compatible hold4 legacy and strict receipt profiles, six leaves same R6E modes, R6C all-hold weighting. 4 cheap mandatory, adaptive global/local optional. Fit ridge route-specific regret relative to best of four subsets on training only; include linear and clipped quadratic features from cheap historical residuals and disagreement, no gold/IDs at inference. Validation select profile, ridge feature expansion, cost penalty under mean grid <=60.8, objective MAE + 0.0005*grid/case. Primary cap80, full per-case cap, no forced exploration. Fixed route and pseudorandom matched-depth offline controls, same selected profile. Compare exact R6C baseline and frozen R6H. Timing per case, p50/p95/p99 and total, training/tuning accounted; oracle only after live outputs frozen, separate extra work.",
+  "gates": {
+    "noninferiority": "upper family bootstrap 95% delta MAE <=.02 vs R6C on fresh",
+    "cost": "<=80% R6C grid",
+    "novel": "MAE novel <= R6C+.02",
+    "coverage": ">=.85",
+    "speed": "report separately, no claim without measurement",
+    "production": "HOLD regardless"
+  },
+  "limits": "Synthetic same-author study, disclosed replay; no physical speed or future entropy claim. SNAP R3 external admission separate and requires actual external operators."
+}

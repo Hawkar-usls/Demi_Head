@@ -1,0 +1,48 @@
+name: TACHYON R6J oracle distillation
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6j_oracle_distillation.py'
+      - '.github/workflows/tachyon-r6j-oracle-distillation.yml'
+      - 'research/tachyon/r6j_oracle_distillation_protocol_20261130.json'
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen parents
+        run: |
+          test "$(git hash-object tools/tachyon_r6c_fractal_adaptive.py)" = a2ab6bc1a5e3b470e435653ceebdf3bb77a9c3d2
+          test "$(git hash-object tools/tachyon_r6h_conditional_regret.py)" = ee3b38d26ab900ebd83e6eecb59095c6e7b6128c
+          test "$(git hash-object research/tachyon/r6i_aifc_result_20261130.json)" = f4bdb006ba6dee2aaf342fd28ce2c0f5832f5aeb
+          test "$(git hash-object research/tachyon/snap_tachyon_light_time_entropy_roadmap_20261130.json)" = 4e52412890854c642d176a9a2b95f9bc06f0ee55
+      - name: Train oracle regret and prospective latency exam
+        run: |
+          mkdir -p out/tachyon
+          python -m tools.tachyon_r6j_oracle_distillation > out/tachyon/r6j.json
+          python - <<'PY'
+          import json
+          r=json.load(open('out/tachyon/r6j.json'))
+          assert r['counts']==[1080,360,360,600,600]
+          assert all(r['checks'].values())
+          for k in ('counts','policy','checks','gates','training','r6h_training','tuning_seconds_including_training'):
+              print('R6J_'+k.upper()+'='+json.dumps(r[k],sort_keys=True))
+          for k,v in r['results'].items():
+              print('R6J_'+k.upper()+'='+json.dumps(v,sort_keys=True))
+          print('R6J_EXAM_COMPLETE__PRODUCTION_HOLD')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tachyon-r6j-oracle-distillation
+          path: out/tachyon/r6j.json
+          if-no-files-found: error
+          retention-days: 90

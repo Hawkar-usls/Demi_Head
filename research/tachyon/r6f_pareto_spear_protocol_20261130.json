@@ -1,0 +1,43 @@
+{
+  "id": "TACHYON_R6F_PARETO_SPEAR",
+  "date": "2026-11-30",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "parents": {
+    "r6e": "5159e3086f3407f666a2a2ab02ae85f4b49dbf87",
+    "r6e_receipt": "70c7fb022cb20ce7ce5be04a24f6d745e211993d"
+  },
+  "data": {
+    "train": "100 families x6, all ten existing waveform types; family ids 3100..3199",
+    "validation": "40 x6, ids 3300..3339",
+    "calibration": "40 x6, ids 3400..3439",
+    "replay": "R6E 600 previously disclosed cases",
+    "fresh": "100 x6, ids 3600..3699: 60 existing-type families and 40 new mechanism families (pulse and intermittent burst); no external custodian"
+  },
+  "budgets": {
+    "per_case_grid_fit_caps": [
+      8,
+      44,
+      80
+    ],
+    "meaning": "four cheap models, at most one expensive model, at most two expensive models. Actual fits may be fewer; cap is not a wall-clock cap."
+  },
+  "design": "Re-use R6E six experts and train gain router from new development bank. For each cap, validation selects a threshold from finite grid using MAE+0.0005*grid fits/case. Selection based on no-return flat prediction; freeze identical route for flat, historical accept/reject and hierarchical return, so cost and branch sets match exactly. Conventional fixed order uses same budget and validation search. Actual lazy execution counts all fits; all-expert shadow audit for counterfactual diagnosis is isolated and never fed to route. Report separate offline diagnostic overhead. Quantify missed beneficial branches, harmful admitted/rejected beneficial increments in flat predictor, versus unseen future labels only after routing. Uncertainty score from historical residual and disagreement; separate calibration chooses interval radius and 80% acceptance threshold. Report coverage and selective risk, not confident abstention superiority.",
+  "controls": [
+    "R6C flat",
+    "R6E exact replay",
+    "cheap baseline",
+    "standard fixed order cascade",
+    "learned flat no-return",
+    "learned flat historical gate",
+    "learned hierarchical historical gate"
+  ],
+  "gates": {
+    "noninferiority": "upper paired family bootstrap endpoint <=0.02 MAE vs R6C flat",
+    "cost": "mean grid fits <=80% R6C flat",
+    "novel": "new mechanism MAE <= R6C +0.02",
+    "coverage": "interval empirical coverage >=0.85",
+    "selection": "report all caps; primary cap 44 predeclared; no choosing winner on test; production HOLD regardless"
+  },
+  "capsule": "research/tachyon/culture/.humanity-and-humility.json; metadata only, never read by model or exam",
+  "limits": "Synthetic regression sidecar, no full canonical 5D, no physical reversal, no runtime integration."
+}

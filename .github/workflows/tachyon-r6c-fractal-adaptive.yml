@@ -1,0 +1,43 @@
+name: TACHYON R6C fractal adaptive temporal geometry
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6c_fractal_adaptive.py'
+      - '.github/workflows/tachyon-r6c-fractal-adaptive.yml'
+      - 'research/tachyon/r6c_fractal_adaptive_protocol_20261129.json'
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify parent
+        run: |
+          test "$(git hash-object tools/tachyon_r6b_temporal_generalization.py)" = 203f90cf7d7c5e7efb239119c46ad2478683967f
+      - name: Train and examine three-part pyramid
+        run: |
+          mkdir -p out/tachyon
+          python -m tools.tachyon_r6c_fractal_adaptive > out/tachyon/r6c.json
+          python - <<'PY'
+          import json
+          r=json.load(open('out/tachyon/r6c.json'))
+          assert (r['train'],r['validation'],r['test'])==(600,240,600)
+          assert all(r['checks'].values())
+          for key in ('scores','checks','paired_vs_flat','paired_vs_phase'):
+              print('R6C_'+key.upper()+'='+json.dumps(r[key],sort_keys=True))
+          print('R6C_EXAM_COMPLETE__PRODUCTION_HOLD')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tachyon-r6c-fractal-adaptive
+          path: out/tachyon/r6c.json
+          if-no-files-found: error
+          retention-days: 60

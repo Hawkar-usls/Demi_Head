@@ -1,0 +1,69 @@
+name: TACHYON R6M AURA R6 architectural intelligence
+on:
+  push:
+    branches: [research/tachyon-r6-axle-chronos-20261129]
+    paths:
+      - 'tools/tachyon_r6m_aura_staged.py'
+      - '.github/workflows/tachyon-r6m-aura-staged.yml'
+      - 'research/tachyon/r6m_aura_staged_protocol_20261130.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exam:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [replay, structured]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/aura-oracle-tg
+          ref: 33a3173caea3d8ed2b1b9893581e66255d99bea8
+          path: aura
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify immutable source pins and SNAP hold
+        run: |
+          test "$(git -C aura rev-parse HEAD)" = 33a3173caea3d8ed2b1b9893581e66255d99bea8
+          test "$(git -C aura hash-object tools/aura_staged_architecture_r6.py)" = 697f75d9769cb76337b8348ba4438d36bc3ab9cc
+          test "$(git hash-object tools/tachyon_r6l_aura_architecture.py)" = efe534aa36c32587c367cf90f2bb3e7b7a07e0b0
+          test "$(git hash-object research/tachyon/r6l_aura_architecture_result_20261130.json)" = 47291b1e21ddeebd58fd1bba6f7f525386fb064b
+          test "$(git hash-object research/tachyon/aura_snap_federation_policy_20261130.json)" = b7086d8ce339084cd4b4c13c997cac3fba24239b
+      - uses: actions/download-artifact@v4
+        with:
+          name: tachyon-r6k-aura-r4
+          run-id: 46325767145
+          github-token: ${{ github.token }}
+          path: parent-r6k
+      - uses: actions/download-artifact@v4
+        with:
+          name: tachyon-r6l-aura-r5
+          run-id: 46326596240
+          github-token: ${{ github.token }}
+          path: parent-r6l
+      - name: Verify both frozen models
+        run: |
+          echo 'e9a60ee0dfd028fb929cc745df2570311b9e6fd8c452313c0b16ce0243e06fe1  parent-r6k/model.json' | sha256sum -c -
+          echo '3feccef7acc818aeaa8ed17d73d3b322b360ee6c53caf508b85e7bd3c0760642  parent-r6l/model.json' | sha256sum -c -
+      - run: python -m pip install --disable-pip-version-check numpy==2.2.6
+      - name: Replay or new structured exam
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          EXAM_MODE: ${{ matrix.mode }}
+        run: python -m tools.tachyon_r6m_aura_staged "$EXAM_MODE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tachyon-r6m-${{ matrix.mode }}
+          path: out/tachyon/r6m/
+          if-no-files-found: warn
+          retention-days: 90

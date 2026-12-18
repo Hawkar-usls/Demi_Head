@@ -1,0 +1,28 @@
+{
+  "id": "AURA_R6_TACHYON_R6M_ARCHITECTURAL_INTELLIGENCE",
+  "status": "PREREGISTERED__STRUCTURED_ONLY__SNAP_HOLD",
+  "parents": {
+    "r6l_code": "efe534aa36c32587c367cf90f2bb3e7b7a07e0b0",
+    "r6l_receipt": "47291b1e21ddeebd58fd1bba6f7f525386fb064b",
+    "r6l_model_sha256": "3feccef7acc818aeaa8ed17d73d3b322b360ee6c53caf508b85e7bd3c0760642",
+    "r6k_model_sha256": "e9a60ee0dfd028fb929cc745df2570311b9e6fd8c452313c0b16ce0243e06fe1",
+    "aura_commit": "33a3173caea3d8ed2b1b9893581e66255d99bea8",
+    "aura_blob": "697f75d9769cb76337b8348ba4438d36bc3ab9cc"
+  },
+  "banks": {
+    "replay": "R6L exact frozen predictions hashes for all four views; separate runner",
+    "train": "80 families 9300..9379",
+    "validation": "40 families 9400..9439",
+    "calibration": "40 families 9500..9539",
+    "test": "100 families 9600..9699, 60 previous types and 40 new waveform types (alternating harmonic phase and asymmetric relaxation); six examples per family",
+    "views": "clean/mild/severe on development; compound held out until exam; independent corruption seed namespaces; same-author synthetic"
+  },
+  "design": {
+    "primary": "staged router: compute shared two trend leaves, then choose four or six frozen R4 policies using preflight plus cheap features and proposed four route. For six reuse trend leaves and account all actual work, assert numerical equivalence to frozen four/six predictions, no unused expensive leaves. Learn conditional delta loss and cost via ridge 10/100 and validation penalty 0,.0005,.001,.002, bias -.04,0,.04; require <=80% R6C mean grid each validation condition, objective worst delta + .0005 mean grids; fallback least infeasible marked. Frozen R5 baseline.",
+    "controls": "R6C, frozen four/six, R5, simple density threshold selected on validation using same cost ceiling and objective, plus density threshold nearest R5 validation cost per condition (not guaranteed matched on test). No test label tuning. Same data and timings. Retrospective oracle after prediction freeze.",
+    "calibration": "separate paired calibration pooled and arch x sparse grouped (min 30 else pooled).",
+    "gates": "For primary each of four conditions upper family bootstrap 95% MAE delta vs R6C <=.02; grid <=80% R6C; novel delta <=.02; grouped coverage >=.85; report comparison versus R5 and simple controls; no production promotion."
+  },
+  "chronometry": "Report monotonic wall-clock and grid fits separately. No physical speed or temporal claim; R7 proper/coordinate time simulation separate after structured replication.",
+  "limits": "Same-author replay in another runner is reproducibility, not independent scientific replication. Cost-matching validation only; report realized cost, do not claim equal costs if unequal. SNAP external quorum and entropy unresolved. No random targets."
+}

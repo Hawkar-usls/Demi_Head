@@ -1,0 +1,2409 @@
+{
+  "id": "TACHYON_R6J_AURA_R3_STRUCTURED_DISTILLATION_RESULT",
+  "date": "2026-11-30",
+  "source_commit": "16ada59eb89d8b08daa7c85676586369c78e4597",
+  "protocol_blob": "13e1a1783584ff4f8e99b6aced4d518997c2e6ab",
+  "aura_source_commit": "78ee9a48b6bb350edf3c51f7bd0afae3986d4adb",
+  "aura_source_blob": "75c3e81daa4e289ed3d875b732a0d1c407d57ce6",
+  "run": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46324485343",
+  "status": "ENGINEERING_PASS__2_OF_4_GATES__SCIENTIFIC_HOLD__PRODUCTION_HOLD__SNAP_HOLD",
+  "artifacts": [
+    {
+      "id": 15335317916,
+      "name": "tachyon-r6j-aura-r3",
+      "digest": "sha256:9d9e529540c65844d4e015049a3cbf4799bd535a4c18365a1cb2c26e3b3ebc89",
+      "expires_at": "2027-02-27T23:39:22Z"
+    }
+  ],
+  "data": {
+    "counts": [
+      960,
+      288,
+      288,
+      600,
+      600
+    ],
+    "checks": {
+      "caps": true,
+      "clock": true,
+      "duplicate": true,
+      "exact_r6c": true,
+      "frozen_model": true,
+      "future": true,
+      "hidden": true,
+      "order": true,
+      "r6i_replay": true
+    },
+    "gates": {
+      "cost": true,
+      "coverage": true,
+      "noninferiority": false,
+      "novel": false
+    },
+    "model_hash": "dc95c8386c1bd2431f4fb59694c31047645397a651fd0e74038a225e3eff699c",
+    "training": {
+      "seconds": 6.547026622999997,
+      "work": {
+        "fit_calls": 7680,
+        "grid_fits": 72960,
+        "leaves": 3840
+      }
+    },
+    "validation_exhaustive": {
+      "seconds": 1.9801937530000018,
+      "work": {
+        "fit_calls": 2304,
+        "grid_fits": 21888,
+        "leaves": 1152
+      }
+    },
+    "tuning_seconds": 0.12552304499999778,
+    "validation_trials": {
+      "40": [
+        {
+          "lambda": 1,
+          "mae": 0.5040684701909806,
+          "nominal_grid_per_case": 37.625,
+          "objective": 0.5228809701909806,
+          "penalty": 0
+        },
+        {
+          "lambda": 1,
+          "mae": 0.5047651255722521,
+          "nominal_grid_per_case": 36.5,
+          "objective": 0.523015125572252,
+          "penalty": 0.00025
+        },
+        {
+          "lambda": 1,
+          "mae": 0.5062432664432781,
+          "nominal_grid_per_case": 35.625,
+          "objective": 0.5240557664432781,
+          "penalty": 0.0005
+        },
+        {
+          "lambda": 1,
+          "mae": 0.5010485737128118,
+          "nominal_grid_per_case": 33.375,
+          "objective": 0.5177360737128117,
+          "penalty": 0.001
+        },
+        {
+          "lambda": 1,
+          "mae": 0.5102572850476983,
+          "nominal_grid_per_case": 28.75,
+          "objective": 0.5246322850476983,
+          "penalty": 0.002
+        },
+        {
+          "lambda": 10,
+          "mae": 0.5014934149207416,
+          "nominal_grid_per_case": 37.75,
+          "objective": 0.5203684149207416,
+          "penalty": 0
+        },
+        {
+          "lambda": 10,
+          "mae": 0.5029414840543797,
+          "nominal_grid_per_case": 36.875,
+          "objective": 0.5213789840543797,
+          "penalty": 0.00025
+        },
+        {
+          "lambda": 10,
+          "mae": 0.5036427060892916,
+          "nominal_grid_per_case": 35.875,
+          "objective": 0.5215802060892917,
+          "penalty": 0.0005
+        },
+        {
+          "lambda": 10,
+          "mae": 0.4984394297729947,
+          "nominal_grid_per_case": 33.375,
+          "objective": 0.5151269297729947,
+          "penalty": 0.001
+        },
+        {
+          "lambda": 10,
+          "mae": 0.5115241868566377,
+          "nominal_grid_per_case": 28.375,
+          "objective": 0.5257116868566377,
+          "penalty": 0.002
+        },
+        {
+          "lambda": 100,
+          "mae": 0.505357117594106,
+          "nominal_grid_per_case": 38,
+          "objective": 0.524357117594106,
+          "penalty": 0
+        },
+        {
+          "lambda": 100,
+          "mae": 0.503803678450773,
+          "nominal_grid_per_case": 37.5,
+          "objective": 0.522553678450773,
+          "penalty": 0.00025
+        },
+        {
+          "lambda": 100,
+          "mae": 0.5062483565852077,
+          "nominal_grid_per_case": 36.75,
+          "objective": 0.5246233565852078,
+          "penalty": 0.0005
+        },
+        {
+          "lambda": 100,
+          "mae": 0.5034121457584052,
+          "nominal_grid_per_case": 35,
+          "objective": 0.5209121457584052,
+          "penalty": 0.001
+        },
+        {
+          "lambda": 100,
+          "mae": 0.5144922800051404,
+          "nominal_grid_per_case": 28.375,
+          "objective": 0.5286797800051404,
+          "penalty": 0.002
+        }
+      ],
+      "76": [
+        {
+          "lambda": 1,
+          "mae": 0.4851431959694659,
+          "nominal_grid_per_case": 62.625,
+          "objective": 0.5164556959694659,
+          "penalty": 0
+        },
+        {
+          "lambda": 1,
+          "mae": 0.4867508517795504,
+          "nominal_grid_per_case": 57.625,
+          "objective": 0.5155633517795504,
+          "penalty": 0.00025
+        },
+        {
+          "lambda": 1,
+          "mae": 0.4884182902497086,
+          "nominal_grid_per_case": 52.125,
+          "objective": 0.5144807902497086,
+          "penalty": 0.0005
+        },
+        {
+          "lambda": 1,
+          "mae": 0.48756200953571893,
+          "nominal_grid_per_case": 42.625,
+          "objective": 0.5088745095357189,
+          "penalty": 0.001
+        },
+        {
+          "lambda": 1,
+          "mae": 0.5030038668449064,
+          "nominal_grid_per_case": 31.875,
+          "objective": 0.5189413668449064,
+          "penalty": 0.002
+        },
+        {
+          "lambda": 10,
+          "mae": 0.4873115321762708,
+          "nominal_grid_per_case": 63.25,
+          "objective": 0.5189365321762708,
+          "penalty": 0
+        },
+        {
+          "lambda": 10,
+          "mae": 0.48731922433137864,
+          "nominal_grid_per_case": 58.5,
+          "objective": 0.5165692243313786,
+          "penalty": 0.00025
+        },
+        {
+          "lambda": 10,
+          "mae": 0.48597713692767314,
+          "nominal_grid_per_case": 52.625,
+          "objective": 0.5122896369276732,
+          "penalty": 0.0005
+        },
+        {
+          "lambda": 10,
+          "mae": 0.4861447906623302,
+          "nominal_grid_per_case": 42.875,
+          "objective": 0.5075822906623302,
+          "penalty": 0.001
+        },
+        {
+          "lambda": 10,
+          "mae": 0.50419084550364,
+          "nominal_grid_per_case": 31.5,
+          "objective": 0.5199408455036401,
+          "penalty": 0.002
+        },
+        {
+          "lambda": 100,
+          "mae": 0.488402547850053,
+          "nominal_grid_per_case": 65.375,
+          "objective": 0.521090047850053,
+          "penalty": 0
+        },
+        {
+          "lambda": 100,
+          "mae": 0.4834614794160458,
+          "nominal_grid_per_case": 60.5,
+          "objective": 0.5137114794160458,
+          "penalty": 0.00025
+        },
+        {
+          "lambda": 100,
+          "mae": 0.4895889569505785,
+          "nominal_grid_per_case": 54.625,
+          "objective": 0.5169014569505785,
+          "penalty": 0.0005
+        },
+        {
+          "lambda": 100,
+          "mae": 0.4892081752522438,
+          "nominal_grid_per_case": 44.5,
+          "objective": 0.5114581752522438,
+          "penalty": 0.001
+        },
+        {
+          "lambda": 100,
+          "mae": 0.5069323626595087,
+          "nominal_grid_per_case": 31.25,
+          "objective": 0.5225573626595087,
+          "penalty": 0.002
+        }
+      ]
+    },
+    "fresh": {
+      "audit": {
+        "aura40": {
+          "extra_work": {
+            "fit_calls": 1376,
+            "grid_fits": 24768,
+            "leaves": 688
+          },
+          "oracle_mae": 0.4385172266851179,
+          "seconds": 2.0012115710001552,
+          "selection_regret": 0.11170550933356428
+        },
+        "aura76": {
+          "extra_work": {
+            "fit_calls": 1028,
+            "grid_fits": 18504,
+            "leaves": 514
+          },
+          "oracle_mae": 0.40943627594996557,
+          "seconds": 1.5399580810000515,
+          "selection_regret": 0.12535164705035898
+        }
+      },
+      "paired": {
+        "aura40": {
+          "aura40_matched_global": {
+            "delta_mae_axle_minus_asof": -0.00048350255475566075,
+            "families": 100,
+            "percentile95": [
+              -0.009834585400996096,
+              0.008689813540614828
+            ]
+          },
+          "aura40_matched_hash": {
+            "delta_mae_axle_minus_asof": -0.006840998661057075,
+            "families": 100,
+            "percentile95": [
+              -0.021182746114489448,
+              0.0072697188671748325
+            ]
+          },
+          "aura40_matched_local": {
+            "delta_mae_axle_minus_asof": -0.022647766253993968,
+            "families": 100,
+            "percentile95": [
+              -0.042002450394999336,
+              -0.0038776108269349286
+            ]
+          },
+          "r6c": {
+            "delta_mae_axle_minus_asof": 0.03072756470075061,
+            "families": 100,
+            "percentile95": [
+              0.01581822910638216,
+              0.04566084896910557
+            ]
+          },
+          "r6h": {
+            "delta_mae_axle_minus_asof": 0.011246759787148505,
+            "families": 100,
+            "percentile95": [
+              -0.01233548546012113,
+              0.03522000755597152
+            ]
+          }
+        },
+        "aura76": {
+          "aura76_matched_global": {
+            "delta_mae_axle_minus_asof": 0.0030477437871590236,
+            "families": 100,
+            "percentile95": [
+              -0.003563222239234473,
+              0.010074973230949807
+            ]
+          },
+          "aura76_matched_hash": {
+            "delta_mae_axle_minus_asof": -0.005249931803456894,
+            "families": 100,
+            "percentile95": [
+              -0.015781509833202013,
+              0.004921280028770683
+            ]
+          },
+          "aura76_matched_local": {
+            "delta_mae_axle_minus_asof": -0.016533320322974235,
+            "families": 100,
+            "percentile95": [
+              -0.03213447392571142,
+              -0.0012427454599237583
+            ]
+          },
+          "r6c": {
+            "delta_mae_axle_minus_asof": 0.01529275168239295,
+            "families": 100,
+            "percentile95": [
+              0.0007413691560768688,
+              0.029468053312425326
+            ]
+          },
+          "r6h": {
+            "delta_mae_axle_minus_asof": -0.004188053231209155,
+            "families": 100,
+            "percentile95": [
+              -0.02565244990658016,
+              0.01927038880231435
+            ]
+          }
+        }
+      },
+      "scores": {
+        "aura40": {
+          "coverage90": 0.9316666666666666,
+          "groups": {
+            "existing": 0.535649273414,
+            "novel": 0.5720829299257054
+          },
+          "halfwidth": 1.286281507483805,
+          "latency_s": {
+            "p50": 0.004174646999999254,
+            "p95": 0.004736422999997103,
+            "p99": 0.005013144000002967
+          },
+          "mae": 0.5502227360186822,
+          "per_type": {
+            "am": 0.4474871703961877,
+            "amplitude_drift": 0.7225215242463212,
+            "aperiodic": 0.36664399258294983,
+            "burst": 0.43415174091635883,
+            "chirp": 0.6528808319608999,
+            "damped": 0.3003167244058708,
+            "dual": 0.5239401668132714,
+            "frequency_wobble": 0.8981148103591318,
+            "logistic_shift": 0.584289571136415,
+            "mixture": 0.39316959049744843,
+            "phase_reset": 0.7416158849761733,
+            "pulse": 0.8267169572714018,
+            "relaxation": 0.358296335639165,
+            "sawtooth": 0.42164433560508957,
+            "sine": 0.38693980722706156,
+            "step": 0.4195564926438593,
+            "switch": 0.7272909048537335,
+            "triangle": 0.6189072700577933
+          },
+          "rmse": 0.7059808258596861,
+          "routes": {
+            "()": 88,
+            "(4,)": 421,
+            "(5,)": 91
+          },
+          "seconds": 2.1860531280001396,
+          "selective_coverage": 0.8,
+          "selective_mae": 0.4926739558069589,
+          "work": {
+            "fit_calls": 3424,
+            "grid_fits": 20832,
+            "leaves": 1712
+          }
+        },
+        "aura40_matched_global": {
+          "coverage90": 0.9333333333333333,
+          "groups": {
+            "existing": 0.5375883503781456,
+            "novel": 0.5703830708663763
+          },
+          "halfwidth": 1.286281507483805,
+          "mae": 0.5507062385734378,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.4154415547910529,
+            "amplitude_drift": 0.7164193547702478,
+            "aperiodic": 0.37111952301879003,
+            "burst": 0.4270511740417571,
+            "chirp": 0.6936653531136752,
+            "damped": 0.27204742997183107,
+            "dual": 0.5362278865170247,
+            "frequency_wobble": 0.9252270671925148,
+            "logistic_shift": 0.6424861220252573,
+            "mixture": 0.3897508370966565,
+            "phase_reset": 0.7416158849761733,
+            "pulse": 0.8267169572714018,
+            "relaxation": 0.34053746355894565,
+            "sawtooth": 0.4243467869625048,
+            "sine": 0.3535781209887211,
+            "step": 0.44671719020343525,
+            "switch": 0.7360818468333796,
+            "triangle": 0.6080274785097897
+          },
+          "rmse": 0.7094660303108978,
+          "seconds": 2.07673488100005,
+          "selective_coverage": 0.8183333333333334,
+          "selective_mae": 0.4962990855237082,
+          "work": {
+            "fit_calls": 3424,
+            "grid_fits": 20832,
+            "leaves": 1712
+          }
+        },
+        "aura40_matched_hash": {
+          "coverage90": 0.9283333333333333,
+          "groups": {
+            "existing": 0.5464359082050971,
+            "novel": 0.5730054743917024
+          },
+          "halfwidth": 1.3174565795528834,
+          "mae": 0.5570637346797392,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.3951148067234616,
+            "amplitude_drift": 0.7120679019142216,
+            "aperiodic": 0.3290655709930336,
+            "burst": 0.43106316495659613,
+            "chirp": 0.6471034751416441,
+            "damped": 0.2895710679672786,
+            "dual": 0.5677916215067551,
+            "frequency_wobble": 0.8874985007186617,
+            "logistic_shift": 0.6395779984065425,
+            "mixture": 0.41283492976145764,
+            "phase_reset": 0.7866619142897794,
+            "pulse": 0.8843327776086419,
+            "relaxation": 0.35950005979385136,
+            "sawtooth": 0.4339430468691832,
+            "sine": 0.4178741114288773,
+            "step": 0.43875079744813555,
+            "switch": 0.7157884163127016,
+            "triangle": 0.662319028321248
+          },
+          "rmse": 0.722636394054874,
+          "seconds": 1.8535722640000216,
+          "selective_coverage": 0.7983333333333333,
+          "selective_mae": 0.4939079319620241,
+          "work": {
+            "fit_calls": 3424,
+            "grid_fits": 20832,
+            "leaves": 1712
+          }
+        },
+        "aura40_matched_local": {
+          "coverage90": 0.895,
+          "groups": {
+            "existing": 0.5553847970187487,
+            "novel": 0.5990990601535673
+          },
+          "halfwidth": 1.2616739180313226,
+          "mae": 0.5728705022726761,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.38834532666812704,
+            "amplitude_drift": 0.7558330695795237,
+            "aperiodic": 0.32636676203425585,
+            "burst": 0.46603156170656257,
+            "chirp": 0.6204261548956361,
+            "damped": 0.3239695659087181,
+            "dual": 0.5244209306121697,
+            "frequency_wobble": 0.819976513421993,
+            "logistic_shift": 0.5511497923003087,
+            "mixture": 0.5143749247630681,
+            "phase_reset": 0.7712738503595128,
+            "pulse": 1.0244102925909129,
+            "relaxation": 0.38272058518882457,
+            "sawtooth": 0.4423650507276109,
+            "sine": 0.4433897653083814,
+            "step": 0.37999249602151947,
+            "switch": 0.7200785977716226,
+            "triangle": 0.7051250210472774
+          },
+          "rmse": 0.7497685520305638,
+          "seconds": 1.5228287429999057,
+          "selective_coverage": 0.765,
+          "selective_mae": 0.5079005497042984,
+          "work": {
+            "fit_calls": 3424,
+            "grid_fits": 20832,
+            "leaves": 1712
+          }
+        },
+        "aura76": {
+          "coverage90": 0.9233333333333333,
+          "groups": {
+            "existing": 0.5177162506079984,
+            "novel": 0.5603954315888137
+          },
+          "halfwidth": 1.275918439826288,
+          "latency_s": {
+            "p50": 0.004371413000001212,
+            "p95": 0.0072298990000092545,
+            "p99": 0.007535414000003016
+          },
+          "mae": 0.5347879230003245,
+          "per_type": {
+            "am": 0.3840177038382204,
+            "amplitude_drift": 0.7086679590631167,
+            "aperiodic": 0.29206872017019586,
+            "burst": 0.4264047483523863,
+            "chirp": 0.6762704600631096,
+            "damped": 0.2531885555525766,
+            "dual": 0.5164274245902094,
+            "frequency_wobble": 0.9122310890269753,
+            "logistic_shift": 0.5332227430588714,
+            "mixture": 0.3812690516446913,
+            "phase_reset": 0.7066953897757209,
+            "pulse": 0.832003729086984,
+            "relaxation": 0.3414433750235028,
+            "sawtooth": 0.4121229041145105,
+            "sine": 0.372340629684248,
+            "step": 0.46492902415675486,
+            "switch": 0.7146592038520622,
+            "triangle": 0.5819700604647352
+          },
+          "rmse": 0.6905267908085607,
+          "routes": {
+            "()": 87,
+            "(4, 5)": 173,
+            "(4,)": 278,
+            "(5,)": 62
+          },
+          "seconds": 2.659543384000145,
+          "selective_coverage": 0.82,
+          "selective_mae": 0.477657391456622,
+          "work": {
+            "fit_calls": 3772,
+            "grid_fits": 27096,
+            "leaves": 1886
+          }
+        },
+        "aura76_matched_global": {
+          "coverage90": 0.9316666666666666,
+          "groups": {
+            "existing": 0.5164734137917097,
+            "novel": 0.5546403273453492
+          },
+          "halfwidth": 1.286281507483805,
+          "mae": 0.5317401792131655,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.38238362411370824,
+            "amplitude_drift": 0.6994822310089307,
+            "aperiodic": 0.29654425060603606,
+            "burst": 0.41930418147778453,
+            "chirp": 0.6989504650010939,
+            "damped": 0.2145523844754646,
+            "dual": 0.5287151442939627,
+            "frequency_wobble": 0.8803687705933456,
+            "logistic_shift": 0.5867303876058583,
+            "mixture": 0.3745107822053811,
+            "phase_reset": 0.7066953897757209,
+            "pulse": 0.832003729086984,
+            "relaxation": 0.3294688448155977,
+            "sawtooth": 0.40979842368176767,
+            "sine": 0.33201681499394026,
+            "step": 0.4890106321690673,
+            "switch": 0.7301498244001711,
+            "triangle": 0.5715118294591599
+          },
+          "rmse": 0.6872883662251541,
+          "seconds": 2.4892340000000956,
+          "selective_coverage": 0.8266666666666667,
+          "selective_mae": 0.4743670291355713,
+          "work": {
+            "fit_calls": 3772,
+            "grid_fits": 27096,
+            "leaves": 1886
+          }
+        },
+        "aura76_matched_hash": {
+          "coverage90": 0.9116666666666666,
+          "groups": {
+            "existing": 0.5256370865427541,
+            "novel": 0.5616390071953224
+          },
+          "halfwidth": 1.2335951895726467,
+          "mae": 0.5400378548037814,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.3899091845058857,
+            "amplitude_drift": 0.7070100291914932,
+            "aperiodic": 0.29432388701315165,
+            "burst": 0.4102531274613111,
+            "chirp": 0.6699003713739187,
+            "damped": 0.23819164392270478,
+            "dual": 0.5441447643594162,
+            "frequency_wobble": 0.9123264475255008,
+            "logistic_shift": 0.558627885476546,
+            "mixture": 0.38876370423453377,
+            "phase_reset": 0.7423162035835926,
+            "pulse": 0.8739908101967008,
+            "relaxation": 0.3407134330414684,
+            "sawtooth": 0.41626798519915154,
+            "sine": 0.36955415833884925,
+            "step": 0.4831696175259329,
+            "switch": 0.7022529597125385,
+            "triangle": 0.6046140922760371
+          },
+          "rmse": 0.7009645840404239,
+          "seconds": 2.40956378700011,
+          "selective_coverage": 0.8266666666666667,
+          "selective_mae": 0.48754058161498487,
+          "work": {
+            "fit_calls": 3772,
+            "grid_fits": 27096,
+            "leaves": 1886
+          }
+        },
+        "aura76_matched_local": {
+          "coverage90": 0.8983333333333333,
+          "groups": {
+            "existing": 0.5316170535892267,
+            "novel": 0.5808775279244067
+          },
+          "halfwidth": 1.2335951895726467,
+          "mae": 0.5513212433232988,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.3872379368973897,
+            "amplitude_drift": 0.733244692376801,
+            "aperiodic": 0.2912568334679979,
+            "burst": 0.4376684384846322,
+            "chirp": 0.643571390397971,
+            "damped": 0.2801855549134868,
+            "dual": 0.5085915565171296,
+            "frequency_wobble": 0.8870656596942318,
+            "logistic_shift": 0.5225822687015836,
+            "mixture": 0.46119489072285114,
+            "phase_reset": 0.7605252528609046,
+            "pulse": 0.9125541061983952,
+            "relaxation": 0.3509246314297036,
+            "sawtooth": 0.42851036347201255,
+            "sine": 0.3952358382022508,
+            "step": 0.44467987897737327,
+            "switch": 0.7066989520662632,
+            "triangle": 0.6145570674778426
+          },
+          "rmse": 0.716410993855263,
+          "seconds": 2.120729996999927,
+          "selective_coverage": 0.8033333333333333,
+          "selective_mae": 0.4930874521308567,
+          "work": {
+            "fit_calls": 3772,
+            "grid_fits": 27096,
+            "leaves": 1886
+          }
+        },
+        "cheap": {
+          "coverage90": 0.935,
+          "groups": {
+            "existing": 0.6647097423175566,
+            "novel": 0.7058132005874548
+          },
+          "halfwidth": 1.5208805219291828,
+          "latency_s": {
+            "p50": 0.0003832600000066577,
+            "p95": 0.0004174609999978429,
+            "p99": 0.00043129099999816845
+          },
+          "mae": 0.6811511256255159,
+          "per_type": {
+            "am": 0.502183639915417,
+            "amplitude_drift": 0.8500561272920375,
+            "aperiodic": 0.44759105551684825,
+            "burst": 0.4738013791765526,
+            "chirp": 0.6325218443623531,
+            "damped": 0.4892833154455989,
+            "dual": 0.4720339927441664,
+            "frequency_wobble": 0.8357432643478222,
+            "logistic_shift": 0.7372603011066325,
+            "mixture": 0.7094605471558324,
+            "phase_reset": 0.8066150382007693,
+            "pulse": 1.1276371445021807,
+            "relaxation": 0.42541884102630395,
+            "sawtooth": 0.561570273882872,
+            "sine": 0.7451630225900189,
+            "step": 0.5066790970110681,
+            "switch": 0.7147636371862951,
+            "triangle": 1.045749375645873
+          },
+          "rmse": 0.86263707695254,
+          "routes": {
+            "()": 600
+          },
+          "seconds": 0.2301009819998967,
+          "selective_coverage": 0.7766666666666666,
+          "selective_mae": 0.5884993566732984,
+          "work": {
+            "fit_calls": 2400,
+            "grid_fits": 2400,
+            "leaves": 1200
+          }
+        },
+        "global": {
+          "coverage90": 0.925,
+          "groups": {
+            "existing": 0.5358129913186074,
+            "novel": 0.5577018049865163
+          },
+          "halfwidth": 1.2496501052241626,
+          "latency_s": {
+            "p50": 0.004034149999995407,
+            "p95": 0.004391890999997372,
+            "p99": 0.004520162000005712
+          },
+          "mae": 0.544568516785771,
+          "per_type": {
+            "am": 0.3971524167968324,
+            "amplitude_drift": 0.6971801089679626,
+            "aperiodic": 0.40679341623663373,
+            "burst": 0.40623292306835357,
+            "chirp": 0.6848740194000917,
+            "damped": 0.2489617229803659,
+            "dual": 0.5433720066462486,
+            "frequency_wobble": 0.9252270671925148,
+            "logistic_shift": 0.7020230464249272,
+            "mixture": 0.39882933828865647,
+            "phase_reset": 0.7416158849761733,
+            "pulse": 0.7886348733642088,
+            "relaxation": 0.3373115194613008,
+            "sawtooth": 0.41822350100507005,
+            "sine": 0.3521496664150136,
+            "step": 0.43864739632089783,
+            "switch": 0.7338864732108317,
+            "triangle": 0.6080274785097897
+          },
+          "rmse": 0.7044266790861529,
+          "routes": {
+            "(4,)": 600
+          },
+          "seconds": 2.409252679999895,
+          "selective_coverage": 0.8233333333333334,
+          "selective_mae": 0.49100888303940354,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "hash": {
+          "coverage90": 0.9183333333333333,
+          "groups": {
+            "existing": 0.5484404417566071,
+            "novel": 0.5630671099844031
+          },
+          "halfwidth": 1.2496501052241626,
+          "latency_s": {
+            "p50": 0.003495257999986734,
+            "p95": 0.004402548000001616,
+            "p99": 0.004586211000003004
+          },
+          "mae": 0.5542911090477255,
+          "per_type": {
+            "am": 0.369281844794909,
+            "amplitude_drift": 0.6940473043209184,
+            "aperiodic": 0.36639234129760817,
+            "burst": 0.4048958274400616,
+            "chirp": 0.6416157420883428,
+            "damped": 0.2857735751995251,
+            "dual": 0.577356161825026,
+            "frequency_wobble": 0.8874985007186617,
+            "logistic_shift": 0.6610663394738115,
+            "mixture": 0.4306470386176475,
+            "phase_reset": 0.7866619142897794,
+            "pulse": 0.9035275548479836,
+            "relaxation": 0.3561659782313672,
+            "sawtooth": 0.43208691564788776,
+            "sine": 0.41047581951052087,
+            "step": 0.44100166300665977,
+            "switch": 0.7147754798643585,
+            "triangle": 0.662319028321248
+          },
+          "rmse": 0.7214716796515601,
+          "routes": {
+            "(4,)": 305,
+            "(5,)": 295
+          },
+          "seconds": 2.13272342200014,
+          "selective_coverage": 0.8,
+          "selective_mae": 0.49110752153069104,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "local": {
+          "coverage90": 0.8933333333333333,
+          "groups": {
+            "existing": 0.5590283469362369,
+            "novel": 0.5942459094980311
+          },
+          "halfwidth": 1.2512224757963377,
+          "latency_s": {
+            "p50": 0.0028929019999992533,
+            "p95": 0.003111236999998823,
+            "p99": 0.003195812000001297
+          },
+          "mae": 0.5731153719609546,
+          "per_type": {
+            "am": 0.38203992375092677,
+            "amplitude_drift": 0.7539411853878721,
+            "aperiodic": 0.35295245649221985,
+            "burst": 0.439864224190028,
+            "chirp": 0.6149384218423348,
+            "damped": 0.3248363554935948,
+            "dual": 0.5326017012303449,
+            "frequency_wobble": 0.819976513421993,
+            "logistic_shift": 0.571329704029304,
+            "mixture": 0.5168989082413936,
+            "phase_reset": 0.7712738503595128,
+            "pulse": 1.0633460658518525,
+            "relaxation": 0.40087329194288995,
+            "sawtooth": 0.43455063360819024,
+            "sine": 0.43111117728231896,
+            "step": 0.380055267482708,
+            "switch": 0.7190656613232795,
+            "triangle": 0.7051250210472774
+          },
+          "rmse": 0.7564810819256934,
+          "routes": {
+            "(5,)": 600
+          },
+          "seconds": 1.7306360319999925,
+          "selective_coverage": 0.7766666666666666,
+          "selective_mae": 0.5034091997537083,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "r6c": {
+          "coverage90": 0.92,
+          "groups": {
+            "existing": 0.511788536041322,
+            "novel": 0.5310551242328458
+          },
+          "halfwidth": 1.2631678706481795,
+          "latency_s": {
+            "p50": 0.0065056550000122115,
+            "p95": 0.007060748999990096,
+            "p99": 0.007360353999999347
+          },
+          "mae": 0.5194951713179315,
+          "per_type": {
+            "am": 0.35800923572761284,
+            "amplitude_drift": 0.686888754060665,
+            "aperiodic": 0.3474124957860774,
+            "burst": 0.3959796600948473,
+            "chirp": 0.6570059802606296,
+            "damped": 0.2066697907568987,
+            "dual": 0.520144505078284,
+            "frequency_wobble": 0.8813481780855914,
+            "logistic_shift": 0.610038867982309,
+            "mixture": 0.3925808624197284,
+            "phase_reset": 0.7220552184005165,
+            "pulse": 0.8684271130242593,
+            "relaxation": 0.3350633627583032,
+            "sawtooth": 0.37522149440502667,
+            "sine": 0.3093251868513471,
+            "step": 0.44446663228279526,
+            "switch": 0.7071654127956513,
+            "triangle": 0.5582619451216595
+          },
+          "rmse": 0.6904351733178684,
+          "routes": {
+            "(4, 5)": 600
+          },
+          "seconds": 3.8980552809998272,
+          "selective_coverage": 0.8116666666666666,
+          "selective_mae": 0.46178667573962445,
+          "work": {
+            "fit_calls": 4800,
+            "grid_fits": 45600,
+            "leaves": 2400
+          }
+        },
+        "r6h": {
+          "coverage90": 0.9133333333333333,
+          "groups": {
+            "existing": 0.5357773176059982,
+            "novel": 0.5437739641698368
+          },
+          "halfwidth": 1.235501444024161,
+          "latency_s": {
+            "p50": 0.005108016999997744,
+            "p95": 0.008052391000006764,
+            "p99": 0.008688466999998923
+          },
+          "mae": 0.5389759762315337,
+          "per_type": {
+            "am": 0.3700550491520786,
+            "amplitude_drift": 0.6936264092305574,
+            "aperiodic": 0.3601508647773786,
+            "burst": 0.38392732380492506,
+            "chirp": 0.6889735725803704,
+            "damped": 0.23402501688997135,
+            "dual": 0.4515770192434197,
+            "frequency_wobble": 0.8343320096591887,
+            "logistic_shift": 0.6668702873282502,
+            "mixture": 0.42862369728044736,
+            "phase_reset": 0.7884089708032015,
+            "pulse": 0.7634538894926306,
+            "relaxation": 0.4445073060280105,
+            "sawtooth": 0.39392151910911616,
+            "sine": 0.3701426846949465,
+            "step": 0.5670952937590811,
+            "switch": 0.7226260819159069,
+            "triangle": 0.6454203401348295
+          },
+          "rmse": 0.6988633077181086,
+          "routes": {
+            "()": 127,
+            "(4, 5)": 200,
+            "(4,)": 229,
+            "(5, 4)": 26,
+            "(5,)": 18
+          },
+          "seconds": 3.071595302999853,
+          "selective_coverage": 0.8433333333333334,
+          "selective_mae": 0.49066471112874344,
+          "work": {
+            "fit_calls": 6198,
+            "grid_fits": 29964,
+            "leaves": 3099
+          }
+        }
+      }
+    },
+    "replay": {
+      "audit": {
+        "aura40": {
+          "extra_work": {
+            "fit_calls": 1400,
+            "grid_fits": 25200,
+            "leaves": 700
+          },
+          "oracle_mae": 0.3931326667660561,
+          "seconds": 2.039439781999995,
+          "selection_regret": 0.12091471609620454
+        },
+        "aura76": {
+          "extra_work": {
+            "fit_calls": 1090,
+            "grid_fits": 19620,
+            "leaves": 545
+          },
+          "oracle_mae": 0.36261248713901884,
+          "seconds": 1.6032684380000148,
+          "selection_regret": 0.13836597506162304
+        }
+      },
+      "paired": {
+        "aura40": {
+          "aura40_matched_global": {
+            "delta_mae_axle_minus_asof": -0.00003234429998461111,
+            "families": 100,
+            "percentile95": [
+              -0.008110046093642229,
+              0.00881887235614933
+            ]
+          },
+          "aura40_matched_hash": {
+            "delta_mae_axle_minus_asof": -0.0006602644898320833,
+            "families": 100,
+            "percentile95": [
+              -0.016500921783441938,
+              0.014468282008945328
+            ]
+          },
+          "aura40_matched_local": {
+            "delta_mae_axle_minus_asof": -0.007856102175016746,
+            "families": 100,
+            "percentile95": [
+              -0.031106951858805153,
+              0.014638699030337527
+            ]
+          },
+          "r6c": {
+            "delta_mae_axle_minus_asof": 0.022293066347335872,
+            "families": 100,
+            "percentile95": [
+              0.0038982592398299756,
+              0.04226261245475319
+            ]
+          },
+          "r6h": {
+            "delta_mae_axle_minus_asof": -0.02061472109220683,
+            "families": 100,
+            "percentile95": [
+              -0.04727319830088393,
+              0.0065273525030042695
+            ]
+          }
+        },
+        "aura76": {
+          "aura76_matched_global": {
+            "delta_mae_axle_minus_asof": -0.0029166963115795667,
+            "families": 100,
+            "percentile95": [
+              -0.009393085899054222,
+              0.003539123704260493
+            ]
+          },
+          "aura76_matched_hash": {
+            "delta_mae_axle_minus_asof": -0.004641782089895688,
+            "families": 100,
+            "percentile95": [
+              -0.018327129375377785,
+              0.008156657739899114
+            ]
+          },
+          "aura76_matched_local": {
+            "delta_mae_axle_minus_asof": -0.007107412738807164,
+            "families": 100,
+            "percentile95": [
+              -0.028739531052407712,
+              0.011982955683393463
+            ]
+          },
+          "r6c": {
+            "delta_mae_axle_minus_asof": 0.009224145685717097,
+            "families": 100,
+            "percentile95": [
+              -0.005806671823187547,
+              0.02411803753131701
+            ]
+          },
+          "r6h": {
+            "delta_mae_axle_minus_asof": -0.033683641753825606,
+            "families": 100,
+            "percentile95": [
+              -0.05813285569975729,
+              -0.008902704448857745
+            ]
+          }
+        }
+      },
+      "scores": {
+        "aura40": {
+          "coverage90": 0.9266666666666666,
+          "groups": {
+            "existing": 0.5140473828622606
+          },
+          "halfwidth": 1.286281507483805,
+          "latency_s": {
+            "p50": 0.00413607800000193,
+            "p95": 0.004726474999998231,
+            "p99": 0.004898811000003889
+          },
+          "mae": 0.5140473828622606,
+          "per_type": {
+            "am": 0.42321670680364987,
+            "aperiodic": 0.45237641082367547,
+            "burst": 0.43312263459540035,
+            "chirp": 0.8261643546715302,
+            "damped": 0.30509763584000266,
+            "dual": 0.4454852422129862,
+            "frequency_wobble": 0.9142905555233792,
+            "logistic_shift": 0.6477723085006857,
+            "mixture": 0.3286259728143406,
+            "phase_reset": 0.6057809020591572,
+            "pulse": 0.36158654850456146,
+            "relaxation": 0.2892307105256912,
+            "sine": 0.6060975237835609,
+            "step": 0.426815258229009,
+            "switch": 0.719734750169624,
+            "triangle": 0.41878076351615845
+          },
+          "rmse": 0.6835046704358057,
+          "routes": {
+            "()": 100,
+            "(4,)": 405,
+            "(5,)": 95
+          },
+          "seconds": 2.1329912449998645,
+          "selective_coverage": 0.7916666666666666,
+          "selective_mae": 0.45390147069105646,
+          "work": {
+            "fit_calls": 3400,
+            "grid_fits": 20400,
+            "leaves": 1700
+          }
+        },
+        "aura40_matched_global": {
+          "coverage90": 0.9216666666666666,
+          "groups": {
+            "existing": 0.5140797271622453
+          },
+          "halfwidth": 1.286281507483805,
+          "mae": 0.5140797271622453,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.4147584063482126,
+            "aperiodic": 0.4536953108188902,
+            "burst": 0.4128079267590168,
+            "chirp": 0.8599670421216379,
+            "damped": 0.2915209493728879,
+            "dual": 0.463002019213154,
+            "frequency_wobble": 0.8963413015372497,
+            "logistic_shift": 0.6555051644414025,
+            "mixture": 0.31568914945219456,
+            "phase_reset": 0.6056653785887331,
+            "pulse": 0.3764600638069959,
+            "relaxation": 0.28918157485510926,
+            "sine": 0.5754568488064997,
+            "step": 0.43226859677656454,
+            "switch": 0.7448788543882835,
+            "triangle": 0.41909545030331424
+          },
+          "rmse": 0.684801462835525,
+          "seconds": 2.0409754719998574,
+          "selective_coverage": 0.8083333333333333,
+          "selective_mae": 0.4610603748480247,
+          "work": {
+            "fit_calls": 3400,
+            "grid_fits": 20400,
+            "leaves": 1700
+          }
+        },
+        "aura40_matched_hash": {
+          "coverage90": 0.9266666666666666,
+          "groups": {
+            "existing": 0.5147076473520927
+          },
+          "halfwidth": 1.3174565795528834,
+          "mae": 0.5147076473520927,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.40609866368731967,
+            "aperiodic": 0.4290426238926594,
+            "burst": 0.41692693824701493,
+            "chirp": 0.8190719721172162,
+            "damped": 0.30257343730018976,
+            "dual": 0.4543835843653163,
+            "frequency_wobble": 0.8385822377709108,
+            "logistic_shift": 0.6353214492517563,
+            "mixture": 0.35353236539762994,
+            "phase_reset": 0.6979450767686055,
+            "pulse": 0.43701165141253573,
+            "relaxation": 0.28821159210940445,
+            "sine": 0.5959439102261803,
+            "step": 0.4276157092361514,
+            "switch": 0.706385241484219,
+            "triangle": 0.40719110969508415
+          },
+          "rmse": 0.6879621285259856,
+          "seconds": 1.8066015119998156,
+          "selective_coverage": 0.7816666666666666,
+          "selective_mae": 0.4551938604146843,
+          "work": {
+            "fit_calls": 3400,
+            "grid_fits": 20400,
+            "leaves": 1700
+          }
+        },
+        "aura40_matched_local": {
+          "coverage90": 0.92,
+          "groups": {
+            "existing": 0.5219034850372773
+          },
+          "halfwidth": 1.2616739180313226,
+          "mae": 0.5219034850372773,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.4097454981997486,
+            "aperiodic": 0.4190001002004713,
+            "burst": 0.4313642964371918,
+            "chirp": 0.7820293519546273,
+            "damped": 0.2961427586565965,
+            "dual": 0.4594652975001617,
+            "frequency_wobble": 0.8358898759925987,
+            "logistic_shift": 0.614975421772834,
+            "mixture": 0.36903702442488456,
+            "phase_reset": 0.8294145883684232,
+            "pulse": 0.5115198951327092,
+            "relaxation": 0.2853030143382518,
+            "sine": 0.6016130720725342,
+            "step": 0.40937973239262115,
+            "switch": 0.634736931697866,
+            "triangle": 0.4428525572037961
+          },
+          "rmse": 0.6968566162978544,
+          "seconds": 1.4654018839998741,
+          "selective_coverage": 0.7683333333333333,
+          "selective_mae": 0.45617913078304073,
+          "work": {
+            "fit_calls": 3400,
+            "grid_fits": 20400,
+            "leaves": 1700
+          }
+        },
+        "aura76": {
+          "coverage90": 0.925,
+          "groups": {
+            "existing": 0.5009784622006419
+          },
+          "halfwidth": 1.275918439826288,
+          "latency_s": {
+            "p50": 0.004273331999996799,
+            "p95": 0.007107020999995939,
+            "p99": 0.007496130000006929
+          },
+          "mae": 0.5009784622006419,
+          "per_type": {
+            "am": 0.41245131802882495,
+            "aperiodic": 0.4875649272363221,
+            "burst": 0.44695262058903457,
+            "chirp": 0.8269350248894956,
+            "damped": 0.2606312881635696,
+            "dual": 0.4599212524436305,
+            "frequency_wobble": 0.8741174427087279,
+            "logistic_shift": 0.6146160686035477,
+            "mixture": 0.33613387161834346,
+            "phase_reset": 0.5745353458980383,
+            "pulse": 0.3637100179393429,
+            "relaxation": 0.283978534966974,
+            "sine": 0.5845499540017635,
+            "step": 0.4261204663182755,
+            "switch": 0.668409265096928,
+            "triangle": 0.37520899693395315
+          },
+          "rmse": 0.6664878026928148,
+          "routes": {
+            "()": 100,
+            "(4, 5)": 155,
+            "(4,)": 282,
+            "(5,)": 63
+          },
+          "seconds": 2.5187827880000526,
+          "selective_coverage": 0.8033333333333333,
+          "selective_mae": 0.445955399696685,
+          "work": {
+            "fit_calls": 3710,
+            "grid_fits": 25980,
+            "leaves": 1855
+          }
+        },
+        "aura76_matched_global": {
+          "coverage90": 0.9216666666666666,
+          "groups": {
+            "existing": 0.5038951585122214
+          },
+          "halfwidth": 1.286281507483805,
+          "mae": 0.5038951585122214,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.40543676101364723,
+            "aperiodic": 0.4875649272363221,
+            "burst": 0.4437665297655908,
+            "chirp": 0.8573963287285172,
+            "damped": 0.24727826703494976,
+            "dual": 0.4652677283432284,
+            "frequency_wobble": 0.8439865282788129,
+            "logistic_shift": 0.6223489245442645,
+            "mixture": 0.324912427103813,
+            "phase_reset": 0.6106466783831882,
+            "pulse": 0.36930404746605733,
+            "relaxation": 0.2839293992963921,
+            "sine": 0.5719347264232186,
+            "step": 0.431573804865831,
+            "switch": 0.7041936791976914,
+            "triangle": 0.3740039746967781
+          },
+          "rmse": 0.6691215557021064,
+          "seconds": 2.417523684000116,
+          "selective_coverage": 0.8083333333333333,
+          "selective_mae": 0.4485133075323432,
+          "work": {
+            "fit_calls": 3710,
+            "grid_fits": 25980,
+            "leaves": 1855
+          }
+        },
+        "aura76_matched_hash": {
+          "coverage90": 0.9166666666666666,
+          "groups": {
+            "existing": 0.5056202442905375
+          },
+          "halfwidth": 1.2335951895726467,
+          "mae": 0.5056202442905375,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.37736529185997525,
+            "aperiodic": 0.4854607842211936,
+            "burst": 0.4485167968612316,
+            "chirp": 0.8201880516707178,
+            "damped": 0.2680252914991185,
+            "dual": 0.4440776511246574,
+            "frequency_wobble": 0.8392330031735454,
+            "logistic_shift": 0.6098257398170246,
+            "mixture": 0.3401980171346701,
+            "phase_reset": 0.6576240190821899,
+            "pulse": 0.42975181799342127,
+            "relaxation": 0.28064433165489333,
+            "sine": 0.5945316789401722,
+            "step": 0.4223632150771055,
+            "switch": 0.6773897601844289,
+            "triangle": 0.3765619970774461
+          },
+          "rmse": 0.6745957833997583,
+          "seconds": 2.2930271849999,
+          "selective_coverage": 0.7983333333333333,
+          "selective_mae": 0.44450405712750474,
+          "work": {
+            "fit_calls": 3710,
+            "grid_fits": 25980,
+            "leaves": 1855
+          }
+        },
+        "aura76_matched_local": {
+          "coverage90": 0.915,
+          "groups": {
+            "existing": 0.508085874939449
+          },
+          "halfwidth": 1.2335951895726467,
+          "mae": 0.508085874939449,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.3919215924292914,
+            "aperiodic": 0.4829778728326526,
+            "burst": 0.428869512272843,
+            "chirp": 0.7938421399399131,
+            "damped": 0.29101967332954304,
+            "dual": 0.4612053835124525,
+            "frequency_wobble": 0.8387613382976092,
+            "logistic_shift": 0.5785136458170188,
+            "mixture": 0.3356159653944523,
+            "phase_reset": 0.7531115928579161,
+            "pulse": 0.5066611622358205,
+            "relaxation": 0.28260745476046956,
+            "sine": 0.5789800970557107,
+            "step": 0.40175876842643227,
+            "switch": 0.6150002939941798,
+            "triangle": 0.3792957618024283
+          },
+          "rmse": 0.6803644293647558,
+          "seconds": 2.0745794300000426,
+          "selective_coverage": 0.7816666666666666,
+          "selective_mae": 0.4426478317035351,
+          "work": {
+            "fit_calls": 3710,
+            "grid_fits": 25980,
+            "leaves": 1855
+          }
+        },
+        "cheap": {
+          "coverage90": 0.9216666666666666,
+          "groups": {
+            "existing": 0.6214753351278327
+          },
+          "halfwidth": 1.5208805219291828,
+          "latency_s": {
+            "p50": 0.0003773809999998434,
+            "p95": 0.0004119829999993385,
+            "p99": 0.0004280969999967965
+          },
+          "mae": 0.6214753351278327,
+          "per_type": {
+            "am": 0.5980403348364065,
+            "aperiodic": 0.43258611909503053,
+            "burst": 0.3903830186890396,
+            "chirp": 0.8104354618607971,
+            "damped": 0.38454663327607136,
+            "dual": 0.44518425125132666,
+            "frequency_wobble": 1.0394554783966468,
+            "logistic_shift": 0.6557578111431297,
+            "mixture": 0.5198587637411524,
+            "phase_reset": 0.9075651511633576,
+            "pulse": 0.442498985417832,
+            "relaxation": 0.30967290715950907,
+            "sine": 0.8681418401499816,
+            "step": 0.4907098394201487,
+            "switch": 0.7782450962154437,
+            "triangle": 0.7872296137337288
+          },
+          "rmse": 0.8127658697914288,
+          "routes": {
+            "()": 600
+          },
+          "seconds": 0.22626636100002173,
+          "selective_coverage": 0.7833333333333333,
+          "selective_mae": 0.5471413741859379,
+          "work": {
+            "fit_calls": 2400,
+            "grid_fits": 2400,
+            "leaves": 1200
+          }
+        },
+        "global": {
+          "coverage90": 0.9166666666666666,
+          "groups": {
+            "existing": 0.5135148825356215
+          },
+          "halfwidth": 1.2496501052241626,
+          "latency_s": {
+            "p50": 0.004043729000002827,
+            "p95": 0.004429631000000711,
+            "p99": 0.004680075000003114
+          },
+          "mae": 0.5135148825356215,
+          "per_type": {
+            "am": 0.3979411853958485,
+            "aperiodic": 0.4738117867461429,
+            "burst": 0.41761122209098017,
+            "chirp": 0.8646749540974227,
+            "damped": 0.2845112798366896,
+            "dual": 0.46329993752373044,
+            "frequency_wobble": 0.8690993870143001,
+            "logistic_shift": 0.6707751520102098,
+            "mixture": 0.3125988871720295,
+            "phase_reset": 0.6137492701571127,
+            "pulse": 0.36124207635731365,
+            "relaxation": 0.28555612134387576,
+            "sine": 0.5754568488064997,
+            "step": 0.43550362808170495,
+            "switch": 0.7567315367759829,
+            "triangle": 0.414768274718163
+          },
+          "rmse": 0.6892109777205403,
+          "routes": {
+            "(4,)": 600
+          },
+          "seconds": 2.42234037299999,
+          "selective_coverage": 0.815,
+          "selective_mae": 0.4619663155104266,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "hash": {
+          "coverage90": 0.9166666666666666,
+          "groups": {
+            "existing": 0.5106433646370115
+          },
+          "halfwidth": 1.2496501052241626,
+          "latency_s": {
+            "p50": 0.003712346000000366,
+            "p95": 0.004479738000000566,
+            "p99": 0.004624002999996435
+          },
+          "mae": 0.5106433646370115,
+          "per_type": {
+            "am": 0.38478059469190273,
+            "aperiodic": 0.44339426008585114,
+            "burst": 0.4230042626616347,
+            "chirp": 0.816976392722767,
+            "damped": 0.2955637677639915,
+            "dual": 0.4491610506946986,
+            "frequency_wobble": 0.8104004277359118,
+            "logistic_shift": 0.6306206775960205,
+            "mixture": 0.3504421031174649,
+            "phase_reset": 0.6867451366492886,
+            "pulse": 0.41887004885738977,
+            "relaxation": 0.2973151395063944,
+            "sine": 0.5959439102261803,
+            "step": 0.4296172376987152,
+            "switch": 0.7153863761645416,
+            "triangle": 0.40166367722831825
+          },
+          "rmse": 0.6861040930817721,
+          "routes": {
+            "(4,)": 326,
+            "(5,)": 274
+          },
+          "seconds": 2.1741054300000044,
+          "selective_coverage": 0.7883333333333333,
+          "selective_mae": 0.4500376822656663,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "local": {
+          "coverage90": 0.9166666666666666,
+          "groups": {
+            "existing": 0.5179153670707579
+          },
+          "halfwidth": 1.2512224757963377,
+          "latency_s": {
+            "p50": 0.002917286999995383,
+            "p95": 0.003138936000006254,
+            "p99": 0.003230121999997948
+          },
+          "mae": 0.5179153670707579,
+          "per_type": {
+            "am": 0.3982230768949397,
+            "aperiodic": 0.4276107648182528,
+            "burst": 0.45038658650802293,
+            "chirp": 0.7821044377912142,
+            "damped": 0.2911892410193213,
+            "dual": 0.4506597338226117,
+            "frequency_wobble": 0.8077080659575996,
+            "logistic_shift": 0.6218606428939355,
+            "mixture": 0.3652599382502927,
+            "phase_reset": 0.8157521834472671,
+            "pulse": 0.4906471517552097,
+            "relaxation": 0.3105020862263051,
+            "sine": 0.6016130720725342,
+            "step": 0.40307278248140543,
+            "switch": 0.6132060307972627,
+            "triangle": 0.43768349864924344
+          },
+          "rmse": 0.6951298279772952,
+          "routes": {
+            "(5,)": 600
+          },
+          "seconds": 1.7472198709999844,
+          "selective_coverage": 0.7733333333333333,
+          "selective_mae": 0.4496211735731686,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "r6c": {
+          "coverage90": 0.92,
+          "groups": {
+            "existing": 0.4917543165149248
+          },
+          "halfwidth": 1.2631678706481795,
+          "latency_s": {
+            "p50": 0.006571800999999766,
+            "p95": 0.007226565000003404,
+            "p99": 0.009851982000000703
+          },
+          "mae": 0.4917543165149248,
+          "per_type": {
+            "am": 0.3101238108511552,
+            "aperiodic": 0.529122681886911,
+            "burst": 0.4522973449206709,
+            "chirp": 0.8409900622440024,
+            "damped": 0.23895305684732182,
+            "dual": 0.4508750140882601,
+            "frequency_wobble": 0.7832040901804426,
+            "logistic_shift": 0.6432955615081312,
+            "mixture": 0.30461637613679515,
+            "phase_reset": 0.6612514430762153,
+            "pulse": 0.4087364261807035,
+            "relaxation": 0.29679239344809993,
+            "sine": 0.5379262255775566,
+            "step": 0.4114590230006398,
+            "switch": 0.6691293792938501,
+            "triangle": 0.32275166458422705
+          },
+          "rmse": 0.6650603464743892,
+          "routes": {
+            "(4, 5)": 600
+          },
+          "seconds": 3.974387383999975,
+          "selective_coverage": 0.7866666666666666,
+          "selective_mae": 0.4286133732674027,
+          "work": {
+            "fit_calls": 4800,
+            "grid_fits": 45600,
+            "leaves": 2400
+          }
+        },
+        "r6h": {
+          "coverage90": 0.9116666666666666,
+          "groups": {
+            "existing": 0.5346621039544674
+          },
+          "halfwidth": 1.235501444024161,
+          "latency_s": {
+            "p50": 0.005277716000009036,
+            "p95": 0.008035904999999843,
+            "p99": 0.008339622000008262
+          },
+          "mae": 0.5346621039544674,
+          "per_type": {
+            "am": 0.40171875489876735,
+            "aperiodic": 0.6336993613386867,
+            "burst": 0.3916791133174668,
+            "chirp": 0.8468161751312302,
+            "damped": 0.263446177349371,
+            "dual": 0.47354052719237794,
+            "frequency_wobble": 0.8225516651374104,
+            "logistic_shift": 0.7375679076257746,
+            "mixture": 0.34584803777390777,
+            "phase_reset": 0.752059622256407,
+            "pulse": 0.3630205018517536,
+            "relaxation": 0.3164239149353607,
+            "sine": 0.6421411170302891,
+            "step": 0.46569542378143297,
+            "switch": 0.7426109713629895,
+            "triangle": 0.34835563423028115
+          },
+          "rmse": 0.709017451668123,
+          "routes": {
+            "()": 118,
+            "(4, 5)": 233,
+            "(4,)": 202,
+            "(5, 4)": 34,
+            "(5,)": 13
+          },
+          "seconds": 3.1906042050001844,
+          "selective_coverage": 0.7983333333333333,
+          "selective_mae": 0.47097237590813984,
+          "work": {
+            "fit_calls": 6298,
+            "grid_fits": 31676,
+            "leaves": 3149
+          }
+        }
+      }
+    },
+    "stress": {
+      "audit": {
+        "aura40": {
+          "extra_work": {
+            "fit_calls": 1222,
+            "grid_fits": 21996,
+            "leaves": 611
+          },
+          "oracle_mae": 0.5078279148088404,
+          "seconds": 1.7083205919994668,
+          "selection_regret": 0.14232941451290548
+        },
+        "aura76": {
+          "extra_work": {
+            "fit_calls": 1002,
+            "grid_fits": 18036,
+            "leaves": 501
+          },
+          "oracle_mae": 0.4814652141340711,
+          "seconds": 1.3982379340004059,
+          "selection_regret": 0.15458243453968395
+        }
+      },
+      "paired": {
+        "aura40": {
+          "aura40_matched_global": {
+            "delta_mae_axle_minus_asof": 0.03837443286372091,
+            "families": 100,
+            "percentile95": [
+              0.022300296440654656,
+              0.05627521795998297
+            ]
+          },
+          "aura40_matched_hash": {
+            "delta_mae_axle_minus_asof": 0.008807927436674036,
+            "families": 100,
+            "percentile95": [
+              -0.004595718333950444,
+              0.022992263289127117
+            ]
+          },
+          "aura40_matched_local": {
+            "delta_mae_axle_minus_asof": -0.012431389843140546,
+            "families": 100,
+            "percentile95": [
+              -0.030156301843230666,
+              0.005478345315027629
+            ]
+          },
+          "r6c": {
+            "delta_mae_axle_minus_asof": 0.05034284093659174,
+            "families": 100,
+            "percentile95": [
+              0.03262464892932925,
+              0.06823767564582153
+            ]
+          },
+          "r6h": {
+            "delta_mae_axle_minus_asof": 0.02723387283203951,
+            "families": 100,
+            "percentile95": [
+              0.000025112129820676188,
+              0.054253025247818436
+            ]
+          }
+        },
+        "aura76": {
+          "aura76_matched_global": {
+            "delta_mae_axle_minus_asof": 0.029944198577016596,
+            "families": 100,
+            "percentile95": [
+              0.014832069224304488,
+              0.045161995412366734
+            ]
+          },
+          "aura76_matched_hash": {
+            "delta_mae_axle_minus_asof": 0.007960615082841195,
+            "families": 100,
+            "percentile95": [
+              -0.0032874790472925473,
+              0.019324413636653954
+            ]
+          },
+          "aura76_matched_local": {
+            "delta_mae_axle_minus_asof": -0.006255393092330159,
+            "families": 100,
+            "percentile95": [
+              -0.02060433770550915,
+              0.008049688892602082
+            ]
+          },
+          "r6c": {
+            "delta_mae_axle_minus_asof": 0.036233160288600914,
+            "families": 100,
+            "percentile95": [
+              0.02189509196240823,
+              0.05166427028017056
+            ]
+          },
+          "r6h": {
+            "delta_mae_axle_minus_asof": 0.013124192184048684,
+            "families": 100,
+            "percentile95": [
+              -0.012767064983322229,
+              0.03901415744251843
+            ]
+          }
+        }
+      },
+      "scores": {
+        "aura40": {
+          "coverage90": 0.89,
+          "groups": {
+            "existing": 0.62630576379351,
+            "novel": 0.6859346776140998
+          },
+          "halfwidth": 1.286281507483805,
+          "latency_s": {
+            "p50": 0.0028469899999947756,
+            "p95": 0.003716247999989264,
+            "p99": 0.005450436999979047
+          },
+          "mae": 0.6501573293217459,
+          "per_type": {
+            "am": 0.4791251926371073,
+            "amplitude_drift": 0.8229554448328676,
+            "aperiodic": 0.4742952176275278,
+            "burst": 0.5047150602761683,
+            "chirp": 0.7451001277168174,
+            "damped": 0.4251409637157196,
+            "dual": 0.4812260665208102,
+            "frequency_wobble": 0.8166292294319624,
+            "logistic_shift": 0.703085349083533,
+            "mixture": 0.5099710769611161,
+            "phase_reset": 0.788003228035974,
+            "pulse": 1.052683040097235,
+            "relaxation": 0.44830412259438934,
+            "sawtooth": 0.548913910395332,
+            "sine": 0.7522838443739751,
+            "step": 0.4343745167460069,
+            "switch": 0.7214313260773344,
+            "triangle": 0.7472235772934372
+          },
+          "rmse": 0.8283715545867978,
+          "routes": {
+            "()": 11,
+            "(4,)": 183,
+            "(5,)": 406
+          },
+          "seconds": 1.754562179999965,
+          "selective_coverage": 0.7633333333333333,
+          "selective_mae": 0.5753519932005489,
+          "work": {
+            "fit_calls": 3578,
+            "grid_fits": 23604,
+            "leaves": 1789
+          }
+        },
+        "aura40_matched_global": {
+          "coverage90": 0.9066666666666666,
+          "groups": {
+            "existing": 0.5938490538581807,
+            "novel": 0.6386836603577914
+          },
+          "halfwidth": 1.286281507483805,
+          "mae": 0.611782896458025,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.39658149488100697,
+            "amplitude_drift": 0.7732089758145435,
+            "aperiodic": 0.48246106242524917,
+            "burst": 0.5034393855615863,
+            "chirp": 0.6524660130889239,
+            "damped": 0.33567405325303146,
+            "dual": 0.48319529374445336,
+            "frequency_wobble": 0.7130601121618002,
+            "logistic_shift": 0.7817659137757677,
+            "mixture": 0.4851893953701068,
+            "phase_reset": 0.7731591746485691,
+            "pulse": 1.0548982697144245,
+            "relaxation": 0.4585940036871845,
+            "sawtooth": 0.5041583449010394,
+            "sine": 0.5620057325917197,
+            "step": 0.4494459060262832,
+            "switch": 0.7307223821608211,
+            "triangle": 0.7267224158501123
+          },
+          "rmse": 0.7952173155146376,
+          "seconds": 1.9283341980003001,
+          "selective_coverage": 0.7883333333333333,
+          "selective_mae": 0.5420824641181129,
+          "work": {
+            "fit_calls": 3578,
+            "grid_fits": 23604,
+            "leaves": 1789
+          }
+        },
+        "aura40_matched_hash": {
+          "coverage90": 0.8883333333333333,
+          "groups": {
+            "existing": 0.6192603498409652,
+            "novel": 0.6744829799512317
+          },
+          "halfwidth": 1.3174565795528834,
+          "mae": 0.6413494018850718,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.49814860499339325,
+            "amplitude_drift": 0.8099757920048184,
+            "aperiodic": 0.5040383026252672,
+            "burst": 0.4516350851221861,
+            "chirp": 0.6979999089975855,
+            "damped": 0.39742405934831376,
+            "dual": 0.4942654402624424,
+            "frequency_wobble": 0.8341316312190468,
+            "logistic_shift": 0.713419050943365,
+            "mixture": 0.543712041807605,
+            "phase_reset": 0.7831918107718441,
+            "pulse": 1.0624609261156839,
+            "relaxation": 0.48988149723005725,
+            "sawtooth": 0.5389901678976451,
+            "sine": 0.6919512607822526,
+            "step": 0.439476209315307,
+            "switch": 0.6798553550661264,
+            "triangle": 0.7124700605550813
+          },
+          "rmse": 0.8357131307765969,
+          "seconds": 1.7257645369998045,
+          "selective_coverage": 0.7533333333333333,
+          "selective_mae": 0.5646230752501301,
+          "work": {
+            "fit_calls": 3578,
+            "grid_fits": 23604,
+            "leaves": 1789
+          }
+        },
+        "aura40_matched_local": {
+          "coverage90": 0.8633333333333333,
+          "groups": {
+            "existing": 0.6445438357725862,
+            "novel": 0.6896560442533368
+          },
+          "halfwidth": 1.2616739180313226,
+          "mae": 0.6625887191648865,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.5662784542752667,
+            "amplitude_drift": 0.8281041823950169,
+            "aperiodic": 0.4786558144778796,
+            "burst": 0.47467667332784624,
+            "chirp": 0.7221392374064582,
+            "damped": 0.38986372560872395,
+            "dual": 0.48414450399335873,
+            "frequency_wobble": 0.8942644691973639,
+            "logistic_shift": 0.7201470549609201,
+            "mixture": 0.5755100642871571,
+            "phase_reset": 0.7696080974399777,
+            "pulse": 1.0859999518831032,
+            "relaxation": 0.5304216395789159,
+            "sawtooth": 0.5512079061116566,
+            "sine": 0.8529191004166922,
+            "step": 0.5081318514121317,
+            "switch": 0.6616664231524713,
+            "triangle": 0.682340790464821
+          },
+          "rmse": 0.8489801226360814,
+          "seconds": 1.4563904079998053,
+          "selective_coverage": 0.7183333333333334,
+          "selective_mae": 0.5675053928854964,
+          "work": {
+            "fit_calls": 3578,
+            "grid_fits": 23604,
+            "leaves": 1789
+          }
+        },
+        "aura76": {
+          "coverage90": 0.8983333333333333,
+          "groups": {
+            "existing": 0.6156241467578557,
+            "novel": 0.6666829015476041
+          },
+          "halfwidth": 1.275918439826288,
+          "latency_s": {
+            "p50": 0.002883865999990576,
+            "p95": 0.005927839999998241,
+            "p99": 0.006583462999998346
+          },
+          "mae": 0.6360476486737551,
+          "per_type": {
+            "am": 0.4909612591148949,
+            "amplitude_drift": 0.808497717332878,
+            "aperiodic": 0.42942887308735056,
+            "burst": 0.4822414662940242,
+            "chirp": 0.7524917107368003,
+            "damped": 0.3903630794795642,
+            "dual": 0.5201864294069627,
+            "frequency_wobble": 0.7846550333776711,
+            "logistic_shift": 0.716057454867449,
+            "mixture": 0.4955889597644513,
+            "phase_reset": 0.7829097736488364,
+            "pulse": 1.0345846586211982,
+            "relaxation": 0.46346244011276133,
+            "sawtooth": 0.5248680857623302,
+            "sine": 0.6544523933107886,
+            "step": 0.48478063835520385,
+            "switch": 0.7152657716100587,
+            "triangle": 0.7237034350814999
+          },
+          "rmse": 0.8112429802475783,
+          "routes": {
+            "()": 11,
+            "(4, 5)": 110,
+            "(4,)": 131,
+            "(5,)": 348
+          },
+          "seconds": 2.0014707100002056,
+          "selective_coverage": 0.7783333333333333,
+          "selective_mae": 0.5663131524358033,
+          "work": {
+            "fit_calls": 3798,
+            "grid_fits": 27564,
+            "leaves": 1899
+          }
+        },
+        "aura76_matched_global": {
+          "coverage90": 0.9083333333333333,
+          "groups": {
+            "existing": 0.5939179903180201,
+            "novel": 0.6243816397648161
+          },
+          "halfwidth": 1.286281507483805,
+          "mae": 0.6061034500967385,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.4071371103088294,
+            "amplitude_drift": 0.7598688497856233,
+            "aperiodic": 0.4329612726338361,
+            "burst": 0.48788323172081727,
+            "chirp": 0.6552319965476605,
+            "damped": 0.3187851445004199,
+            "dual": 0.5131605827706385,
+            "frequency_wobble": 0.7385956637280175,
+            "logistic_shift": 0.8183251525099853,
+            "mixture": 0.4810116657589423,
+            "phase_reset": 0.7700822082585967,
+            "pulse": 1.0380091629066681,
+            "relaxation": 0.4737523212055565,
+            "sawtooth": 0.4888944297440088,
+            "sine": 0.5483327254712205,
+            "step": 0.49393689604372354,
+            "switch": 0.7278317260524386,
+            "triangle": 0.7039218307784892
+          },
+          "rmse": 0.7852343828792976,
+          "seconds": 2.119074925000149,
+          "selective_coverage": 0.7883333333333333,
+          "selective_mae": 0.5386247671843523,
+          "work": {
+            "fit_calls": 3798,
+            "grid_fits": 27564,
+            "leaves": 1899
+          }
+        },
+        "aura76_matched_hash": {
+          "coverage90": 0.8766666666666667,
+          "groups": {
+            "existing": 0.6094004478008909,
+            "novel": 0.6561169122759484
+          },
+          "halfwidth": 1.2335951895726467,
+          "mae": 0.6280870335909139,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.46542037632163213,
+            "amplitude_drift": 0.7922103626293663,
+            "aperiodic": 0.4351005821397139,
+            "burst": 0.44339502000745773,
+            "chirp": 0.7099633026719698,
+            "damped": 0.3572506278555764,
+            "dual": 0.5325224722047678,
+            "frequency_wobble": 0.8267241076666854,
+            "logistic_shift": 0.7303921052428292,
+            "mixture": 0.49731502791610704,
+            "phase_reset": 0.7780983563847065,
+            "pulse": 1.0420736556092505,
+            "relaxation": 0.5050398147484293,
+            "sawtooth": 0.5200234619225304,
+            "sine": 0.6749877441672638,
+            "step": 0.48139342084830467,
+            "switch": 0.6824437808961877,
+            "triangle": 0.6889499183431441
+          },
+          "rmse": 0.8157257026957037,
+          "seconds": 1.9496054389995265,
+          "selective_coverage": 0.7766666666666666,
+          "selective_mae": 0.5594071489428797,
+          "work": {
+            "fit_calls": 3798,
+            "grid_fits": 27564,
+            "leaves": 1899
+          }
+        },
+        "aura76_matched_local": {
+          "coverage90": 0.8683333333333333,
+          "groups": {
+            "existing": 0.6196526996230638,
+            "novel": 0.6762785549806174
+          },
+          "halfwidth": 1.2335951895726467,
+          "mae": 0.6423030417660852,
+          "offline_matched_depth": true,
+          "per_type": {
+            "am": 0.5282354922677636,
+            "amplitude_drift": 0.8179403187003286,
+            "aperiodic": 0.4228222307803805,
+            "burst": 0.46444790836106736,
+            "chirp": 0.7295308204264411,
+            "damped": 0.35508584137256854,
+            "dual": 0.5137903400144657,
+            "frequency_wobble": 0.8197412304464262,
+            "logistic_shift": 0.7371201092603842,
+            "mixture": 0.5145075961495783,
+            "phase_reset": 0.76451464305284,
+            "pulse": 1.0214902558879997,
+            "relaxation": 0.5186847914533108,
+            "sawtooth": 0.5346167912609061,
+            "sine": 0.7615215325370569,
+            "step": 0.5414579299942743,
+            "switch": 0.6529812322229057,
+            "triangle": 0.6588737336717344
+          },
+          "rmse": 0.8221061038912559,
+          "seconds": 1.7332613119998825,
+          "selective_coverage": 0.7583333333333333,
+          "selective_mae": 0.5656167066340384,
+          "work": {
+            "fit_calls": 3798,
+            "grid_fits": 27564,
+            "leaves": 1899
+          }
+        },
+        "cheap": {
+          "coverage90": 0.9016666666666666,
+          "groups": {
+            "existing": 0.7239476973852378,
+            "novel": 0.7453760170432219
+          },
+          "halfwidth": 1.5208805219291828,
+          "latency_s": {
+            "p50": 0.0003199559999984558,
+            "p95": 0.0003612969999977622,
+            "p99": 0.0003760889999995243
+          },
+          "mae": 0.7325190252484315,
+          "per_type": {
+            "am": 0.6109302499793287,
+            "amplitude_drift": 0.8579712179819321,
+            "aperiodic": 0.5765584939193305,
+            "burst": 0.6104719298351451,
+            "chirp": 0.6440852625972945,
+            "damped": 0.5933234317372305,
+            "dual": 0.46391664413990147,
+            "frequency_wobble": 0.7956739562170977,
+            "logistic_shift": 0.8218728532470387,
+            "mixture": 0.7277493273443987,
+            "phase_reset": 0.8144238092520595,
+            "pulse": 1.171628397846467,
+            "relaxation": 0.512955999895244,
+            "sawtooth": 0.6327808161045116,
+            "sine": 0.9821460422856132,
+            "step": 0.5467196942580902,
+            "switch": 0.7802842437734065,
+            "triangle": 0.942706779103781
+          },
+          "rmse": 0.9413608398357821,
+          "routes": {
+            "()": 600
+          },
+          "seconds": 0.19181091000028516,
+          "selective_coverage": 0.7933333333333333,
+          "selective_mae": 0.6510210146292383,
+          "work": {
+            "fit_calls": 2400,
+            "grid_fits": 2400,
+            "leaves": 1200
+          }
+        },
+        "global": {
+          "coverage90": 0.9033333333333333,
+          "groups": {
+            "existing": 0.5916276575465951,
+            "novel": 0.6388722714390163
+          },
+          "halfwidth": 1.2496501052241626,
+          "latency_s": {
+            "p50": 0.003220085000009476,
+            "p95": 0.0038301009999912594,
+            "p99": 0.006102848000011818
+          },
+          "mae": 0.6105255031035636,
+          "per_type": {
+            "am": 0.39658149488100697,
+            "amplitude_drift": 0.7732089758145435,
+            "aperiodic": 0.5011452995913348,
+            "burst": 0.5034393855615863,
+            "chirp": 0.6524660130889239,
+            "damped": 0.33567405325303146,
+            "dual": 0.48319529374445336,
+            "frequency_wobble": 0.7130601121618002,
+            "logistic_shift": 0.7817659137757677,
+            "mixture": 0.4851893953701068,
+            "phase_reset": 0.7731591746485691,
+            "pulse": 1.0338099262043943,
+            "relaxation": 0.4585940036871845,
+            "sawtooth": 0.504535567063489,
+            "sine": 0.5310888942618813,
+            "step": 0.4494459060262832,
+            "switch": 0.7307223821608211,
+            "triangle": 0.7267224158501123
+          },
+          "rmse": 0.7937456781797649,
+          "routes": {
+            "(4,)": 600
+          },
+          "seconds": 1.972413155000055,
+          "selective_coverage": 0.7883333333333333,
+          "selective_mae": 0.540487461977147,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "hash": {
+          "coverage90": 0.8716666666666667,
+          "groups": {
+            "existing": 0.6164364857337836,
+            "novel": 0.674562228571612
+          },
+          "halfwidth": 1.2496501052241626,
+          "latency_s": {
+            "p50": 0.002851577000001271,
+            "p95": 0.0037647099999844613,
+            "p99": 0.004053822000003038
+          },
+          "mae": 0.639686782868915,
+          "per_type": {
+            "am": 0.49814860499339325,
+            "amplitude_drift": 0.8099757920048184,
+            "aperiodic": 0.5206888297679882,
+            "burst": 0.4516350851221861,
+            "chirp": 0.6979999089975855,
+            "damped": 0.39742405934831376,
+            "dual": 0.4942654402624424,
+            "frequency_wobble": 0.8341316312190468,
+            "logistic_shift": 0.713419050943365,
+            "mixture": 0.543712041807605,
+            "phase_reset": 0.7831918107718441,
+            "pulse": 1.02861512875611,
+            "relaxation": 0.48988149723005725,
+            "sawtooth": 0.5391486651384055,
+            "sine": 0.6667885693913809,
+            "step": 0.439476209315307,
+            "switch": 0.6798553550661264,
+            "triangle": 0.7124700605550813
+          },
+          "rmse": 0.833791966666901,
+          "routes": {
+            "(4,)": 298,
+            "(5,)": 302
+          },
+          "seconds": 1.7676083790000234,
+          "selective_coverage": 0.75,
+          "selective_mae": 0.5586080690857047,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "local": {
+          "coverage90": 0.8583333333333333,
+          "groups": {
+            "existing": 0.64147327716646,
+            "novel": 0.6888583554408967
+          },
+          "halfwidth": 1.2512224757963377,
+          "latency_s": {
+            "p50": 0.002414126999980226,
+            "p95": 0.0027452690000018265,
+            "p99": 0.00282529800000475
+          },
+          "mae": 0.6604273084762347,
+          "per_type": {
+            "am": 0.5662784542752667,
+            "amplitude_drift": 0.8281041823950169,
+            "aperiodic": 0.5005764604995885,
+            "burst": 0.47467667332784624,
+            "chirp": 0.7221392374064582,
+            "damped": 0.38986372560872395,
+            "dual": 0.48414450399335873,
+            "frequency_wobble": 0.8942644691973639,
+            "logistic_shift": 0.7201470549609201,
+            "mixture": 0.5755100642871571,
+            "phase_reset": 0.7696080974399777,
+            "pulse": 1.043183618160373,
+            "relaxation": 0.5304216395789159,
+            "sawtooth": 0.5496125284867764,
+            "sine": 0.8277564090258205,
+            "step": 0.5081318514121317,
+            "switch": 0.6616664231524713,
+            "triangle": 0.682340790464821
+          },
+          "rmse": 0.8468800912617162,
+          "routes": {
+            "(5,)": 600
+          },
+          "seconds": 1.450888813000148,
+          "selective_coverage": 0.72,
+          "selective_mae": 0.5676608739998711,
+          "work": {
+            "fit_calls": 3600,
+            "grid_fits": 24000,
+            "leaves": 1800
+          }
+        },
+        "r6c": {
+          "coverage90": 0.8983333333333333,
+          "groups": {
+            "existing": 0.5796133191301878,
+            "novel": 0.6301162422676037
+          },
+          "halfwidth": 1.2631678706481795,
+          "latency_s": {
+            "p50": 0.005307887000000733,
+            "p95": 0.006138571999997566,
+            "p99": 0.00636081199999694
+          },
+          "mae": 0.5998144883851542,
+          "per_type": {
+            "am": 0.4312660243396067,
+            "amplitude_drift": 0.7861010019469018,
+            "aperiodic": 0.46454025768382734,
+            "burst": 0.448049579363136,
+            "chirp": 0.7206671459741318,
+            "damped": 0.2941864482113334,
+            "dual": 0.5041539707745556,
+            "frequency_wobble": 0.8287958302622491,
+            "logistic_shift": 0.7674531352487766,
+            "mixture": 0.4437854940318275,
+            "phase_reset": 0.7387214222427962,
+            "pulse": 0.9668275453657212,
+            "relaxation": 0.4820644089266162,
+            "sawtooth": 0.4741314825883055,
+            "sine": 0.5287649667523663,
+            "step": 0.48077942453111555,
+            "switch": 0.6817992084648009,
+            "triangle": 0.616603623950066
+          },
+          "rmse": 0.7782142734851185,
+          "routes": {
+            "(4, 5)": 600
+          },
+          "seconds": 3.184864638000036,
+          "selective_coverage": 0.7583333333333333,
+          "selective_mae": 0.5268497081039429,
+          "work": {
+            "fit_calls": 4800,
+            "grid_fits": 45600,
+            "leaves": 2400
+          }
+        },
+        "r6h": {
+          "coverage90": 0.89,
+          "groups": {
+            "existing": 0.5899301521114109,
+            "novel": 0.6724134130571496
+          },
+          "halfwidth": 1.235501444024161,
+          "latency_s": {
+            "p50": 0.004125105000014173,
+            "p95": 0.006682689999990998,
+            "p99": 0.007117316000005758
+          },
+          "mae": 0.6229234564897064,
+          "per_type": {
+            "am": 0.41703719971404274,
+            "amplitude_drift": 0.8418288774629236,
+            "aperiodic": 0.4569679400649247,
+            "burst": 0.3821163289034198,
+            "chirp": 0.6934564176876866,
+            "damped": 0.4200151482175216,
+            "dual": 0.535310796073462,
+            "frequency_wobble": 0.7756162040697993,
+            "logistic_shift": 0.7391652546783977,
+            "mixture": 0.5621009275013858,
+            "phase_reset": 0.7409870412246139,
+            "pulse": 0.7678334006302665,
+            "relaxation": 0.4578731152823214,
+            "sawtooth": 0.5029979486513757,
+            "sine": 0.7414072238745938,
+            "step": 0.5712933248753214,
+            "switch": 0.5993305550153804,
+            "triangle": 0.6668518076718085
+          },
+          "rmse": 0.7884115921236519,
+          "routes": {
+            "()": 92,
+            "(4, 5)": 263,
+            "(4,)": 211,
+            "(5, 4)": 20,
+            "(5,)": 14
+          },
+          "seconds": 2.5384948170000143,
+          "selective_coverage": 0.7883333333333333,
+          "selective_mae": 0.5971541342822579,
+          "work": {
+            "fit_calls": 6382,
+            "grid_fits": 29484,
+            "leaves": 3191
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "Primary aura76 fresh noninferiority and novel gates failed, cost and coverage pass. Stress route distribution shifts toward local adaptive branch; matched global at identical realized depth is significantly better on stress, suggesting routing sensitivity but not establishing cause. Standalone R6J uses different experts/features, different novel families; not a controlled head-to-head. Historical R6I replay is disclosed. Model hash is a consistency check, not externally timestamped; synthetic tests only. No random target campaign. Future correction should preregister development-only paired perturbation training, measure distribution shift, compare matched four/six-expert feature sets, and hold out new families."
+}
