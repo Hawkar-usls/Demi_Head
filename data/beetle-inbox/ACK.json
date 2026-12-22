@@ -1,10 +1,10 @@
 {
-  "acknowledged_at": "2026-12-22T09:09:55.177403Z",
-  "batch_id": "c96d61522dd5b9159c9e",
-  "last_sequence": 152,
+  "acknowledged_at": "2026-12-22T16:58:14.673569Z",
+  "batch_id": "a743699ba169f5832cf3",
+  "last_sequence": 154,
   "schema": "janus.beetle.inbox_ack.v1",
   "scientific_authority_delta": 0,
-  "sha256": "21daa84bb6d6beab3bf467e6db8e030db002cc2524a149691d4e6a8dfb3ecbe2",
+  "sha256": "6241d7ca7dd8de2734a5e3a90de8c77e3b8d0cd87c4633d0688582a820516cf4",
   "status": "INBOX_DURABLE_UNVERIFIED__NOT_RUNTIME_CONSUMPTION",
   "target_repository": "Hawkar-usls/Demi_Head"
 }
