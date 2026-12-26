@@ -1,0 +1,44 @@
+{
+  "artifact_id": 17902930378,
+  "artifact_retention_days": 7,
+  "artifact_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/51922947889/artifacts/17902930378",
+  "bundle_bytes": 2724336874,
+  "bundle_file": "janus-demiurge.bundle",
+  "bundle_sha256": "55a8b71b3f3670d2c1f8c1892d5a3ac9797c2867a6053841fdd678318dcf353d",
+  "checks": {
+    "all_refs_match": true,
+    "bundle_sha256_matches": true,
+    "bundle_verify": true,
+    "git_fsck_full_strict": true,
+    "restored_ref_count": 3180
+  },
+  "created_at": "2026-12-26T08:41:32.974076+00:00",
+  "excludes": [
+    "local Habitat private journal",
+    "credentials and runtime secrets",
+    "untracked files",
+    "external databases and NAS files",
+    "Git LFS objects and submodule repositories"
+  ],
+  "functional_drill": {
+    "host_execution": false,
+    "network": "none",
+    "read_only_source": true,
+    "status": "PASSED",
+    "suite": "test_beetle_runtime_consumer.py"
+  },
+  "refs_sha256": "8666a5decce414bd48412e3efd2e4b6f6178ce467d910da4b450b63313009886",
+  "restored_code_executed_on_host": false,
+  "run_url": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/51922947889",
+  "schema": "janus.repository_recovery.v1",
+  "scope": "All fetched Git refs and reachable history, tracked code, configuration, state and model weights",
+  "source_main_sha": "267f5a55f0b6ee611eba21d4e71f447d52f55c51",
+  "source_memory_sha": "fa95ad07b0efe60d7b04a1b2885e5e55ca484913",
+  "source_repository": "Hawkar-usls/Janus-Demiurge",
+  "status": "REPOSITORY_RECOVERY_VERIFIED",
+  "storage_repository": "Hawkar-usls/Demi_Head",
+  "storage_status": "GITHUB_ACTIONS_ARTIFACT_STORED",
+  "tracked_main_file_count": 32238,
+  "whole_organism_recovery_verified": false,
+  "workflow_sha": "166ff4c4b9ffb583cdd52d4158f07e563a10509d"
+}
