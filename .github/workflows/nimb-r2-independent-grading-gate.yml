@@ -3,7 +3,11 @@ on:
   pull_request:
     paths:
       - 'tools/nimb_r2_independent_grading_gate.cjs'
+      - 'tools/nimb_code_luminescence_r2.cjs'
+      - 'tools/nimb_r2_blind_strong_control.cjs'
       - 'tests/nimb_r2_independent_grading_gate.test.cjs'
+      - 'tests/nimb_r2_real_git_deduction.cjs'
+      - 'protocol/NIMB_R2_TRUST_ROOTS.json'
       - '.github/workflows/nimb-r2-independent-grading-gate.yml'
   workflow_dispatch:
 permissions:
@@ -11,10 +15,28 @@ permissions:
 jobs:
   custody-negative-exam:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify fail-closed holdout and reveal rules
-        run: node tests/nimb_r2_independent_grading_gate.test.cjs
+      - name: Run signature, commitment and semantic negative fixtures
+        run: |
+          node tests/nimb_code_luminescence_r2.test.cjs
+          node tests/nimb_r2_blind_strong_control.test.cjs
+          node tests/nimb_r2_independent_grading_gate.test.cjs
+      - uses: actions/checkout@v4
+        with:
+          ref: eab147efce6bf74da7cb87d315afdbfd053ba72a
+          path: real-history
+          fetch-depth: 4
+          persist-credentials: false
+      - name: Real historical Git deduction and indexed-control diagnostic
+        run: |
+          set -o pipefail
+          node tests/nimb_r2_real_git_deduction.cjs real-history | tee nimb-r2-real-deduction.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nimb-r2-real-git-deduction-diagnostic
+          path: nimb-r2-real-deduction.json
+          if-no-files-found: error
