@@ -1,0 +1,35 @@
+name: NIMB fusion visual independent exam
+on:
+  pull_request:
+    paths:
+      - 'tools/nimb_glow_fusion_visual_r1.cjs'
+      - 'tools/nimb_glow_fusion_visual_r1.test.cjs'
+      - '.github/workflows/nimb-fusion-visual-exam.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independent contract and negative checks
+        run: |
+          node tools/nimb_glow_fusion_visual_r1.test.cjs
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const {visualFrame}=require('./tools/nimb_glow_fusion_visual_r1.cjs');
+          const a=visualFrame({energy:0,confinement:1,stability:1,phase:0});
+          const b=visualFrame({energy:1,confinement:1,stability:1,phase:0});
+          assert.ok(b.brightness>a.brightness);
+          assert.equal(b.native_admission,false);
+          assert.equal(b.physical_ignition_prediction,false);
+          assert.ok(Object.isFrozen(b));
+          for(const k of ['energy','confinement','stability','phase']){
+            assert.throws(()=>visualFrame({[k]:NaN}),/INVALID_VISUAL_INPUT/);
+          }
+          console.log('NIMB_FUSION_VISUAL_INDEPENDENT_EXAM_PASS');
+          NODE
