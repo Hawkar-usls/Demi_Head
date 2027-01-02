@@ -1,0 +1,20 @@
+name: NIMB R2 independent holdout grading custody gate
+on:
+  pull_request:
+    paths:
+      - 'tools/nimb_r2_independent_grading_gate.cjs'
+      - 'tests/nimb_r2_independent_grading_gate.test.cjs'
+      - '.github/workflows/nimb-r2-independent-grading-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  custody-negative-exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify fail-closed holdout and reveal rules
+        run: node tests/nimb_r2_independent_grading_gate.test.cjs
