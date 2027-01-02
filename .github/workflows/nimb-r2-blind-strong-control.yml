@@ -1,0 +1,22 @@
+name: NIMB R2 blind strong-control structural exam
+on:
+  pull_request:
+    paths:
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_BLIND_PREREG.json'
+      - 'tools/nimb_r2_blind_strong_control.cjs'
+      - 'tests/nimb_r2_blind_strong_control.test.cjs'
+      - '.github/workflows/nimb-r2-blind-strong-control.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-structural-exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/nimb_r2_blind_strong_control.test.cjs
+      - run: |
+          node -e "const p=require('./protocol/NIMB_CODE_LUMINESCENCE_R2_BLIND_PREREG.json'); if(p.decision!=='HOLD until blind grader and authentic heldout data exist'||p.promotion.indexOf('forbidden')<0)process.exit(1)"
