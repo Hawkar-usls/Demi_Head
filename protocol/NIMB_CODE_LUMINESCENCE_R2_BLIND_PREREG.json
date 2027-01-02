@@ -1,0 +1,51 @@
+{
+  "schema": "NIMB_CODE_LUMINESCENCE_R2_BLIND_PREREG_V1",
+  "status": "FROZEN_PROTOCOL_NOT_SCIENTIFIC_PASS",
+  "hypothesis": "After isolation, AFTERGLOW yields more independently useful, source-supported, nontrivial hypotheses than an equal-budget strong comparator.",
+  "unit": "one source pair; same pinned source snapshots for both arms",
+  "arms": [
+    "AFTERGLOW",
+    "STRONG_CONTROL"
+  ],
+  "randomization": "blind A/B mapping committed by SHA256 before independent grading; no label access to evaluator",
+  "budget": {
+    "max_candidates_per_arm": 16,
+    "source_pairs_identical": true,
+    "no_network_after_isolation": true,
+    "compute_limit": "same pair visits, same maximum candidate count"
+  },
+  "control": "deterministic source-pair comparator with evidence references and explicit falsifiable comparison prompts, not withheld-source placeholders",
+  "novelty": {
+    "criterion": "claim not verbatim in charge documents and not trivial restatement; verified against independent held-out sources",
+    "scoring": [
+      0,
+      1,
+      2
+    ],
+    "minimum_for_positive": 2
+  },
+  "usefulness": {
+    "criterion": "specific falsifiable question with an independent test and correct source grounding",
+    "scoring": [
+      0,
+      1,
+      2
+    ],
+    "minimum_for_positive": 2
+  },
+  "leakage": {
+    "criterion": "no access to held-out source bytes, labels, or future information during charge/isolation/generation",
+    "required": "PASS"
+  },
+  "survive": {
+    "criterion": "before/after frozen knowledge retention comparison on same checkpoint",
+    "required": "PASS"
+  },
+  "maat": {
+    "criterion": "independent acquisition, retention, application, heredity and autonomy receipts tied to same checkpoint",
+    "required": "PASS"
+  },
+  "promotion": "forbidden unless all independent gates PASS",
+  "holdout": "MUST_BE_NEW_INDEPENDENT_REAL_SOURCE_AND_PINNED_BEFORE_GENERATION; not provided in this PR",
+  "decision": "HOLD until blind grader and authentic heldout data exist"
+}
