@@ -10,6 +10,8 @@ on:
       - 'tests/nimb_r2_graph_holdout_fixture.test.cjs'
       - 'tools/nimb_r2_graph_holdout_cli.cjs'
       - 'tools/nimb_r2_empirical_afterglow.py'
+      - 'tools/nimb_r2_crossfit_afterglow.py'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_CROSSFIT_PREREG_V1.json'
       - 'protocol/NIMB_CODE_LUMINESCENCE_R2_EMPIRICAL_PREREG_V1.json'
       - 'protocol/NIMB_CODE_LUMINESCENCE_R2_GRAPH_PREREG_V1.json'
       - 'protocol/NIMB_R2_TRUST_ROOTS.json'
@@ -31,7 +33,7 @@ jobs:
           node tests/nimb_r2_blind_strong_control.test.cjs
           node tests/nimb_r2_independent_grading_gate.test.cjs
           node tests/nimb_r2_graph_holdout_fixture.test.cjs
-          python3 -m py_compile tools/nimb_r2_empirical_afterglow.py
+          python3 -m py_compile tools/nimb_r2_empirical_afterglow.py tools/nimb_r2_crossfit_afterglow.py
       - uses: actions/checkout@v4
         with:
           ref: eab147efce6bf74da7cb87d315afdbfd053ba72a
