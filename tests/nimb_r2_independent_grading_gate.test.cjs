@@ -1,0 +1,24 @@
+'use strict';
+const assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const {blindPacket}=require('../tools/nimb_r2_blind_strong_control.cjs');
+const {freezeHoldout,sealGrades,reveal}=require('../tools/nimb_r2_independent_grading_gate.cjs');
+const h=x=>crypto.createHash('sha256').update(x).digest('hex');
+const records=[{id:'one',statement:'real-source-placeholder',source_sha256:h('1')},{id:'two',statement:'real-source-placeholder',source_sha256:h('2')}];
+const nonce='independent-custody-nonce-0001';
+const {packet}=blindPacket(records,{blindingNonce:nonce});
+const holdout=freezeHoldout({source_sha256:h('unseen'),source_id:'independent-unseen',cutoff:'2027-01-02',disjoint_evidence:true});
+assert.equal(holdout.qualified,'PENDING_INDEPENDENT_PROVENANCE');
+const grades=[{id:'A:0',novelty:1,usefulness:2,evidence_ref:'blind-source-A'},{id:'B:0',novelty:0,usefulness:1,evidence_ref:'blind-source-B'}];
+assert.throws(()=>sealGrades(packet,holdout,grades),/UNQUALIFIED_EXAM/);
+assert.throws(()=>freezeHoldout({source_sha256:h('x'),source_id:'x',cutoff:'today',disjoint_evidence:false}),/UNQUALIFIED_HOLDOUT/);
+// The test's mock attestation only tests mechanics; it is NOT an actual independent receipt.
+const mock={...holdout,qualified:'PASS_INDEPENDENT_PROVENANCE'};
+const sealed=sealGrades(packet,mock,grades);
+assert.equal(sealed.status,'SEALED_AWAIT_REVEAL');
+assert.throws(()=>reveal(packet,mock,{...sealed,grade_digest:'0'},{}),/UNSEALED_GRADES/);
+assert.throws(()=>sealGrades(packet,mock,[grades[0],grades[0]]),/INVALID_GRADE/);
+const swap=parseInt(h(JSON.stringify([packet.source_digest,nonce])).slice(0,2),16)%2===1;
+const result=reveal(packet,mock,sealed,{mapping:swap?'B':'A',nonce,source_digest:packet.source_digest});
+assert.equal(result.scientific_pass,false);assert.equal(result.survive,'HOLD');assert.equal(result.maat,'HOLD');
+console.log('NIMB_R2_INDEPENDENT_GRADING_GATE_STRUCTURAL_PASS_ONLY');
