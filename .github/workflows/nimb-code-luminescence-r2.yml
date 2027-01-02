@@ -1,0 +1,23 @@
+name: NIMB Code Luminescence R2 structural gate
+on:
+  pull_request:
+    paths:
+      - 'tools/nimb_code_luminescence_r2.cjs'
+      - 'tests/nimb_code_luminescence_r2.test.cjs'
+      - '.github/workflows/nimb-code-luminescence-r2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structural-negative-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute isolation and admission-negative checks
+        run: node tests/nimb_code_luminescence_r2.test.cjs
+      - name: Confirm no training or external network in experimental module
+        run: |
+          ! grep -E "require\(['\"](node:)?(fs|http|https|net|child_process)" tools/nimb_code_luminescence_r2.cjs
