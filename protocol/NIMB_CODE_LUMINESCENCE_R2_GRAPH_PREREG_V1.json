@@ -1,0 +1,26 @@
+{
+  "schema": "NIMB_R2_GRAPH_PREREG_V1",
+  "status": "FROZEN_BEFORE_SOURCE_GRAPH_EXTRACTION",
+  "holdout_repo": "Hawkar-usls/Janus-Demiurge",
+  "holdout_commit": "2399bae6becab171183bd1c82c87b33e98f94a63",
+  "holdout_rule": "first 96 commits in git rev-list --topo-order --max-count=96 --parents at pinned HEAD, retain only parent edges among those commits, do not select by outcomes; require actual Git objects",
+  "unit": "all 9120 ordered pairs, reachable within observed induced DAG only; not full-history negatives",
+  "arms": {
+    "AFTERGLOW": "reverse-topological immutable ancestry masks",
+    "CONTROL": "indexed adjacency, cached exact DFS closure per source"
+  },
+  "budget": {
+    "max_operations": 50000,
+    "max_wall_seconds_per_arm": 10,
+    "repetitions": 7,
+    "identical_graph_and_query_order": true,
+    "note": "operation count is primitive edge visits/union and answer reads, not normalized CPU equivalence; both timed separately, record CPU"
+  },
+  "primary": "verified correct positive claims; no false positives, no loss of correct negatives, strictly more correct positive claims than control to claim quality gain; abstain scored as not correct",
+  "secondary": "same correctness with lower operation count and median CPU only engineering efficiency, not new knowledge superiority",
+  "grade": "independent code from canonical Janus-Demiurge, frozen graph and truth before producer; only blinded packet and truth to grader; reveal after sealed grades; separate signature/trusted-main admission remains HOLD until protected verifier deployed",
+  "science": "HOLD",
+  "survive": "HOLD",
+  "maat": "HOLD",
+  "native_admission": false
+}

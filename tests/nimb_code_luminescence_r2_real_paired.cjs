@@ -24,8 +24,8 @@ const inputs=files.map((f,i)=>{
 const treatment=afterglow(isolate(charge(inputs)));
 const controlInputs=inputs.map((r,i)=>({...r,id:'CONTROL_'+i,statement:'SOURCE_WITHHELD'}));
 const control=afterglow(isolate(charge(controlInputs)));
-assert.equal(treatment.candidates.length,1);
-assert.equal(control.candidates.length,1);
+assert.equal(treatment.candidates.length,0);
+assert.equal(control.candidates.length,0);
 assert.equal(treatment.native_admission,false);
 assert.equal(control.native_admission,false);
 const receipt={
@@ -35,8 +35,8 @@ const receipt={
  isolation:'SNAPSHOT_NO_EXTERNAL_INPUT_AFTER_CHARGE',
  treatment_candidate_count:treatment.candidates.length,
  control_candidate_count:control.candidates.length,
- comparison:'NO_CANDIDATE_COUNT_ADVANTAGE',
- control_limit:'WITHHELD_SOURCE_PLACEHOLDER_NOT_MATCHED_SEMANTIC_BASELINE',
+ comparison:'ABSTAIN_UNTYPED_STATUS_ONLY',
+ control_limit:'LEGACY_CORPUS_STATUS_ONLY_NEGATIVE_REGRESSION_NOT_A_SEMANTIC_EXAM',
  independent_novelty:'NOT_ESTABLISHED',
  independent_usefulness:'NOT_ESTABLISHED',
  survive:'HOLD',maat:'HOLD',native_admission:false,

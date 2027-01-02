@@ -1,0 +1,62 @@
+{
+  "schema": "NIMB_R2_EMPIRICAL_PREREG_V1",
+  "status": "FROZEN_BEFORE_MEASUREMENT_BYTES_READ",
+  "source": {
+    "repository": "allisonhorst/palmerpenguins",
+    "commit": "8957207b78d6ccd1b4654a9dd9c9041b657478ab",
+    "path": "inst/extdata/penguins.csv",
+    "git_blob": "25b46d384bf81f8399188500ea54917bb49d8890",
+    "license": "CC0 (Palmer Station LTER dataset)"
+  },
+  "split": {
+    "charge": [
+      2007,
+      2008
+    ],
+    "validation": "2007 fit / 2008 select then refit 2007+2008",
+    "holdout": 2009,
+    "complete_cases_only": true,
+    "exclude_holdout_exact_feature_duplicates_in_charge": true,
+    "forbid_2009_labels_in_candidate": true,
+    "preregistered_features": [
+      "species",
+      "island",
+      "bill_length_mm",
+      "bill_depth_mm",
+      "flipper_length_mm",
+      "sex"
+    ],
+    "target": "body_mass_g"
+  },
+  "algorithms": {
+    "AFTERGLOW": "hierarchical feature ridge with validation-selected residual tree correction, retain charged facts only",
+    "CONTROL": "same feature ridge and validation-selected direct tree blended with ridge, strong nonlinear baseline"
+  },
+  "budget": {
+    "fit_candidates_each": 8,
+    "max_final_fits_each": 2,
+    "wall_seconds_each": 90,
+    "threads_each": 1,
+    "seed": 771,
+    "identical_source_queries_and_grid": true,
+    "actual_cpu_reported": true,
+    "note": "matched caps; not equal exact compute"
+  },
+  "claims": {
+    "row": "2009 unseen-feature mass estimate; useful within 250 g; operational novelty only",
+    "group_mean": "species x sex 2009 mean if n>=5; within 250 g",
+    "contrast": "male-female mass difference within species both n>=5; within 300 g",
+    "rules": "candidate emits estimates before labels; no hallucination of observations; grades checked by separate code"
+  },
+  "primary_quality_gate": {
+    "mae_reduction_min": 0.05,
+    "strictly_more_correct_novel_predictions_within_250g": true,
+    "strictly_more_verified_group_or_contrast_claims": true,
+    "paired_block_sign_flip_p_max": 0.05,
+    "disclaimer": "all conditions required; one historical year, group sign flip diagnostic not independent replication; no scientific novelty claim from predictions"
+  },
+  "scientific_novelty": "NOT_ESTABLISHED_BY_PREDICTION_TASK",
+  "survive": "HOLD",
+  "maat": "HOLD",
+  "native_admission": false
+}

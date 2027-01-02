@@ -1,0 +1,14 @@
+{
+  "schema": "NIMB_R2_TRUST_ROOTS_V1",
+  "status": "HOLD_UNPROVISIONED",
+  "keys": {
+    "holdout": null,
+    "custodian": null,
+    "grader": null
+  },
+  "requirements": [
+    "Distinct externally controlled Ed25519 public keys pinned by protected independent exam configuration",
+    "Verify actual source bytes, disjointness, GitHub Actions run IDs, artifact digest and server timestamps outside candidate runner",
+    "No real grades or reveal before independent trust provision; fixtures never count as empirical evidence"
+  ]
+}

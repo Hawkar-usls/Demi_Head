@@ -1,0 +1,59 @@
+name: NIMB R2 independent holdout grading custody gate
+on:
+  pull_request:
+    paths:
+      - 'tools/nimb_r2_independent_grading_gate.cjs'
+      - 'tools/nimb_code_luminescence_r2.cjs'
+      - 'tools/nimb_r2_blind_strong_control.cjs'
+      - 'tests/nimb_r2_independent_grading_gate.test.cjs'
+      - 'tests/nimb_r2_real_git_deduction.cjs'
+      - 'tests/nimb_r2_graph_holdout_fixture.test.cjs'
+      - 'tools/nimb_r2_graph_holdout_cli.cjs'
+      - 'tools/nimb_r2_empirical_afterglow.py'
+      - 'tools/nimb_r2_crossfit_afterglow.py'
+      - 'tools/nimb_r2_adaptive_error_memory.py'
+      - 'tools/nimb_r2_conditional_error_memory.py'
+      - 'tools/nimb_r2_predictive_utility_memory.py'
+      - 'tools/nimb_r2_uncertainty_calibration.py'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_UC_PREREG_V1.json'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_PUM_PREREG_V1.json'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_CEM_PREREG_V1.json'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_AEM_PREREG_V1.json'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_CROSSFIT_PREREG_V1.json'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_EMPIRICAL_PREREG_V1.json'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_GRAPH_PREREG_V1.json'
+      - 'protocol/NIMB_R2_TRUST_ROOTS.json'
+      - '.github/workflows/nimb-r2-independent-grading-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  custody-negative-exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run signature, commitment and semantic negative fixtures
+        run: |
+          node tests/nimb_code_luminescence_r2.test.cjs
+          node tests/nimb_r2_blind_strong_control.test.cjs
+          node tests/nimb_r2_independent_grading_gate.test.cjs
+          node tests/nimb_r2_graph_holdout_fixture.test.cjs
+          python3 -m py_compile tools/nimb_r2_empirical_afterglow.py tools/nimb_r2_crossfit_afterglow.py tools/nimb_r2_adaptive_error_memory.py tools/nimb_r2_conditional_error_memory.py tools/nimb_r2_predictive_utility_memory.py tools/nimb_r2_uncertainty_calibration.py
+      - uses: actions/checkout@v4
+        with:
+          ref: eab147efce6bf74da7cb87d315afdbfd053ba72a
+          path: real-history
+          fetch-depth: 4
+          persist-credentials: false
+      - name: Real historical Git deduction and indexed-control diagnostic
+        run: |
+          set -o pipefail
+          node tests/nimb_r2_real_git_deduction.cjs real-history | tee nimb-r2-real-deduction.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nimb-r2-real-git-deduction-diagnostic
+          path: nimb-r2-real-deduction.json
+          if-no-files-found: error

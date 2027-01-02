@@ -1,0 +1,13 @@
+{
+  "schema": "NIMB_CODE_LUMINESCENCE_R2_BLIND_PREREG_V2",
+  "status": "FORMAL_DEDUCTION_DIAGNOSTIC_ONLY",
+  "supersedes_for_future_trials": "NIMB_CODE_LUMINESCENCE_R2_BLIND_PREREG.json",
+  "scope": "Typed Git parent facts only; abstain on untyped prose; two-hop transitive claims are formal consequences, not verified new world knowledge",
+  "control": "Independent indexed join over the same facts, same output schema and max candidate cap, actual pair visits and CPU reported; not equal full compute budget",
+  "blinding": "Cryptographic nonce with packet-bound commitment, identical neutral claim schema, distinct signed holdout/custodian/grader attestations; no real trust roots provisioned",
+  "holdout": "Independent source custody and verified GitHub provenance still required; historical same-graph diagnostic is not independent",
+  "survive": "HOLD",
+  "maat": "HOLD",
+  "native_admission": false,
+  "scientific_pass": false
+}
