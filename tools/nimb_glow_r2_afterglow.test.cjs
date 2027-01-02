@@ -1,0 +1,14 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {charge,wake}=require("./nimb_glow_r2_afterglow.cjs");
+const h="a".repeat(64);
+const t="2026-12-30T20:00:00Z";
+const s=charge({sourceSha256:h,timestamp:t,observations:[{id:"o1",claim:"Observed signal",evidenceSha256:h}]});
+assert.equal(s.status,"CHARGED_UNVERIFIED");
+const w=wake(s,[{id:"p1",hypothesis:"Testable follow-up",parentIds:["o1"]}],"2026-12-30T21:00:00Z");
+assert.equal(w.proposals[0].status,"HYPOTHESIS_UNTESTED");
+assert.equal(s.proposals.length,0);
+assert.throws(()=>wake(s,[{id:"p2",hypothesis:"bad",parentIds:["missing"]}],"2026-12-30T21:00:00Z"),/PARENTS_REQUIRED/);
+assert.throws(()=>charge({sourceSha256:"fake",timestamp:t,observations:[]}),/SOURCE_SHA256_REQUIRED/);
+assert.throws(()=>wake(s,[],"2026-12-29T21:00:00Z"),/NONMONOTONIC_TIME/);
+console.log("NIMB_GLOW_R2_AFTERGLOW_UNIT_PASS");
