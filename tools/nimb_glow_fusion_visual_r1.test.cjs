@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {visualFrame}=require('./nimb_glow_fusion_visual_r1.cjs');
+const a=visualFrame(),b=visualFrame({energy:1,confinement:1,stability:1,phase:1});
+assert.equal(a.native_admission,false);
+assert.equal(b.physical_ignition_prediction,false);
+assert.ok(b.brightness>a.brightness);
+assert.deepEqual(visualFrame({energy:3,confinement:1,stability:1}),visualFrame({energy:1,confinement:1,stability:1}));
+assert.throws(()=>visualFrame({energy:NaN}),/INVALID_VISUAL_INPUT/);
+assert.throws(()=>visualFrame({phase:Infinity}),/INVALID_VISUAL_INPUT/);
+console.log('NIMB_FUSION_VISUAL_REFERENCE_PASS');
