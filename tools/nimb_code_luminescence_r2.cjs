@@ -53,3 +53,33 @@ function pairedExperiment(treatment,control){
  return Object.freeze({schema:'NIMB_CODE_LUMINESCENCE_R2_PAIRED',treatment:a,control:b,independent_exam:'PENDING',survive:'HOLD',maat:'HOLD',novelty:'UNVERIFIED',correctness:'UNVERIFIED',leakage:'UNVERIFIED',native_admission:false,result:'HOLD_INDEPENDENT_EXAM'});
 }
 module.exports={charge,isolate,afterglow,pairedExperiment,validatedFacts,claimFrom,finalize};
+
+ // Prospective graph holdout: retained real Git objects only; no labels.
+ // Output is bounded reachability over the supplied observed DAG, not full-history knowledge.
+ function graphInput(input){
+  if(!input||input.schema!=='NIMB_R2_GRAPH_INPUT_V1'||!Array.isArray(input.nodes)||input.nodes.length!==96||!Array.isArray(input.edges)||input.edges.length>384)throw Error('INVALID_GRAPH');
+  const nodes=input.nodes;
+  if(new Set(nodes).size!==96||nodes.some(x=>!oid(x)))throw Error('INVALID_NODES');
+  const index=new Map(nodes.map((x,i)=>[x,i])),adj=nodes.map(()=>[]),seen=new Set();
+  for(const edge of input.edges){
+   if(!Array.isArray(edge)||edge.length!==2||!index.has(edge[0])||!index.has(edge[1]))throw Error('INVALID_EDGE');
+   const a=index.get(edge[0]),b=index.get(edge[1]),key=a+':'+b;
+   if(a>=b||seen.has(key))throw Error('NON_TOPOLOGICAL_OR_DUPLICATE_EDGE');
+   seen.add(key);adj[a].push(b);
+  }
+  for(const row of adj)row.sort((a,b)=>a-b);
+  return {nodes,adj};
+ }
+ function graphAfterglow(input,budget=50000){
+  const {nodes,adj}=graphInput(input);
+  let operations=0;
+  const tick=()=>{if(++operations>budget)throw Error('BUDGET_EXHAUSTED');};
+  // Reverse-topological evidence inheritance: compute each ancestor mask once.
+  const masks=nodes.map(()=>0n);
+  for(let i=nodes.length-1;i>=0;i--)for(const p of adj[i]){tick();masks[i]|=(1n<<BigInt(p))|masks[p];}
+  const answers=[];
+  for(let i=0;i<nodes.length;i++)for(let j=0;j<nodes.length;j++)if(i!==j){tick();answers.push((masks[i]&(1n<<BigInt(j)))!==0n?1:0);}
+  return {answers,operations};
+ }
+ module.exports.graphInput=graphInput;
+ module.exports.graphAfterglow=graphAfterglow;

@@ -25,3 +25,26 @@ function blindPacket(records,{maxCandidates=16,blindingNonce}={}){
  return Object.freeze({packet,custody});
 }
 module.exports={strongControl,blindPacket};
+
+ // Strong graph control: indexed adjacency, one cached exact DFS closure per source.
+ // Same complete input, query order and hard budget as AFTERGLOW.
+ function graphControl(input,budget=50000){
+  const {nodes,adj}=require('./nimb_code_luminescence_r2.cjs').graphInput(input);
+  let operations=0;
+  const tick=()=>{if(++operations>budget)throw Error('BUDGET_EXHAUSTED');};
+  const answers=[];
+  for(let i=0;i<nodes.length;i++){
+   const visited=new Uint8Array(nodes.length),stack=[i];
+   visited[i]=1;
+   while(stack.length){
+    const x=stack.pop();
+    for(const p of adj[x]){
+     tick();
+     if(!visited[p]){visited[p]=1;stack.push(p);}
+    }
+   }
+   for(let j=0;j<nodes.length;j++)if(i!==j){tick();answers.push(visited[j]);}
+  }
+  return {answers,operations};
+ }
+ module.exports.graphControl=graphControl;

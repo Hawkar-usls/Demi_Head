@@ -7,6 +7,9 @@ on:
       - 'tools/nimb_r2_blind_strong_control.cjs'
       - 'tests/nimb_r2_independent_grading_gate.test.cjs'
       - 'tests/nimb_r2_real_git_deduction.cjs'
+      - 'tests/nimb_r2_graph_holdout_fixture.test.cjs'
+      - 'tools/nimb_r2_graph_holdout_cli.cjs'
+      - 'protocol/NIMB_CODE_LUMINESCENCE_R2_GRAPH_PREREG_V1.json'
       - 'protocol/NIMB_R2_TRUST_ROOTS.json'
       - '.github/workflows/nimb-r2-independent-grading-gate.yml'
   workflow_dispatch:
@@ -25,6 +28,7 @@ jobs:
           node tests/nimb_code_luminescence_r2.test.cjs
           node tests/nimb_r2_blind_strong_control.test.cjs
           node tests/nimb_r2_independent_grading_gate.test.cjs
+          node tests/nimb_r2_graph_holdout_fixture.test.cjs
       - uses: actions/checkout@v4
         with:
           ref: eab147efce6bf74da7cb87d315afdbfd053ba72a
