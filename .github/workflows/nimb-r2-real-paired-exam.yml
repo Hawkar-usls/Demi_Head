@@ -1,0 +1,34 @@
+name: NIMB R2 pinned real registry paired exam
+on:
+  pull_request:
+    paths:
+      - 'tests/nimb_code_luminescence_r2_real_paired.cjs'
+      - '.github/workflows/nimb-r2-real-paired-exam.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-real-corpus-exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 44c332a4353e071873834330e8b64f7a5bd2deca
+          path: registry-real
+          persist-credentials: false
+      - name: Check immutable source revision and execute real-corpus comparison
+        run: |
+          test "$(git -C registry-real rev-parse HEAD)" = 44c332a4353e071873834330e8b64f7a5bd2deca
+          node tests/nimb_code_luminescence_r2_real_paired.cjs \
+            registry-real/data/JANUS-SIT0-HAWKING-REAL-RADIO-PROVENANCE-2026-11-22.json \
+            registry-real/data/JANUS-SIT2-REAL-GBT-WEAK-INJECTION-2026-11-22.json | tee nimb_r2_real_paired_receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nimb-r2-real-paired-receipt
+          path: nimb_r2_real_paired_receipt.json
+          if-no-files-found: error
